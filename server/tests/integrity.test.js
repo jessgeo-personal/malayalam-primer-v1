@@ -356,4 +356,83 @@ describe('FIX-PREREQ-01: Global Prerequisite Integrity (seed-100/200/300)', () =
   });
 });
 
+describe('FIX-L17-20: Lessons 17-20 Sequence & Content Integrity', () => {
+  const allItems = [...seed100Data, ...seed200, ...seed300];
+  const byId = new Map(allItems.map((w) => [w.wordId, w]));
+  const l17to20 = seed200.filter((w) => w.lessonId >= 17 && w.lessonId <= 20);
+
+  it('every item in Lessons 17-20 has a valid numeric sequence field defined', () => {
+    const missingSeq = l17to20
+      .filter((w) => typeof w.sequence !== 'number' || Number.isNaN(w.sequence))
+      .map((w) => ({ wordId: w.wordId, lessonId: w.lessonId }));
+    expect(missingSeq).toEqual([]);
+  });
+
+  it('has zero duplicate malayalamText entries within the same lessonType in Lessons 17-20', () => {
+    const dupes = [];
+    [17, 18, 19, 20].forEach((lid) => {
+      const seen = new Map();
+      l17to20
+        .filter((w) => w.lessonId === lid)
+        .forEach((w) => {
+          const key = `${w.lessonType}:${(w.malayalamText || '').normalize('NFC')}`;
+          if (seen.has(key)) {
+            dupes.push({ lessonId: lid, key, firstId: seen.get(key), dupId: w.wordId });
+          } else {
+            seen.set(key, w.wordId);
+          }
+        });
+    });
+    expect(dupes).toEqual([]);
+  });
+
+  it('Lesson 19 concept c014 has >= 2 examples and all 9 suffix items (s037-s045) use targetSuffix "യിൽ"', () => {
+    const c014 = l17to20.find((w) => w.wordId === 'c014');
+    expect(c014).toBeDefined();
+    expect(Array.isArray(c014.examples) && c014.examples.length >= 2).toBe(true);
+
+    const l19Suffixes = l17to20.filter((w) => w.lessonId === 19 && w.lessonType === 'suffix');
+    expect(l19Suffixes.length).toBe(9);
+    const nonYil = l19Suffixes
+      .filter((w) => w.targetSuffix !== 'യിൽ')
+      .map((w) => ({ wordId: w.wordId, malayalamText: w.malayalamText, targetSuffix: w.targetSuffix }));
+    expect(nonYil).toEqual([]);
+  });
+
+  it('has zero broken, forward, or circular prerequisites in Lessons 17-20', () => {
+    const broken = [];
+    const forward = [];
+    l17to20.forEach((item) => {
+      (item.prerequisites || []).forEach((preId) => {
+        const target = byId.get(preId);
+        if (!target) broken.push({ wordId: item.wordId, missingPre: preId });
+        else if (target.lessonId > item.lessonId) forward.push({ wordId: item.wordId, preId, preLessonId: target.lessonId });
+      });
+    });
+
+    const visiting = new Set();
+    const visited = new Set();
+    const cycles = [];
+    const dfs = (id, stack) => {
+      if (visiting.has(id)) {
+        cycles.push([...stack.slice(stack.indexOf(id)), id]);
+        return;
+      }
+      if (visited.has(id)) return;
+      visiting.add(id);
+      const node = byId.get(id);
+      if (node && Array.isArray(node.prerequisites)) {
+        node.prerequisites.forEach((preId) => dfs(preId, [...stack, id]));
+      }
+      visiting.delete(id);
+      visited.add(id);
+    };
+    l17to20.forEach((item) => dfs(item.wordId, []));
+
+    expect(broken).toEqual([]);
+    expect(forward).toEqual([]);
+    expect(cycles).toEqual([]);
+  });
+});
+
 

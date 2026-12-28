@@ -78,3 +78,10 @@
 - [x] Zero Dangling or Forward Prerequisites Across All 500 Items: Repaired `w206`, `w265`, `w221`, `w257`, `w258`, `w225`, and `w253` in `server/data/seed-300.json` to map cleanly to genuine `match` IDs at `lessonId <= item.lessonId`.
 - [x] Non-Destructive Seeder Self-Heal (`server/seeder.js`): `REPAIRED_PREREQS` written via `$set` and removed from `$setOnInsert` (mutually exclusive keys, zero MongoDB path conflicts, zero `deleteMany` calls).
 
+## Lessons 17–20 Sequence & Content Integrity (FIX-L17-20)
+- [x] Deterministic Sequencing: All 36 items in Lessons 17–20 have numeric `sequence` (`1..N`, concepts at `1`).
+- [x] Zero Duplicates in L17/L18: `s027` replaced in place with `ചേച്ചിമാർ` (L17); `s036` replaced in place with `മതിലിൽ` (L18).
+- [x] Lesson 19 `-യിൽ` Alignment: `c014` has 3 examples (`പെട്ടിയിൽ`, `മേശയിൽ`, `കടയിൽ`) and all 9 suffix items (`s037–s045`) use `targetSuffix: "യിൽ"`.
+- [x] Non-Destructive Self-Heal (`server/seeder.js`): Updated fields for `s027`, `s036`, `c014`, `s037–s044` written via `$set` and deleted from `$setOnInsert` (mutually exclusive keys).
+- [x] Letter Audio Parity: 22/22 unique characters in updated L17–19 items have `letter_<hex>.mp3` files; note 10 stale word MP3s (`s027.mp3`, `s036.mp3`, `s037.mp3–s044.mp3`) require local regeneration.
+

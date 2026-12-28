@@ -593,7 +593,8 @@
       }
     ],
     "prerequisites": [],
-    "isSuffix": true
+    "isSuffix": true,
+    "sequence": 1
   },
   {
     "wordId": "s019",
@@ -621,7 +622,8 @@
       "മ",
       "ാ",
       "ർ"
-    ]
+    ],
+    "sequence": 2
   },
   {
     "wordId": "s020",
@@ -651,7 +653,8 @@
       "മ",
       "ാ",
       "ർ"
-    ]
+    ],
+    "sequence": 3
   },
   {
     "wordId": "s021",
@@ -682,7 +685,8 @@
       "മ",
       "ാ",
       "ർ"
-    ]
+    ],
+    "sequence": 4
   },
   {
     "wordId": "s022",
@@ -712,7 +716,8 @@
       "മ",
       "ാ",
       "ർ"
-    ]
+    ],
+    "sequence": 5
   },
   {
     "wordId": "s023",
@@ -743,7 +748,8 @@
       "മ",
       "ാ",
       "ർ"
-    ]
+    ],
+    "sequence": 6
   },
   {
     "wordId": "s024",
@@ -772,7 +778,8 @@
       "ി",
       "ക",
       "ൾ"
-    ]
+    ],
+    "sequence": 7
   },
   {
     "wordId": "s025",
@@ -804,7 +811,8 @@
       "ി",
       "ക",
       "ൾ"
-    ]
+    ],
+    "sequence": 8
   },
   {
     "wordId": "s026",
@@ -835,19 +843,19 @@
       "ി",
       "ക",
       "ൾ"
-    ]
+    ],
+    "sequence": 9
   },
   {
     "wordId": "s027",
-    "malayalamText": "അമ്മമാർ",
-    "englishTranslation": "Mothers (Review)",
-    "phonetic": "ammamaar",
+    "malayalamText": "ചേച്ചിമാർ",
+    "englishTranslation": "Older sisters",
+    "phonetic": "chechimaar",
     "bucketId": 1,
     "unlockCycle": 2,
     "lessonId": 17,
     "lessonType": "suffix",
-    "baseWord": "അമ്മ",
-    "morphedBase": "അമ്മ",
+    "baseWord": "ചേച്ചി",
     "targetSuffix": "മാർ",
     "distractorSuffixes": [
       "കൾ",
@@ -858,12 +866,15 @@
     ],
     "isSuffix": false,
     "requiredCharacters": [
-      "അ",
-      "മ്മ",
+      "ച",
+      "േ",
+      "ച്ച",
+      "ി",
       "മ",
       "ാ",
       "ർ"
-    ]
+    ],
+    "sequence": 10
   },
   {
     "wordId": "c013",
@@ -900,7 +911,8 @@
       }
     ],
     "prerequisites": [],
-    "isSuffix": true
+    "isSuffix": true,
+    "sequence": 1
   },
   {
     "wordId": "s028",
@@ -928,7 +940,8 @@
       "ല",
       "ി",
       "ൽ"
-    ]
+    ],
+    "sequence": 2
   },
   {
     "wordId": "s029",
@@ -956,7 +969,8 @@
       "ട്ട",
       "ി",
       "ൽ"
-    ]
+    ],
+    "sequence": 3
   },
   {
     "wordId": "s030",
@@ -984,7 +998,8 @@
       "ട്ട",
       "ി",
       "ൽ"
-    ]
+    ],
+    "sequence": 4
   },
   {
     "wordId": "s031",
@@ -1012,7 +1027,8 @@
       "ത്ത",
       "ി",
       "ൽ"
-    ]
+    ],
+    "sequence": 5
   },
   {
     "wordId": "s032",
@@ -1042,7 +1058,8 @@
       "ത്ത",
       "ി",
       "ൽ"
-    ]
+    ],
+    "sequence": 6
   },
   {
     "wordId": "s033",
@@ -1072,7 +1089,8 @@
       "യ",
       "ി",
       "ൽ"
-    ]
+    ],
+    "sequence": 7
   },
   {
     "wordId": "s034",
@@ -1100,7 +1118,8 @@
       "യ",
       "ി",
       "ൽ"
-    ]
+    ],
+    "sequence": 8
   },
   {
     "wordId": "s035",
@@ -1127,19 +1146,20 @@
       "യ്യ",
       "ി",
       "ൽ"
-    ]
+    ],
+    "sequence": 9
   },
   {
     "wordId": "s036",
-    "malayalamText": "കടലിൽ",
-    "englishTranslation": "In the sea (Review)",
-    "phonetic": "kadalil",
+    "malayalamText": "മതിലിൽ",
+    "englishTranslation": "On the wall",
+    "phonetic": "mathilil",
     "bucketId": 1,
     "unlockCycle": 2,
     "lessonId": 18,
     "lessonType": "suffix",
-    "baseWord": "കടൽ",
-    "morphedBase": "കട",
+    "baseWord": "മതിൽ",
+    "morphedBase": "മതി",
     "targetSuffix": "ലിൽ",
     "distractorSuffixes": [
       "ിൽ",
@@ -1150,12 +1170,14 @@
     ],
     "isSuffix": false,
     "requiredCharacters": [
-      "ക",
-      "ട",
+      "മ",
+      "ത",
+      "ി",
       "ല",
       "ി",
       "ൽ"
-    ]
+    ],
+    "sequence": 10
   },
   {
     "wordId": "c014",
@@ -1169,83 +1191,104 @@
     "morphedBase": "പെട്ടിയിൽ",
     "targetSuffix": "യിൽ",
     "prerequisites": [],
-    "isSuffix": true
+    "isSuffix": true,
+    "examples": [
+      {
+        "base": "പെട്ടി",
+        "suffix": "യിൽ",
+        "result": "പെട്ടിയിൽ",
+        "rule": "In the box"
+      },
+      {
+        "base": "മേശ",
+        "suffix": "യിൽ",
+        "result": "മേശയിൽ",
+        "rule": "On the table"
+      },
+      {
+        "base": "കട",
+        "suffix": "യിൽ",
+        "result": "കടയിൽ",
+        "rule": "At the shop"
+      }
+    ],
+    "sequence": 1
   },
   {
     "wordId": "s037",
-    "malayalamText": "വീടുകൾ",
-    "englishTranslation": "Houses",
-    "phonetic": "veedukal",
+    "malayalamText": "തലയിൽ",
+    "englishTranslation": "On the head",
+    "phonetic": "thalayil",
     "bucketId": 1,
     "unlockCycle": 2,
     "lessonId": 19,
     "lessonType": "suffix",
-    "baseWord": "വീട്",
-    "morphedBase": "വീട",
-    "targetSuffix": "ുകൾ",
+    "baseWord": "തല",
+    "morphedBase": "തല",
+    "targetSuffix": "യിൽ",
     "distractorSuffixes": [
-      "മാർ",
-      "ങ്ങൾ",
-      "ിൽ"
+      "കൾ",
+      "മാർ"
     ],
     "prerequisites": [
       "c014"
     ],
     "isSuffix": false,
     "requiredCharacters": [
-      "വ",
-      "ീ",
-      "ട",
-      "ു",
-      "ക",
-      "ൾ"
-    ]
+      "ത",
+      "ല",
+      "യ",
+      "ി",
+      "ൽ"
+    ],
+    "sequence": 2
   },
   {
     "wordId": "s038",
-    "malayalamText": "അമ്മമാർ",
-    "englishTranslation": "Mothers",
-    "phonetic": "ammamaar",
+    "malayalamText": "കസേരയിൽ",
+    "englishTranslation": "On the chair",
+    "phonetic": "kaserayil",
     "bucketId": 1,
     "unlockCycle": 2,
     "lessonId": 19,
     "lessonType": "suffix",
-    "baseWord": "അമ്മ",
-    "morphedBase": "അമ്മ",
-    "targetSuffix": "മാർ",
+    "baseWord": "കസേര",
+    "morphedBase": "കസേര",
+    "targetSuffix": "യിൽ",
     "distractorSuffixes": [
       "കൾ",
-      "ങ്ങൾ",
-      "ിൽ"
+      "മാർ"
     ],
     "prerequisites": [
       "c014"
     ],
     "isSuffix": false,
     "requiredCharacters": [
-      "അ",
-      "മ്മ",
-      "മ",
-      "ാ",
-      "ർ"
-    ]
+      "ക",
+      "സ",
+      "േ",
+      "ര",
+      "യ",
+      "ി",
+      "ൽ"
+    ],
+    "sequence": 3
   },
   {
     "wordId": "s039",
-    "malayalamText": "മരങ്ങൾ",
-    "englishTranslation": "Trees",
-    "phonetic": "marangal",
+    "malayalamText": "മേശയിൽ",
+    "englishTranslation": "On the table",
+    "phonetic": "meshayil",
     "bucketId": 1,
     "unlockCycle": 2,
     "lessonId": 19,
     "lessonType": "suffix",
-    "baseWord": "മരം",
-    "morphedBase": "മര",
-    "targetSuffix": "ങ്ങൾ",
+    "baseWord": "മേശ",
+    "morphedBase": "മേശ",
+    "targetSuffix": "യിൽ",
     "distractorSuffixes": [
-      "മാർ",
       "കൾ",
-      "ിൽ"
+      "മാർ"
     ],
     "prerequisites": [
       "c014"
@@ -1253,27 +1296,29 @@
     "isSuffix": false,
     "requiredCharacters": [
       "മ",
-      "ര",
-      "ങ്ങ",
-      "ൾ"
-    ]
+      "േ",
+      "ശ",
+      "യ",
+      "ി",
+      "ൽ"
+    ],
+    "sequence": 4
   },
   {
     "wordId": "s040",
-    "malayalamText": "കാട്ടിൽ",
-    "englishTranslation": "In the forest",
-    "phonetic": "kaattil",
+    "malayalamText": "കടയിൽ",
+    "englishTranslation": "At the shop",
+    "phonetic": "kadayil",
     "bucketId": 1,
     "unlockCycle": 2,
     "lessonId": 19,
     "lessonType": "suffix",
-    "baseWord": "കാട്",
-    "morphedBase": "കാ",
-    "targetSuffix": "ട്ടിൽ",
+    "baseWord": "കട",
+    "morphedBase": "കട",
+    "targetSuffix": "യിൽ",
     "distractorSuffixes": [
-      "മാർ",
-      "ങ്ങൾ",
-      "കൾ"
+      "കൾ",
+      "മാർ"
     ],
     "prerequisites": [
       "c014"
@@ -1281,89 +1326,89 @@
     "isSuffix": false,
     "requiredCharacters": [
       "ക",
-      "ാ",
-      "ട്ട",
+      "ട",
+      "യ",
       "ി",
       "ൽ"
-    ]
+    ],
+    "sequence": 5
   },
   {
     "wordId": "s041",
-    "malayalamText": "പൂച്ചകൾ",
-    "englishTranslation": "Cats",
-    "phonetic": "poochakal",
+    "malayalamText": "ചെടിയിൽ",
+    "englishTranslation": "On the plant",
+    "phonetic": "chediyil",
     "bucketId": 1,
     "unlockCycle": 2,
     "lessonId": 19,
     "lessonType": "suffix",
-    "baseWord": "പൂച്ച",
-    "morphedBase": "പൂച്ച",
-    "targetSuffix": "കൾ",
+    "baseWord": "ചെടി",
+    "morphedBase": "ചെടി",
+    "targetSuffix": "യിൽ",
     "distractorSuffixes": [
-      "മാർ",
-      "ങ്ങൾ",
-      "ിൽ"
+      "കൾ",
+      "മാർ"
     ],
     "prerequisites": [
       "c014"
     ],
     "isSuffix": false,
     "requiredCharacters": [
-      "പ",
-      "ൂ",
-      "ച്ച",
-      "ക",
-      "ൾ"
-    ]
+      "ച",
+      "െ",
+      "ട",
+      "ി",
+      "യ",
+      "ി",
+      "ൽ"
+    ],
+    "sequence": 6
   },
   {
     "wordId": "s042",
-    "malayalamText": "മാമന്മാർ",
-    "englishTranslation": "Uncles",
-    "phonetic": "maamanmaar",
+    "malayalamText": "നദിയിൽ",
+    "englishTranslation": "In the river",
+    "phonetic": "nadiyil",
     "bucketId": 1,
     "unlockCycle": 2,
     "lessonId": 19,
     "lessonType": "suffix",
-    "baseWord": "മാമൻ",
-    "morphedBase": "മാമൻ",
-    "targetSuffix": "മാർ",
+    "baseWord": "നദി",
+    "morphedBase": "നദി",
+    "targetSuffix": "യിൽ",
     "distractorSuffixes": [
       "കൾ",
-      "ങ്ങൾ",
-      "ിൽ"
+      "മാർ"
     ],
     "prerequisites": [
       "c014"
     ],
     "isSuffix": false,
     "requiredCharacters": [
-      "മ",
-      "ാ",
-      "മ",
       "ന",
-      "്",
-      "മ",
-      "ാ",
-      "ർ"
-    ]
+      "ദ",
+      "ി",
+      "യ",
+      "ി",
+      "ൽ"
+    ],
+    "sequence": 7
   },
   {
     "wordId": "s043",
-    "malayalamText": "മുഖങ്ങൾ",
-    "englishTranslation": "Faces",
-    "phonetic": "mukhangal",
+    "malayalamText": "മുറിയിൽ",
+    "englishTranslation": "In the room",
+    "phonetic": "muriyil",
     "bucketId": 1,
     "unlockCycle": 2,
     "lessonId": 19,
     "lessonType": "suffix",
-    "baseWord": "മുഖം",
-    "morphedBase": "മുഖ",
-    "targetSuffix": "ങ്ങൾ",
+    "baseWord": "മുറി",
+    "morphedBase": "മുറി",
+    "targetSuffix": "യിൽ",
     "distractorSuffixes": [
-      "മാർ",
       "കൾ",
-      "ിൽ"
+      "മാർ"
     ],
     "prerequisites": [
       "c014"
@@ -1372,39 +1417,44 @@
     "requiredCharacters": [
       "മ",
       "ു",
-      "ഖ",
-      "ങ്ങ",
-      "ൾ"
-    ]
+      "റ",
+      "ി",
+      "യ",
+      "ി",
+      "ൽ"
+    ],
+    "sequence": 8
   },
   {
     "wordId": "s044",
-    "malayalamText": "വീട്ടിൽ",
-    "englishTranslation": "In the house",
-    "phonetic": "veettil",
+    "malayalamText": "തൊടിയിൽ",
+    "englishTranslation": "In the yard",
+    "phonetic": "thodiyil",
     "bucketId": 1,
     "unlockCycle": 2,
     "lessonId": 19,
     "lessonType": "suffix",
-    "baseWord": "വീട്",
-    "morphedBase": "വീ",
-    "targetSuffix": "ട്ടിൽ",
+    "baseWord": "തൊടി",
+    "morphedBase": "തൊടി",
+    "targetSuffix": "യിൽ",
     "distractorSuffixes": [
-      "മാർ",
-      "ങ്ങൾ",
-      "കൾ"
+      "കൾ",
+      "മാർ"
     ],
     "prerequisites": [
       "c014"
     ],
     "isSuffix": false,
     "requiredCharacters": [
-      "വ",
-      "ീ",
-      "ട്ട",
+      "ത",
+      "ൊ",
+      "ട",
+      "ി",
+      "യ",
       "ി",
       "ൽ"
-    ]
+    ],
+    "sequence": 9
   },
   {
     "wordId": "s045",
@@ -1435,7 +1485,8 @@
       "യ",
       "ി",
       "ൽ"
-    ]
+    ],
+    "sequence": 10
   },
   {
     "wordId": "c015",
@@ -1447,7 +1498,8 @@
     "lessonType": "concept",
     "isSummary": true,
     "prerequisites": [],
-    "isSuffix": true
+    "isSuffix": true,
+    "sequence": 1
   },
   {
     "wordId": "tm001",
@@ -1472,7 +1524,8 @@
     "requiredCharacters": [
       "പ",
       "ോ"
-    ]
+    ],
+    "sequence": 2
   },
   {
     "wordId": "tm002",
@@ -1497,7 +1550,8 @@
     "requiredCharacters": [
       "വ",
       "ാ"
-    ]
+    ],
+    "sequence": 3
   },
   {
     "wordId": "tm003",
@@ -1523,7 +1577,8 @@
       "ക",
       "ള",
       "ി"
-    ]
+    ],
+    "sequence": 4
   },
   {
     "wordId": "tm004",
@@ -1549,7 +1604,8 @@
       "ഓ",
       "ട",
       "ു"
-    ]
+    ],
+    "sequence": 5
   },
   {
     "wordId": "tm005",
@@ -1578,6 +1634,7 @@
       "ി",
       "ക്ക",
       "ു"
-    ]
+    ],
+    "sequence": 6
   }
 ]

@@ -53,6 +53,16 @@ const seedDatabaseIfNeeded = async (WordModel = WordItem) => {
     w253: ['m021', 'mc003', 'm023', 'm010', 'm005', 'm011', 'm038']
   };
 
+  const REPAIRED_L17_20_IDS = new Set([
+    's027', 's036', 'c014',
+    's037', 's038', 's039', 's040', 's041', 's042', 's043', 's044'
+  ]);
+  const L17_20_SYNC_FIELDS = [
+    'malayalamText', 'englishTranslation', 'phonetic',
+    'baseWord', 'morphedBase', 'targetSuffix',
+    'distractorSuffixes', 'requiredCharacters', 'examples'
+  ];
+
   const operations = allWords.map((word) => {
     const insertDoc = { ...word };
     const safeUpdates = {};
@@ -72,6 +82,14 @@ const seedDatabaseIfNeeded = async (WordModel = WordItem) => {
     if (Object.prototype.hasOwnProperty.call(REPAIRED_PREREQS, word.wordId)) {
       safeUpdates.prerequisites = REPAIRED_PREREQS[word.wordId];
       delete insertDoc.prerequisites;
+    }
+    if (REPAIRED_L17_20_IDS.has(word.wordId)) {
+      L17_20_SYNC_FIELDS.forEach((field) => {
+        if (Object.prototype.hasOwnProperty.call(word, field)) {
+          safeUpdates[field] = word[field];
+          delete insertDoc[field];
+        }
+      });
     }
 
     const update = {

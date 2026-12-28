@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026.12.28.027] - 2026-12-28
+### Fixed & Improved (FIX-L17-20: Lessons 17–20 Sequence, Deduplication, L19 `-യിൽ` Alignment & Seeder Self-Heal)
+- **Seed Data (`server/data/seed-200.json`):**
+  - Added deterministic numeric `sequence` (`1..N` per lesson, concepts at `1`) to all 36 items in Lessons 17–20.
+  - Replaced duplicate `s027` (L17) in place with `ചേച്ചിമാർ` (`Older sisters`, `chechimaar`, `മാർ`).
+  - Replaced duplicate `s036` (L18) in place with `മതിലിൽ` (`On the wall`, `mathilil`, `ലിൽ`).
+  - Added 3 `examples` to `c014` (`പെട്ടിയിൽ`, `മേശയിൽ`, `കടയിൽ`) and aligned `s037–s044` in place to `-യിൽ` items (`തലയിൽ`, `കസേരയിൽ`, `മേശയിൽ`, `കടയിൽ`, `ചെടിയിൽ`, `നദിയിൽ`, `മുറിയിൽ`, `തൊടിയിൽ`).
+- **Non-Destructive Self-Heal (`server/seeder.js`):** Added `REPAIRED_L17_20_IDS` fields to `$set` while deleting those keys from `$setOnInsert` (strictly mutually exclusive, zero `deleteMany`).
+- **Audio Parity Note:** 22/22 letter MP3s already exist; regenerate the 10 stale word MP3s (`s027.mp3`, `s036.mp3`, `s037.mp3`–`s044.mp3`) locally via `cd server && npm run audio:generate -- --force` (or delete those 10 files and run `npm run audio:generate`).
+- **Verification (GREEN):** Pure-Node L17–20 check PASS (`0` missing seq, `0` dupes, `3` `c014` examples, `0` non-`യിൽ`, `0` broken/forward prereqs, `0` morph/split mismatches); non-Mongo Jest suites 4/4, 21/21 PASS.
+
 ## [2026.12.28.026] - 2026-12-28
 ### Fixed (FIX-CYCLE-01: Resolve Cycle 3 / Cycle 4 Overlap at Lesson 25 via Seeder `unlockCycle` Sync)
 - **Diagnosis:** All 3 seed JSON files already have strictly non-overlapping cycles (`C1: L1-14`, `C2: L15-20`, `C3: L21-25`, `C4: 0 items`). All 22 Lesson 25 items in `seed-300.json` have `unlockCycle: 3`. The `Expected < 25, Received: 25` failure in MongoDB came from stale pre-`DATA-03` `Word` documents still holding `unlockCycle: 4` because `seedDatabaseIfNeeded()` did not include `unlockCycle` in its safe `$set` sync.

@@ -206,6 +206,7 @@ export const AuthProvider = ({ children }) => {
       if (!getAuthToken()) return data;
       if (data.profiles) {
         setAccount(prev => {
+          if (!getAuthToken()) return null;
           const updated = prev
             ? { ...prev, ...(data.email ? { email: data.email } : {}), profiles: data.profiles }
             : { ...(data.email ? { email: data.email } : {}), profiles: data.profiles };
@@ -213,6 +214,7 @@ export const AuthProvider = ({ children }) => {
           return updated;
         });
         setActiveProfile(prev => {
+          if (!getAuthToken()) return null;
           const storedId = getStoredProfileId();
           if (prev) {
             const refreshed = data.profiles.find(p => p.profileId === prev.profileId);

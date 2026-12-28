@@ -85,15 +85,27 @@ async function generateRevisionPayload(userId) {
   return payload;
 }
 
+function shuffleArray(items, rng = Math.random) {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
 /**
  * Generate Lesson Payload:
  * Refactored Pedagogical Logic (3-Act Structure):
- * 1. Fetches ALL items for the lessonId.
+ * 1. Fetches ALL core (non-practice-only) items for the lessonId.
  * 2. Filters items based on prerequisites (Prereqs must have correctCount > 0).
  * 3. Returns a slice of unlocked items to maintain "Bundle" cognitive load.
+ *    Act 1 (concept, trace, match) stays strictly ordered by sequence.
+ *    Act 2/3 (build, suffix, tense, scramble) shuffles on replay.
  */
-async function generateLessonPayload(userId, lessonId, completedIds = []) {
-  const words = await Word.find({ lessonId: parseInt(lessonId) }).sort({ sequence: 1 });
+async function generateLessonPayload(userId, lessonId, completedIds = [], options = {}) {
+  const rawWords = await Word.find({ lessonId: parseInt(lessonId) }).sort({ sequence: 1 });
+  const words = (Array.isArray(rawWords) ? rawWords : []).filter(w => w && w.isPracticeOnly !== true);
   
   if (!words || words.length === 0) return [];
 
@@ -106,9 +118,12 @@ async function generateLessonPayload(userId, lessonId, completedIds = []) {
     userProgress.filter(p => p && p.correctCount > 0).map(p => p.itemId)
   );
 
-  // Detect Replay: Has the user completed this lesson before?
+  // Detect Replay: Has the user completed this lesson before, or explicit replay flag?
   const user = await User.findOne({ userId });
-  const isReplay = user && user.lessonHistory && user.lessonHistory.some(h => h.lessonId === parseInt(lessonId));
+  const isReplay =
+    Boolean(options && options.replay) ||
+    Boolean(user && user.lessonHistory && user.lessonHistory.some(h => h.lessonId === parseInt(lessonId)));
+  const rng = options && typeof options.rng === 'function' ? options.rng : Math.random;
   const completedSet = new Set(completedIds);
 
   const payload = [];
@@ -139,7 +154,8 @@ async function generateLessonPayload(userId, lessonId, completedIds = []) {
       ...w.toObject(),
       itemId: w.wordId,
       itemType: itype,
-      showTutorial: !progress
+      showTutorial: !progress,
+      ...(isReplay ? { isReplay: true, replayTier: 'mastery_bonus', bonusMultiplier: 1.5 } : {})
     };
 
     if (w.lessonType === 'trace') {
@@ -165,12 +181,16 @@ async function generateLessonPayload(userId, lessonId, completedIds = []) {
   
   const nonConcepts = payload.filter(p => p.lessonType !== 'concept');
   
-  // Pedagogical Grouping: Trace items (Alphabets) before others (Words/Sentences)
+  // Pedagogical Grouping:
+  // Act 1 (concept, trace, match) stays strictly ordered by numeric sequence.
+  // Act 2/3 (build, suffix, tense, scramble) shuffles on replay without dropping items.
   const traces = nonConcepts.filter(p => p.lessonType === 'trace');
-  const others = nonConcepts.filter(p => p.lessonType !== 'trace');
+  const matches = nonConcepts.filter(p => p.lessonType === 'match');
+  const act2And3Raw = nonConcepts.filter(p => p.lessonType !== 'trace' && p.lessonType !== 'match');
+  const act2And3 = isReplay && act2And3Raw.length > 1 ? shuffleArray(act2And3Raw, rng) : act2And3Raw;
 
   // Return the first concept (if any) and the next gameplay items
-  const bundle = [...firstConcept, ...traces, ...others].slice(0, TARGET_BUNDLE_SIZE);
+  const bundle = [...firstConcept, ...traces, ...matches, ...act2And3].slice(0, TARGET_BUNDLE_SIZE);
 
   // --- SRS-PAD-01: DYNAMIC WEAK-ITEM BACKFILL ---
   // Only pad sparse non-concept gameplay bundles for real learners.
@@ -333,12 +353,74 @@ async function getOrCreateUserProfile(userId, account = null) {
   return user;
 }
 
+/**
+ * Generate Daily Practice Payload (PRAC-01):
+ * Strictly gated to practice-only words where minLessonRequired <= user.currentLesson.
+ * Prioritizes unseen words before weak previously-seen SRS items.
+ */
+async function generateDailyPracticePayload(userId, targetCount = 10) {
+  const user = await getOrCreateUserProfile(userId);
+  const currentLesson = user && typeof user.currentLesson === 'number' ? user.currentLesson : 1;
+
+  const rawEligible = await Word.find({
+    isPracticeOnly: true,
+    minLessonRequired: { $lte: currentLesson }
+  });
+
+  const eligible = (Array.isArray(rawEligible) ? rawEligible : [])
+    .map(w => (typeof w.toObject === 'function' ? w.toObject() : { ...w }))
+    .filter(w => w.isPracticeOnly === true && (w.minLessonRequired || 1) <= currentLesson);
+
+  const rawProgress = await Progress.find({ userId, itemType: 'word' });
+  const progressList = Array.isArray(rawProgress) ? rawProgress : [];
+  const progressMap = new Map(progressList.map(p => [p.itemId, p]));
+
+  const unseen = eligible.filter(w => !progressMap.has(w.wordId));
+  const seen = eligible
+    .filter(w => progressMap.has(w.wordId))
+    .sort((a, b) => {
+      const pa = progressMap.get(a.wordId);
+      const pb = progressMap.get(b.wordId);
+      const accA = pa.encounters > 0 ? (pa.correctCount || 0) / pa.encounters : 0;
+      const accB = pb.encounters > 0 ? (pb.correctCount || 0) / pb.encounters : 0;
+      if (accA !== accB) return accA - accB;
+      if ((pb.errorCount || 0) !== (pa.errorCount || 0)) return (pb.errorCount || 0) - (pa.errorCount || 0);
+      return (pa.srsWeight || 1.0) - (pb.srsWeight || 1.0);
+    });
+
+  const limit = Math.max(1, Math.min(10, parseInt(targetCount) || 10));
+  const selected = [...unseen, ...seen].slice(0, limit).map(w => ({
+    ...w,
+    itemId: w.wordId,
+    itemType: 'word'
+  }));
+
+  let streak = 0;
+  if (user && user.lastRevisionDate) {
+    const daysSince = Math.floor((Date.now() - new Date(user.lastRevisionDate).getTime()) / (1000 * 60 * 60 * 24));
+    if (daysSince <= 1) streak = 1;
+  }
+
+  return {
+    items: selected,
+    meta: {
+      userId: user?.userId || userId,
+      currentLesson,
+      eligiblePoolSize: eligible.length,
+      unseenRemaining: unseen.length,
+      bonusPoints: selected.length * 10,
+      streak
+    }
+  };
+}
+
 module.exports = {
   QA_TEST_USER_ID,
   calculateNewWeight,
   evaluateGraduation,
   generateRevisionPayload,
   generateLessonPayload,
+  generateDailyPracticePayload,
   generateActPreview,
   getOrCreateUserProfile
 };

@@ -25,9 +25,9 @@ router.get('/session/cycle/lessons', async (req, res) => {
     const { cycleId } = req.query;
     const cid = parseInt(cycleId) || 1;
     
-    // Find the lowest and highest lessonId assigned to any word in this cycle
-    const minWord = await Word.findOne({ unlockCycle: cid }).sort({ lessonId: 1 });
-    const maxWord = await Word.findOne({ unlockCycle: cid }).sort({ lessonId: -1 });
+    // Find the lowest and highest lessonId assigned to any core word in this cycle
+    const minWord = await Word.findOne({ unlockCycle: cid, isPracticeOnly: { $ne: true } }).sort({ lessonId: 1 });
+    const maxWord = await Word.findOne({ unlockCycle: cid, isPracticeOnly: { $ne: true } }).sort({ lessonId: -1 });
     
     const startLessonId = minWord ? minWord.lessonId : 0;
     const endLessonId = maxWord ? maxWord.lessonId : 0;
@@ -58,10 +58,25 @@ router.get('/session/revision', async (req, res) => {
  */
 router.get('/session/lesson', async (req, res) => {
   try {
-    const { userId, lessonId, completed } = req.query;
+    const { userId, lessonId, completed, replay } = req.query;
     const completedIds = completed ? completed.split(',') : [];
-    const bundle = await srsEngine.generateLessonPayload(userId, parseInt(lessonId) || 1, completedIds);
+    const options = replay === 'true' ? { replay: true } : {};
+    const bundle = await srsEngine.generateLessonPayload(userId, parseInt(lessonId) || 1, completedIds, options);
     res.json(bundle);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+/**
+ * GET /api/practice/daily
+ * Returns 8-10 strictly gated practice-only words where minLessonRequired <= user.currentLesson.
+ */
+router.get('/practice/daily', async (req, res) => {
+  try {
+    const { userId, limit } = req.query;
+    const payload = await srsEngine.generateDailyPracticePayload(userId, limit);
+    res.json(payload);
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
@@ -73,10 +88,11 @@ router.get('/session/lesson', async (req, res) => {
  */
 router.get('/game/lesson/:lessonId', async (req, res) => {
   try {
-    const { act, userId, completed } = req.query;
+    const { act, userId, completed, replay } = req.query;
     const lessonId = parseInt(req.params.lessonId) || 1;
     const completedIds = completed ? completed.split(',') : [];
-    const bundle = await srsEngine.generateLessonPayload(userId, lessonId, completedIds);
+    const options = replay === 'true' ? { replay: true } : {};
+    const bundle = await srsEngine.generateLessonPayload(userId, lessonId, completedIds, options);
     res.json(bundle);
   } catch (error) {
     res.status(500).json({ error: error.message });
@@ -166,8 +182,8 @@ router.get('/words/next', async (req, res) => {
     const { userId, cycle } = req.query;
     const targetCycle = parseInt(cycle) || 1;
 
-    // 1. Get all words available in this cycle and below
-    const availableWords = await Word.find({ unlockCycle: { $lte: targetCycle } });
+    // 1. Get all core words available in this cycle and below
+    const availableWords = await Word.find({ unlockCycle: { $lte: targetCycle }, isPracticeOnly: { $ne: true } });
     
     // 2. Get user progress for these words
     const wordIds = availableWords.map(w => w.wordId);

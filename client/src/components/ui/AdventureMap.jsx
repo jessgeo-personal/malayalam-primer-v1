@@ -1,15 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { useProgress } from '../../context';
+import { useProgress, useAuth } from '../../context';
 import MasteryStrip from './MasteryStrip';
 import { getApiUrl } from '../../utils/api';
 import { audioEngine } from '../../services/audioEngine';
 
 const AdventureMap = ({ characters, onSelectLesson, onStartRevision }) => {
+  const { isAuthenticated } = useAuth();
   const { 
     userId,
     needsRevision, 
     startRevision, 
-    startLesson, 
+    startLesson,
+    dailyPracticeMeta,
+    startDailyPractice,
     currentLesson, 
     activeLesson,
     activeLessonId,
@@ -223,6 +226,35 @@ const AdventureMap = ({ characters, onSelectLesson, onStartRevision }) => {
           {needsRevision ? 'START PRACTICE' : 'DONE'}
         </button>
       </div>
+
+      {/* 2b. Daily Practice Bank Card (Authenticated only, PRAC-02) */}
+      {isAuthenticated && dailyPracticeMeta && (
+        <div
+          data-testid="daily-practice-card"
+          className="p-6 sm:p-8 rounded-bento bg-amber-50 border-2 border-amber-300 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-6 transition-all"
+        >
+          <div className="flex flex-col gap-2">
+            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-700">
+              Bonus Word Bank · Streak {dailyPracticeMeta.streak ?? 0}d
+            </span>
+            <h3 className="text-2xl font-black italic uppercase text-[#1A1E26]">
+              Daily Practice
+            </h3>
+            <p className="text-xs font-semibold text-stone-600">
+              {dailyPracticeMeta.unseenRemaining ?? 0} new of {dailyPracticeMeta.eligiblePoolSize ?? 0} unlocked words · +{dailyPracticeMeta.bonusPoints ?? 0} bonus pts
+            </p>
+          </div>
+          <button
+            type="button"
+            data-testid="daily-practice-start-btn"
+            onClick={() => startDailyPractice && startDailyPractice()}
+            disabled={(dailyPracticeMeta.eligiblePoolSize ?? 0) === 0}
+            className="btn-pill bg-[#1A1E26] hover:bg-slate-800 text-white px-6 py-3.5 text-sm font-black tracking-wider whitespace-nowrap disabled:opacity-40 cursor-pointer"
+          >
+            START DAILY PRACTICE
+          </button>
+        </div>
+      )}
 
       {/* 3. Adventure Map (Train Engine and Lesson Bogeys) */}
       <div className="flex flex-col gap-4">

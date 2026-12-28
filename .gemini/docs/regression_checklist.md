@@ -52,8 +52,8 @@
 - [x] Intra-Lesson Scroll Guard (UI-04): Multi-target scroll reset (`window`, `documentElement`, `body`, `main`) on `currentIndex` change and in `TracingCanvas.jsx` `handleDone`.
 
 ## Test Suite Parity
-- [x] Backend Suite (`server`): 4/4 non-Mongo suites (21/21 tests) passing in sandbox; Mongo-backed suites require local MongoDB (`server/` unchanged in `AUTH-09`).
-- [x] Frontend Suite (`client`): 15 test suites, 99 tests passing (100% green).
+- [x] Backend Suite (`server`): `practice.test.js` (4/4) & non-Mongo suites passing in sandbox; Mongo-backed suites (`audio.test.js`, DB integrity block) require local MongoDB.
+- [x] Frontend Suite (`client`): 16 test suites, 102 tests passing (100% green).
 
 ## Dictionary, Seeder & NFC Hardening (FIX-L1-16)
 - [x] Lesson 13 `wb012` (`ഓടു`) Split Fix: `requiredCharacters` corrected from `["ഓ","ഡ","ു"]` to `["ഓ","ട","ു"]` (`ട`, `U+0D1F`), unblocking Act 2 completion.
@@ -88,4 +88,14 @@
 - [x] Lesson 19 `-യിൽ` Alignment: `c014` has 3 examples (`പെട്ടിയിൽ`, `മേശയിൽ`, `കടയിൽ`) and all 9 suffix items (`s037–s045`) use `targetSuffix: "യിൽ"`.
 - [x] Non-Destructive Self-Heal (`server/seeder.js`): Updated fields for `s027`, `s036`, `c014`, `s037–s044` written via `$set` and deleted from `$setOnInsert` (mutually exclusive keys).
 - [x] Letter Audio Parity: 22/22 unique characters in updated L17–19 items have `letter_<hex>.mp3` files; note 10 stale word MP3s (`s027.mp3`, `s036.mp3`, `s037.mp3–s044.mp3`) require local regeneration.
+
+## Replay Randomization & Gated Daily Practice Bank (PRAC-01)
+- [x] Schema Fields (`server/models/Word.js`): Added indexed `isPracticeOnly` (default `false`) and `minLessonRequired` (default `1`).
+- [x] Practice Bank (`server/data/seed-practice.json`): 232 net-new single words (`prac_001`–`prac_232`) 100% buildable with L1–16 traced characters, matching `L1:1, L2:24, L3:11, L4:46, L5:19, L6:13, L7:63, L8:14, L9:34, L10:3, L13:4`, 100% NFC split match, and zero collisions with `seed-100/200/300.json`.
+- [x] Non-Destructive Sync (`server/seeder.js`): Loads `seed-practice.json` and syncs via `bulkWrite` upsert with mutually exclusive `$set` / `$setOnInsert` keys; zero `deleteMany`, zero `User`/`Progress` mutations.
+- [x] Replay Randomization (`server/services/srsEngine.js`): Act 1 (`concept`, `trace`, `match`) remains strictly ordered by numeric `sequence`; Act 2/3 (`build`, `suffix`, `tense`, `scramble`) shuffles via Fisher-Yates on replay (`lessonHistory` or `replay=true`) without dropping items, attaching `{ isReplay, replayTier, bonusMultiplier }`.
+- [x] Daily Practice API (`GET /api/practice/daily?userId=...`): Strictly gated to `isPracticeOnly: true` and `minLessonRequired <= user.currentLesson`, returning 8–10 items (prioritizing unseen before weak SRS backfill) with `{ items, meta }`.
+- [x] Daily Practice UI & Replay Tier Badge (`PRAC-02`): Authenticated `AdventureMap` displays the Daily Practice card (`unseenRemaining`, `eligiblePoolSize`, `bonusPoints`, `streak`) with `START DAILY PRACTICE`; hidden and never fetched when logged out. Replayed lessons display `Replay Tier {tier} · Bonus ×{multiplier}` in the lesson header. Practice sessions run in `sessionMode: 'practice'` without mutating `User.lessonHistory` or `currentLesson`.
+- [x] Practice Audio Pipeline (`PRAC-02`): `server/scripts/generate-audio.js` includes `seed-practice.json` for optional incremental batch MP3 generation.
+- [x] Logout Updater Race Hardening (`PRAC-02` / `AUTH-08b`): Guarded queued React state updaters inside `AuthContext.fetchProfiles()` with `if (!getAuthToken()) return null;` so late responses cannot re-write `mp_account` after logout.
 

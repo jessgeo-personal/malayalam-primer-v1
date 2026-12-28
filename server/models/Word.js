@@ -13,6 +13,8 @@ const wordItemSchema = new mongoose.Schema({
   sequence: { type: Number, default: 0 },
   lessonType: { type: String, enum: ['trace', 'match', 'build', 'suffix', 'concept', 'tense', 'scramble'], default: 'build' },
   isSummary: { type: Boolean, default: false },
+  isPracticeOnly: { type: Boolean, default: false, index: true },
+  minLessonRequired: { type: Number, default: 1, index: true },
   
   // Sentence Scrambler (Capstone)
   sentenceParts: [{ type: String }],

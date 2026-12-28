@@ -10,16 +10,19 @@ const WordItem = require('./models/Word');
 const seed100Path = path.join(__dirname, 'data', 'seed-100.json');
 const seed200Path = path.join(__dirname, 'data', 'seed-200.json');
 const seed300Path = path.join(__dirname, 'data', 'seed-300.json');
+const seedPracticePath = path.join(__dirname, 'data', 'seed-practice.json');
 
 const loadSeedWords = () => {
   const words100 = fs.existsSync(seed100Path) ? JSON.parse(fs.readFileSync(seed100Path, 'utf-8')) : [];
   const words200 = fs.existsSync(seed200Path) ? JSON.parse(fs.readFileSync(seed200Path, 'utf-8')) : [];
   const words300 = fs.existsSync(seed300Path) ? JSON.parse(fs.readFileSync(seed300Path, 'utf-8')) : [];
+  const practiceWords = fs.existsSync(seedPracticePath) ? JSON.parse(fs.readFileSync(seedPracticePath, 'utf-8')) : [];
   return {
     words100,
     words200,
     words300,
-    allWords: [...words100, ...words200, ...words300]
+    practiceWords,
+    allWords: [...words100, ...words200, ...words300, ...practiceWords]
   };
 };
 
@@ -90,6 +93,19 @@ const seedDatabaseIfNeeded = async (WordModel = WordItem) => {
           delete insertDoc[field];
         }
       });
+    }
+
+    if (word.isPracticeOnly === true) {
+      safeUpdates.isPracticeOnly = true;
+      delete insertDoc.isPracticeOnly;
+      if (typeof word.minLessonRequired === 'number' && !Number.isNaN(word.minLessonRequired)) {
+        safeUpdates.minLessonRequired = word.minLessonRequired;
+        delete insertDoc.minLessonRequired;
+      }
+      if (Array.isArray(word.requiredCharacters)) {
+        safeUpdates.requiredCharacters = word.requiredCharacters;
+        delete insertDoc.requiredCharacters;
+      }
     }
 
     const update = {

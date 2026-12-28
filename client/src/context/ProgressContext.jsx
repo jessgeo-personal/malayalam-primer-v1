@@ -37,6 +37,7 @@ export const ProgressProvider = ({ children }) => {
       setNeedsRevision(false);
       setCurrentLesson(1);
       setLessonHistory([]);
+      setDailyPracticeMeta(null);
     }
   }, [activeProfileId, isAuthenticated, hasAuthProvider]);
 
@@ -64,8 +65,27 @@ export const ProgressProvider = ({ children }) => {
   const [currentLesson, setCurrentLesson] = useState(1);
   const [lessonHistory, setLessonHistory] = useState([]);
   const [isConnected, setIsConnected] = useState(null); // null: checking, true: ok, false: fail
+  const [dailyPracticeMeta, setDailyPracticeMeta] = useState(null);
 
   const currentItem = sessionItems[currentIndex] || null;
+
+  const fetchDailyPractice = async (id = userId) => {
+    const isQa = id === QA_TEST_USER_ID;
+    if (!id) return null;
+    if (hasAuthProvider && !isAuthenticated && !isQa) return null;
+
+    try {
+      const response = await authFetch(getApiUrl(`/api/practice/daily?userId=${id}`));
+      if (!response.ok) return null;
+      const data = await response.json();
+      if (data && data.meta) {
+        setDailyPracticeMeta(data.meta);
+      }
+      return data;
+    } catch (err) {
+      return null;
+    }
+  };
 
   const fetchStats = async (id = userId) => {
     const targetId = id;
@@ -85,6 +105,7 @@ export const ProgressProvider = ({ children }) => {
       setCurrentCycle(data.currentCycle || 1);
       setCycleProgress(data.cycleProgress || 0);
       setIsConnected(true);
+      fetchDailyPractice(targetId);
     } catch (err) {
       console.error(err);
       setIsConnected(false);
@@ -144,6 +165,34 @@ export const ProgressProvider = ({ children }) => {
         await completeSession(0, 'revision');
       } else {
         setSessionItems(data);
+        setCurrentIndex(0);
+      }
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const startDailyPractice = async () => {
+    if (!userId) return;
+    if (hasAuthProvider && !isAuthenticated && userId !== QA_TEST_USER_ID) return;
+    setLoading(true);
+    setSessionErrors(0);
+    setSessionStats({ correct: 0, errors: 0 });
+    setCompletedItems(new Set());
+    setItemFailCounts({});
+    try {
+      const data = await fetchDailyPractice(userId);
+      const items = data && Array.isArray(data.items) ? data.items : [];
+      if (items.length === 0) {
+        setSessionMode('map');
+        setSessionStatus('idle');
+      } else {
+        setActiveLessonId(null);
+        setSessionMode('practice');
+        setSessionStatus('active');
+        setSessionItems(items);
         setCurrentIndex(0);
       }
     } catch (err) {
@@ -269,7 +318,9 @@ export const ProgressProvider = ({ children }) => {
   const completeSession = async (errors, mode, lessonId) => {
     setLoading(true);
     try {
-      if (mode === 'revision') {
+      if (mode === 'practice') {
+        setLastStars(3);
+      } else if (mode === 'revision') {
         await authFetch(getApiUrl('/api/session/revision/complete'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -353,6 +404,7 @@ export const ProgressProvider = ({ children }) => {
       setNeedsRevision(false);
       setCurrentLesson(1);
       setLessonHistory([]);
+      setDailyPracticeMeta(null);
     };
 
     window.addEventListener('mp-logout', handleLogout);
@@ -389,6 +441,9 @@ export const ProgressProvider = ({ children }) => {
       currentCycle,
       cycleProgress,
       isConnected,
+      dailyPracticeMeta,
+      fetchDailyPractice,
+      startDailyPractice,
       startRevision,
       startLesson,
       updateProgress,

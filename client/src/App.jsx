@@ -338,9 +338,21 @@ const AppContent = () => {
                     {masteredCharacters.length > 6 && <span className="text-[10px] font-black text-slate-300 flex items-center">+</span>}
                   </div>
                 </div>
+                {currentItem?.isReplay && (
+                  <span
+                    data-testid="replay-tier-badge"
+                    className="px-3 py-1.5 rounded-pill text-[10px] font-black uppercase tracking-widest bg-amber-500 text-white shadow-sm"
+                  >
+                    Replay Tier {currentItem.replayTier ?? 1} · Bonus ×{currentItem.bonusMultiplier ?? 1.5}
+                  </span>
+                )}
                 <span className={`px-4 py-1.5 rounded-pill text-[10px] font-black uppercase tracking-widest text-white shadow-sm
-                  ${sessionMode === 'revision' ? 'bg-prime-periwinkle' : 'bg-prime-teal-green'}`}>
-                  {sessionMode === 'revision' ? `Daily Practice: Cycle ${currentCycle}` : `Active Lesson: ${activeLessonId}`}
+                  ${sessionMode === 'revision' || sessionMode === 'practice' ? 'bg-prime-periwinkle' : 'bg-prime-teal-green'}`}>
+                  {sessionMode === 'revision'
+                    ? `Daily Practice: Cycle ${currentCycle}`
+                    : sessionMode === 'practice'
+                      ? 'Daily Practice'
+                      : `Active Lesson: ${activeLessonId}`}
                 </span>
               </div>
             </div>

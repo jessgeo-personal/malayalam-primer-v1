@@ -18,8 +18,8 @@ describe('Database Curriculum Integrity', () => {
     const ranges = [];
 
     for (const cid of cycles) {
-      const minWord = await Word.findOne({ unlockCycle: cid }).sort({ lessonId: 1 });
-      const maxWord = await Word.findOne({ unlockCycle: cid }).sort({ lessonId: -1 });
+      const minWord = await Word.findOne({ unlockCycle: cid, isPracticeOnly: { $ne: true } }).sort({ lessonId: 1 });
+      const maxWord = await Word.findOne({ unlockCycle: cid, isPracticeOnly: { $ne: true } }).sort({ lessonId: -1 });
 
       if (minWord && maxWord) {
         ranges.push({ cycle: cid, start: minWord.lessonId, end: maxWord.lessonId });
@@ -42,7 +42,8 @@ describe('Database Curriculum Integrity', () => {
   test('Every word with a lessonType build/suffix must have a lessonId > 0', async () => {
     const invalidWords = await Word.find({ 
       lessonType: { $in: ['build', 'suffix'] },
-      lessonId: { $lte: 0 }
+      lessonId: { $lte: 0 },
+      isPracticeOnly: { $ne: true }
     });
     
     expect(invalidWords.length).toBe(0);

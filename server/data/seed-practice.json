@@ -1,0 +1,6099 @@
+[
+  {
+    "wordId": "prac_001",
+    "malayalamText": "ആമ",
+    "englishTranslation": "Tortoise / turtle",
+    "phonetic": "Aama",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ആ",
+      "മ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 1,
+    "prerequisites": [
+      "m009",
+      "m005"
+    ]
+  },
+  {
+    "wordId": "prac_002",
+    "malayalamText": "അട",
+    "englishTranslation": "Traditional steamed rice parcel / pancake",
+    "phonetic": "Ada",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "അ",
+      "ട"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 2,
+    "prerequisites": [
+      "m004",
+      "m018"
+    ]
+  },
+  {
+    "wordId": "prac_003",
+    "malayalamText": "അമ്മാവൻ",
+    "englishTranslation": "Maternal uncle",
+    "phonetic": "Ammaavan",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "അ",
+      "മ്മ",
+      "ാ",
+      "വ",
+      "ൻ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 2,
+    "prerequisites": [
+      "m004",
+      "m006",
+      "m011",
+      "m016",
+      "m012"
+    ]
+  },
+  {
+    "wordId": "prac_004",
+    "malayalamText": "അവൻ",
+    "englishTranslation": "He / him",
+    "phonetic": "Avan",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "അ",
+      "വ",
+      "ൻ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 2,
+    "prerequisites": [
+      "m004",
+      "m016",
+      "m012"
+    ]
+  },
+  {
+    "wordId": "prac_005",
+    "malayalamText": "അവൾ",
+    "englishTranslation": "She / her",
+    "phonetic": "Aval",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "അ",
+      "വ",
+      "ൾ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 2,
+    "prerequisites": [
+      "m004",
+      "m016",
+      "m025"
+    ]
+  },
+  {
+    "wordId": "prac_006",
+    "malayalamText": "ആട",
+    "englishTranslation": "Garment / dress / cloth",
+    "phonetic": "Aada",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ആ",
+      "ട"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 2,
+    "prerequisites": [
+      "m009",
+      "m018"
+    ]
+  },
+  {
+    "wordId": "prac_007",
+    "malayalamText": "ആടി",
+    "englishTranslation": "Danced / swung (past tense of ആടുക / aaduka)",
+    "phonetic": "Aadi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ആ",
+      "ട",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 2,
+    "prerequisites": [
+      "m009",
+      "m018",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_008",
+    "malayalamText": "ഇടി",
+    "englishTranslation": "Thunder / punch / blow",
+    "phonetic": "Idi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഇ",
+      "ട",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 2,
+    "prerequisites": [
+      "m001",
+      "m018",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_009",
+    "malayalamText": "എളിമ",
+    "englishTranslation": "Humility / modesty",
+    "phonetic": "Elima",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "എ",
+      "ള",
+      "ി",
+      "മ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 2,
+    "prerequisites": [
+      "m013",
+      "m022",
+      "m023",
+      "m005"
+    ]
+  },
+  {
+    "wordId": "prac_010",
+    "malayalamText": "കള",
+    "englishTranslation": "Weed (unwanted plant)",
+    "phonetic": "Kala",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ള"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 2,
+    "prerequisites": [
+      "m021",
+      "m022"
+    ]
+  },
+  {
+    "wordId": "prac_011",
+    "malayalamText": "കാവ്",
+    "englishTranslation": "Sacred grove",
+    "phonetic": "Kaavu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ാ",
+      "വ",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 2,
+    "prerequisites": [
+      "m021",
+      "m011",
+      "m016",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_012",
+    "malayalamText": "കേമൻ",
+    "englishTranslation": "Champion / ace / superior one",
+    "phonetic": "Keman",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "േ",
+      "മ",
+      "ൻ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 2,
+    "prerequisites": [
+      "m021",
+      "m019",
+      "m005",
+      "m012"
+    ]
+  },
+  {
+    "wordId": "prac_013",
+    "malayalamText": "ചിട്ട",
+    "englishTranslation": "Discipline / order / neatness / system",
+    "phonetic": "Chitta",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ച",
+      "ി",
+      "ട്ട"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 2,
+    "prerequisites": [
+      "m007",
+      "m023",
+      "m024"
+    ]
+  },
+  {
+    "wordId": "prac_014",
+    "malayalamText": "ചീകി",
+    "englishTranslation": "Combed (past participle of ചീകുക / cheekuka)",
+    "phonetic": "Cheeki",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ച",
+      "ീ",
+      "ക",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 2,
+    "prerequisites": [
+      "m007",
+      "m017",
+      "m021",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_015",
+    "malayalamText": "ചെടി",
+    "englishTranslation": "Plant / shrub",
+    "phonetic": "Chedi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ച",
+      "െ",
+      "ട",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 2,
+    "prerequisites": [
+      "m007",
+      "m015",
+      "m018",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_016",
+    "malayalamText": "ചെവി",
+    "englishTranslation": "Ear",
+    "phonetic": "Chevi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ച",
+      "െ",
+      "വ",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 2,
+    "prerequisites": [
+      "m007",
+      "m015",
+      "m016",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_017",
+    "malayalamText": "തടി",
+    "englishTranslation": "Wood / timber / log",
+    "phonetic": "Thadi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ത",
+      "ട",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 2,
+    "prerequisites": [
+      "m002",
+      "m018",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_018",
+    "malayalamText": "തവള",
+    "englishTranslation": "Frog",
+    "phonetic": "Thavala",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ത",
+      "വ",
+      "ള"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 2,
+    "prerequisites": [
+      "m002",
+      "m016",
+      "m022"
+    ]
+  },
+  {
+    "wordId": "prac_019",
+    "malayalamText": "തവിട്ട്",
+    "englishTranslation": "Brown (color noun/adjective)",
+    "phonetic": "Thavittu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ത",
+      "വ",
+      "ി",
+      "ട്ട",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 2,
+    "prerequisites": [
+      "m002",
+      "m016",
+      "m023",
+      "m024",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_020",
+    "malayalamText": "തള",
+    "englishTranslation": "Anklet / fetter / loop",
+    "phonetic": "Thala",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ത",
+      "ള"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 2,
+    "prerequisites": [
+      "m002",
+      "m022"
+    ]
+  },
+  {
+    "wordId": "prac_021",
+    "malayalamText": "തേൾ",
+    "englishTranslation": "Scorpion",
+    "phonetic": "Thel",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ത",
+      "േ",
+      "ൾ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 2,
+    "prerequisites": [
+      "m002",
+      "m019",
+      "m025"
+    ]
+  },
+  {
+    "wordId": "prac_022",
+    "malayalamText": "നാട്",
+    "englishTranslation": "Country / homeland / village",
+    "phonetic": "Naadu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ന",
+      "ാ",
+      "ട",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 2,
+    "prerequisites": [
+      "m010",
+      "m011",
+      "m018",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_023",
+    "malayalamText": "നാവ്",
+    "englishTranslation": "Tongue",
+    "phonetic": "Naavu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ന",
+      "ാ",
+      "വ",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 2,
+    "prerequisites": [
+      "m010",
+      "m011",
+      "m016",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_024",
+    "malayalamText": "വള",
+    "englishTranslation": "Bangle",
+    "phonetic": "Vala",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "ള"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 2,
+    "prerequisites": [
+      "m016",
+      "m022"
+    ]
+  },
+  {
+    "wordId": "prac_025",
+    "malayalamText": "വാൾ",
+    "englishTranslation": "Sword",
+    "phonetic": "Vaal",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "ാ",
+      "ൾ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 2,
+    "prerequisites": [
+      "m016",
+      "m011",
+      "m025"
+    ]
+  },
+  {
+    "wordId": "prac_026",
+    "malayalamText": "ഉമ്മ",
+    "englishTranslation": "Kiss",
+    "phonetic": "Umma",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഉ",
+      "മ്മ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 3,
+    "prerequisites": [
+      "m027",
+      "m006"
+    ]
+  },
+  {
+    "wordId": "prac_027",
+    "malayalamText": "കിണ്ടി",
+    "englishTranslation": "Traditional spouted water vessel",
+    "phonetic": "Kindi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ി",
+      "ണ്ട",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 3,
+    "prerequisites": [
+      "m021",
+      "m023",
+      "m028"
+    ]
+  },
+  {
+    "wordId": "prac_028",
+    "malayalamText": "കെണി",
+    "englishTranslation": "Trap / snare",
+    "phonetic": "Keni",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "െ",
+      "ണ",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 3,
+    "prerequisites": [
+      "m021",
+      "m015",
+      "m026",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_029",
+    "malayalamText": "ചെണ്ട",
+    "englishTranslation": "Chenda (traditional cylindrical percussion drum)",
+    "phonetic": "Chenda",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ച",
+      "െ",
+      "ണ്ട"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 3,
+    "prerequisites": [
+      "m007",
+      "m015",
+      "m028"
+    ]
+  },
+  {
+    "wordId": "prac_030",
+    "malayalamText": "നല്ലത്",
+    "englishTranslation": "Good / good thing",
+    "phonetic": "Nallathu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ന",
+      "ല്ല",
+      "ത",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 3,
+    "prerequisites": [
+      "m010",
+      "m030",
+      "m002",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_031",
+    "malayalamText": "നെല്ല്",
+    "englishTranslation": "Paddy / unhusked rice",
+    "phonetic": "Nellu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ന",
+      "െ",
+      "ല്ല",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 3,
+    "prerequisites": [
+      "m010",
+      "m015",
+      "m030",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_032",
+    "malayalamText": "മാല",
+    "englishTranslation": "Necklace / garland",
+    "phonetic": "Maala",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ാ",
+      "ല"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 3,
+    "prerequisites": [
+      "m005",
+      "m011",
+      "m029"
+    ]
+  },
+  {
+    "wordId": "prac_033",
+    "malayalamText": "വണ്ടി",
+    "englishTranslation": "Vehicle / cart",
+    "phonetic": "Vandi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "ണ്ട",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 3,
+    "prerequisites": [
+      "m016",
+      "m028",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_034",
+    "malayalamText": "വല",
+    "englishTranslation": "Net (fishing net / web)",
+    "phonetic": "Vala",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "ല"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 3,
+    "prerequisites": [
+      "m016",
+      "m029"
+    ]
+  },
+  {
+    "wordId": "prac_035",
+    "malayalamText": "വീണ",
+    "englishTranslation": "Veena (plucked string musical instrument)",
+    "phonetic": "Veena",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "ീ",
+      "ണ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 3,
+    "prerequisites": [
+      "m016",
+      "m017",
+      "m026"
+    ]
+  },
+  {
+    "wordId": "prac_036",
+    "malayalamText": "വെണ്ട",
+    "englishTranslation": "Okra / lady's finger",
+    "phonetic": "Venda",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "െ",
+      "ണ്ട"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 3,
+    "prerequisites": [
+      "m016",
+      "m015",
+      "m028"
+    ]
+  },
+  {
+    "wordId": "prac_037",
+    "malayalamText": "അമ്മയുടെ",
+    "englishTranslation": "Mother's (possessive form of അമ്മ)",
+    "phonetic": "Ammayude",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "അ",
+      "മ്മ",
+      "യ",
+      "ു",
+      "ട",
+      "െ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m004",
+      "m006",
+      "m038",
+      "m033",
+      "m018",
+      "m015"
+    ]
+  },
+  {
+    "wordId": "prac_038",
+    "malayalamText": "അരണ",
+    "englishTranslation": "Skink / garden lizard",
+    "phonetic": "Arana",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "അ",
+      "ര",
+      "ണ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m004",
+      "m031",
+      "m026"
+    ]
+  },
+  {
+    "wordId": "prac_039",
+    "malayalamText": "അരിമണി",
+    "englishTranslation": "Grain of rice (അരി = rice + മണി = grain/bead)",
+    "phonetic": "Arimani",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "അ",
+      "ര",
+      "ി",
+      "മ",
+      "ണ",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m004",
+      "m031",
+      "m023",
+      "m005",
+      "m026"
+    ]
+  },
+  {
+    "wordId": "prac_040",
+    "malayalamText": "അവളുടെ",
+    "englishTranslation": "Her / hers (possessive form of അവൾ)",
+    "phonetic": "Avalude",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "അ",
+      "വ",
+      "ള",
+      "ു",
+      "ട",
+      "െ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m004",
+      "m016",
+      "m022",
+      "m033",
+      "m018",
+      "m015"
+    ]
+  },
+  {
+    "wordId": "prac_041",
+    "malayalamText": "ഇര",
+    "englishTranslation": "Prey / bait / food (for animals/birds)",
+    "phonetic": "Ira",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഇ",
+      "ര"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m001",
+      "m031"
+    ]
+  },
+  {
+    "wordId": "prac_042",
+    "malayalamText": "ഉചിതമായ",
+    "englishTranslation": "Suitable / appropriate / proper",
+    "phonetic": "Uchithamaaya",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഉ",
+      "ച",
+      "ി",
+      "ത",
+      "മ",
+      "ാ",
+      "യ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m027",
+      "m007",
+      "m023",
+      "m002",
+      "m005",
+      "m011",
+      "m038"
+    ]
+  },
+  {
+    "wordId": "prac_043",
+    "malayalamText": "ഉടുത്തു",
+    "englishTranslation": "Wore / draped (clothes — past tense of ഉടുക്കുക / udukkuka)",
+    "phonetic": "Uduthu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഉ",
+      "ട",
+      "ു",
+      "ത്ത",
+      "ു"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m027",
+      "m018",
+      "m033",
+      "m036"
+    ]
+  },
+  {
+    "wordId": "prac_044",
+    "malayalamText": "ഉലുവ",
+    "englishTranslation": "Fenugreek",
+    "phonetic": "Uluva",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഉ",
+      "ല",
+      "ു",
+      "വ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m027",
+      "m029",
+      "m033",
+      "m016"
+    ]
+  },
+  {
+    "wordId": "prac_045",
+    "malayalamText": "എരിവ്",
+    "englishTranslation": "Spiciness / pungency / heat",
+    "phonetic": "Erivu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "എ",
+      "ര",
+      "ി",
+      "വ",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m013",
+      "m031",
+      "m023",
+      "m016",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_046",
+    "malayalamText": "എരുമ",
+    "englishTranslation": "Buffalo (female water buffalo)",
+    "phonetic": "Eruma",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "എ",
+      "ര",
+      "ു",
+      "മ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m013",
+      "m031",
+      "m033",
+      "m005"
+    ]
+  },
+  {
+    "wordId": "prac_047",
+    "malayalamText": "കര",
+    "englishTranslation": "Land / shore / bank",
+    "phonetic": "Kara",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ര"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m021",
+      "m031"
+    ]
+  },
+  {
+    "wordId": "prac_048",
+    "malayalamText": "കീരി",
+    "englishTranslation": "Mongoose",
+    "phonetic": "Keeri",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ീ",
+      "ര",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m021",
+      "m017",
+      "m031",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_049",
+    "malayalamText": "കുട",
+    "englishTranslation": "Umbrella",
+    "phonetic": "Kuda",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ു",
+      "ട"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m021",
+      "m033",
+      "m018"
+    ]
+  },
+  {
+    "wordId": "prac_050",
+    "malayalamText": "കുടിച്ചു",
+    "englishTranslation": "Drank (past tense of കുടിക്കുക / kudikkuka)",
+    "phonetic": "Kudichu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ു",
+      "ട",
+      "ി",
+      "ച്ച",
+      "ു"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m021",
+      "m033",
+      "m018",
+      "m023",
+      "m008"
+    ]
+  },
+  {
+    "wordId": "prac_051",
+    "malayalamText": "കുയിലമ്മ",
+    "englishTranslation": "Mother cuckoo (കുയിൽ = cuckoo + അമ്മ = mother)",
+    "phonetic": "Kuyilamma",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ു",
+      "യ",
+      "ി",
+      "ല",
+      "മ്മ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m021",
+      "m033",
+      "m038",
+      "m023",
+      "m029",
+      "m006"
+    ]
+  },
+  {
+    "wordId": "prac_052",
+    "malayalamText": "കൃമി",
+    "englishTranslation": "Worm / germ / insect / microbe",
+    "phonetic": "Krimi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ൃ",
+      "മ",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m021",
+      "m035",
+      "m005",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_053",
+    "malayalamText": "ചകിരി",
+    "englishTranslation": "Coconut husk / coir fiber",
+    "phonetic": "Chakiri",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ച",
+      "ക",
+      "ി",
+      "ര",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m007",
+      "m021",
+      "m023",
+      "m031"
+    ]
+  },
+  {
+    "wordId": "prac_054",
+    "malayalamText": "ചാരി",
+    "englishTranslation": "Drizzled / leaned / slanted (മഴ ചാരി = rain drizzled / slanted)",
+    "phonetic": "Chaari",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ച",
+      "ാ",
+      "ര",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m007",
+      "m011",
+      "m031",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_055",
+    "malayalamText": "ചിരവ",
+    "englishTranslation": "Coconut scraper / grater",
+    "phonetic": "Chirava",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ച",
+      "ി",
+      "ര",
+      "വ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m007",
+      "m023",
+      "m031",
+      "m016"
+    ]
+  },
+  {
+    "wordId": "prac_056",
+    "malayalamText": "ചീര",
+    "englishTranslation": "Spinach / amaranth greens",
+    "phonetic": "Cheera",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ച",
+      "ീ",
+      "ര"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m007",
+      "m017",
+      "m031"
+    ]
+  },
+  {
+    "wordId": "prac_057",
+    "malayalamText": "ചെടിയുടെ",
+    "englishTranslation": "Plant's (possessive form of ചെടി)",
+    "phonetic": "Chediyude",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ച",
+      "െ",
+      "ട",
+      "ി",
+      "യ",
+      "ു",
+      "ട",
+      "െ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m007",
+      "m015",
+      "m018",
+      "m023",
+      "m038",
+      "m033"
+    ]
+  },
+  {
+    "wordId": "prac_058",
+    "malayalamText": "ചെത്തി",
+    "englishTranslation": "Ixora flower (jungle geranium)",
+    "phonetic": "Chethi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ച",
+      "െ",
+      "ത്ത",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m007",
+      "m015",
+      "m036",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_059",
+    "malayalamText": "ചേര",
+    "englishTranslation": "Rat snake (non-venomous snake)",
+    "phonetic": "Chera",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ച",
+      "േ",
+      "ര"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m007",
+      "m019",
+      "m031"
+    ]
+  },
+  {
+    "wordId": "prac_060",
+    "malayalamText": "തത്ത",
+    "englishTranslation": "Parrot",
+    "phonetic": "Thatha",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ത",
+      "ത്ത"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m002",
+      "m036"
+    ]
+  },
+  {
+    "wordId": "prac_061",
+    "malayalamText": "താമര",
+    "englishTranslation": "Lotus",
+    "phonetic": "Thaamara",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ത",
+      "ാ",
+      "മ",
+      "ര"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m002",
+      "m011",
+      "m005",
+      "m031"
+    ]
+  },
+  {
+    "wordId": "prac_062",
+    "malayalamText": "തിരി",
+    "englishTranslation": "Wick (of a lamp)",
+    "phonetic": "Thiri",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ത",
+      "ി",
+      "ര",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m002",
+      "m023",
+      "m031"
+    ]
+  },
+  {
+    "wordId": "prac_063",
+    "malayalamText": "തെരുവ്",
+    "englishTranslation": "Street / lane",
+    "phonetic": "Theruvu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ത",
+      "െ",
+      "ര",
+      "ു",
+      "വ",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m002",
+      "m015",
+      "m031",
+      "m033",
+      "m016",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_064",
+    "malayalamText": "നടുക",
+    "englishTranslation": "To plant / sow",
+    "phonetic": "Naduka",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ന",
+      "ട",
+      "ു",
+      "ക"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m010",
+      "m018",
+      "m033",
+      "m021"
+    ]
+  },
+  {
+    "wordId": "prac_065",
+    "malayalamText": "നട്ടു",
+    "englishTranslation": "Planted (past tense of നടുക / naduka)",
+    "phonetic": "Nattu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ന",
+      "ട്ട",
+      "ു"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m010",
+      "m024",
+      "m033"
+    ]
+  },
+  {
+    "wordId": "prac_066",
+    "malayalamText": "നായ",
+    "englishTranslation": "Dog",
+    "phonetic": "Naaya",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ന",
+      "ാ",
+      "യ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m010",
+      "m011",
+      "m038"
+    ]
+  },
+  {
+    "wordId": "prac_067",
+    "malayalamText": "നിര",
+    "englishTranslation": "Row / line / queue",
+    "phonetic": "Nira",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ന",
+      "ി",
+      "ര"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m010",
+      "m023",
+      "m031"
+    ]
+  },
+  {
+    "wordId": "prac_068",
+    "malayalamText": "മകളുടെ",
+    "englishTranslation": "Daughter's (possessive form of മകൾ)",
+    "phonetic": "Makalude",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ക",
+      "ള",
+      "ു",
+      "ട",
+      "െ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m005",
+      "m021",
+      "m022",
+      "m033",
+      "m018",
+      "m015"
+    ]
+  },
+  {
+    "wordId": "prac_069",
+    "malayalamText": "മത്തൻ",
+    "englishTranslation": "Pumpkin (variant of മത്തങ്ങ)",
+    "phonetic": "Mathan",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ത്ത",
+      "ൻ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m005",
+      "m036",
+      "m012"
+    ]
+  },
+  {
+    "wordId": "prac_070",
+    "malayalamText": "മിതമായി",
+    "englishTranslation": "Moderately / in moderation",
+    "phonetic": "Mithamaayi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ി",
+      "ത",
+      "മ",
+      "ാ",
+      "യ",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m005",
+      "m023",
+      "m002",
+      "m011",
+      "m038"
+    ]
+  },
+  {
+    "wordId": "prac_071",
+    "malayalamText": "മീര",
+    "englishTranslation": "Meera (proper name)",
+    "phonetic": "Meera",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ീ",
+      "ര"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m005",
+      "m017",
+      "m031"
+    ]
+  },
+  {
+    "wordId": "prac_072",
+    "malayalamText": "മുട്ട",
+    "englishTranslation": "Egg",
+    "phonetic": "Mutta",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ു",
+      "ട്ട"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m005",
+      "m033",
+      "m024"
+    ]
+  },
+  {
+    "wordId": "prac_073",
+    "malayalamText": "മുത്ത്",
+    "englishTranslation": "Pearl / bead",
+    "phonetic": "Muthu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ു",
+      "ത്ത",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m005",
+      "m033",
+      "m036",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_074",
+    "malayalamText": "രവി",
+    "englishTranslation": "Ravi (proper name)",
+    "phonetic": "Ravi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ര",
+      "വ",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m031",
+      "m016",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_075",
+    "malayalamText": "രവിയുടെ",
+    "englishTranslation": "Ravi's (possessive form of രവി)",
+    "phonetic": "Raviyude",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ര",
+      "വ",
+      "ി",
+      "യ",
+      "ു",
+      "ട",
+      "െ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m031",
+      "m016",
+      "m023",
+      "m038",
+      "m033",
+      "m018",
+      "m015"
+    ]
+  },
+  {
+    "wordId": "prac_076",
+    "malayalamText": "രാമൻ",
+    "englishTranslation": "Raman (proper name)",
+    "phonetic": "Raaman",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ര",
+      "ാ",
+      "മ",
+      "ൻ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m031",
+      "m011",
+      "m005",
+      "m012"
+    ]
+  },
+  {
+    "wordId": "prac_077",
+    "malayalamText": "രീതി",
+    "englishTranslation": "Method / way / practice",
+    "phonetic": "Reethi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ര",
+      "ീ",
+      "ത",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m031",
+      "m017",
+      "m002",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_078",
+    "malayalamText": "വര",
+    "englishTranslation": "Line / stroke",
+    "phonetic": "Vara",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "ര"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m016",
+      "m031"
+    ]
+  },
+  {
+    "wordId": "prac_079",
+    "malayalamText": "വൃത്തി",
+    "englishTranslation": "Cleanliness / neatness",
+    "phonetic": "Vrithi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "ൃ",
+      "ത്ത",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m016",
+      "m035",
+      "m036",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_080",
+    "malayalamText": "സാരി",
+    "englishTranslation": "Saree",
+    "phonetic": "Saari",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "സ",
+      "ാ",
+      "ര",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m032",
+      "m011",
+      "m031",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_081",
+    "malayalamText": "സീത",
+    "englishTranslation": "Seetha (proper name)",
+    "phonetic": "Seetha",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "സ",
+      "ീ",
+      "ത"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m032",
+      "m017",
+      "m002"
+    ]
+  },
+  {
+    "wordId": "prac_082",
+    "malayalamText": "സീതയുടെ",
+    "englishTranslation": "Seetha's (possessive form of സീത)",
+    "phonetic": "Seethayude",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "സ",
+      "ീ",
+      "ത",
+      "യ",
+      "ു",
+      "ട",
+      "െ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 4,
+    "prerequisites": [
+      "m032",
+      "m017",
+      "m002",
+      "m038",
+      "m033",
+      "m018",
+      "m015"
+    ]
+  },
+  {
+    "wordId": "prac_083",
+    "malayalamText": "ആപത്ത്",
+    "englishTranslation": "Danger / peril / calamity",
+    "phonetic": "Aapathu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ആ",
+      "പ",
+      "ത്ത",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 5,
+    "prerequisites": [
+      "m009",
+      "m042",
+      "m036",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_084",
+    "malayalamText": "കൂട്",
+    "englishTranslation": "Nest / cage / coop",
+    "phonetic": "Koodu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ൂ",
+      "ട",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 5,
+    "prerequisites": [
+      "m021",
+      "m043",
+      "m018",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_085",
+    "malayalamText": "കൂട്ട",
+    "englishTranslation": "Basket",
+    "phonetic": "Kootta",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ൂ",
+      "ട്ട"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 5,
+    "prerequisites": [
+      "m021",
+      "m043",
+      "m024"
+    ]
+  },
+  {
+    "wordId": "prac_086",
+    "malayalamText": "കൂവി",
+    "englishTranslation": "Crowed / called out / hooted (past tense of കൂവുക)",
+    "phonetic": "Koovi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ൂ",
+      "വ",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 5,
+    "prerequisites": [
+      "m021",
+      "m043",
+      "m016",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_087",
+    "malayalamText": "ചൂടി",
+    "englishTranslation": "Wore (flowers/garland in hair — past tense of ചൂടുക)",
+    "phonetic": "Choodi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ച",
+      "ൂ",
+      "ട",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 5,
+    "prerequisites": [
+      "m007",
+      "m043",
+      "m018",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_088",
+    "malayalamText": "നന്നായി",
+    "englishTranslation": "Well / nicely / became good",
+    "phonetic": "Nannaayi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ന",
+      "ന്ന",
+      "ാ",
+      "യ",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 5,
+    "prerequisites": [
+      "m010",
+      "m044",
+      "m011",
+      "m038",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_089",
+    "malayalamText": "നിന്നു",
+    "englishTranslation": "Stood (past tense of നിൽക്കുക / nilkkuka)",
+    "phonetic": "Ninnu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ന",
+      "ി",
+      "ന്ന",
+      "ു"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 5,
+    "prerequisites": [
+      "m010",
+      "m023",
+      "m044",
+      "m033"
+    ]
+  },
+  {
+    "wordId": "prac_090",
+    "malayalamText": "പണ്ട്",
+    "englishTranslation": "Long ago / in olden days / in the past",
+    "phonetic": "Pandu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ണ്ട",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 5,
+    "prerequisites": [
+      "m042",
+      "m028",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_091",
+    "malayalamText": "പന",
+    "englishTranslation": "Palm tree / palmyra palm",
+    "phonetic": "Pana",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ന"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 5,
+    "prerequisites": [
+      "m042",
+      "m010"
+    ]
+  },
+  {
+    "wordId": "prac_092",
+    "malayalamText": "പനയുടെ",
+    "englishTranslation": "Palm tree's (possessive form of പന)",
+    "phonetic": "Panayude",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ന",
+      "യ",
+      "ു",
+      "ട",
+      "െ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 5,
+    "prerequisites": [
+      "m042",
+      "m010",
+      "m038",
+      "m033",
+      "m018",
+      "m015"
+    ]
+  },
+  {
+    "wordId": "prac_093",
+    "malayalamText": "പാവ",
+    "englishTranslation": "Doll / puppet",
+    "phonetic": "Paava",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ാ",
+      "വ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 5,
+    "prerequisites": [
+      "m042",
+      "m011",
+      "m016"
+    ]
+  },
+  {
+    "wordId": "prac_094",
+    "malayalamText": "പിടി",
+    "englishTranslation": "Handle / grip / handful",
+    "phonetic": "Pidi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ി",
+      "ട",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 5,
+    "prerequisites": [
+      "m042",
+      "m023",
+      "m018"
+    ]
+  },
+  {
+    "wordId": "prac_095",
+    "malayalamText": "പീലി",
+    "englishTranslation": "Peacock feather",
+    "phonetic": "Peeli",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ീ",
+      "ല",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 5,
+    "prerequisites": [
+      "m042",
+      "m017",
+      "m029",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_096",
+    "malayalamText": "പീലികൾ",
+    "englishTranslation": "Peacock feathers (plural of പീലി / peeli)",
+    "phonetic": "Peelikal",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ീ",
+      "ല",
+      "ി",
+      "ക",
+      "ൾ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 5,
+    "prerequisites": [
+      "m042",
+      "m017",
+      "m029",
+      "m023",
+      "m021",
+      "m025"
+    ]
+  },
+  {
+    "wordId": "prac_097",
+    "malayalamText": "പുടവ",
+    "englishTranslation": "Traditional cloth / saree / garment",
+    "phonetic": "Pudava",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ു",
+      "ട",
+      "വ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 5,
+    "prerequisites": [
+      "m042",
+      "m033",
+      "m018",
+      "m016"
+    ]
+  },
+  {
+    "wordId": "prac_098",
+    "malayalamText": "പെരുമ",
+    "englishTranslation": "Greatness / glory / renown",
+    "phonetic": "Peruma",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "െ",
+      "ര",
+      "ു",
+      "മ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 5,
+    "prerequisites": [
+      "m042",
+      "m015",
+      "m031",
+      "m033",
+      "m005"
+    ]
+  },
+  {
+    "wordId": "prac_099",
+    "malayalamText": "പേര്",
+    "englishTranslation": "Name",
+    "phonetic": "Peru",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "േ",
+      "ര",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 5,
+    "prerequisites": [
+      "m042",
+      "m019",
+      "m031",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_100",
+    "malayalamText": "വരാന്ത",
+    "englishTranslation": "Veranda / porch (വരാന്തയിൽ = on the veranda)",
+    "phonetic": "Varaantha",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "ര",
+      "ാ",
+      "ന്ത"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 5,
+    "prerequisites": [
+      "m016",
+      "m031",
+      "m011",
+      "m041"
+    ]
+  },
+  {
+    "wordId": "prac_101",
+    "malayalamText": "വിളയുന്നു",
+    "englishTranslation": "Grows / ripens / yields crop (present tense of വിളയുക / vilayuka)",
+    "phonetic": "Vilayunnu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "ി",
+      "ള",
+      "യ",
+      "ു",
+      "ന്ന",
+      "ു"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 5,
+    "prerequisites": [
+      "m016",
+      "m023",
+      "m022",
+      "m038",
+      "m033",
+      "m044"
+    ]
+  },
+  {
+    "wordId": "prac_102",
+    "malayalamText": "ആഴി",
+    "englishTranslation": "Ocean / sea / deep water",
+    "phonetic": "Aazhi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ആ",
+      "ഴ",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 6,
+    "prerequisites": [
+      "m009",
+      "m045",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_103",
+    "malayalamText": "കുയിൽ",
+    "englishTranslation": "Cuckoo / koel bird",
+    "phonetic": "Kuyil",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ു",
+      "യ",
+      "ി",
+      "ൽ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 6,
+    "prerequisites": [
+      "m021",
+      "m033",
+      "m038",
+      "m023",
+      "m046"
+    ]
+  },
+  {
+    "wordId": "prac_104",
+    "malayalamText": "ചൂണ്ടുവിരൽ",
+    "englishTranslation": "Index finger / forefinger",
+    "phonetic": "ChoondUViral",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ച",
+      "ൂ",
+      "ണ്ട",
+      "ു",
+      "വ",
+      "ി",
+      "ര",
+      "ൽ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 6,
+    "prerequisites": [
+      "m007",
+      "m043",
+      "m028",
+      "m033",
+      "m016",
+      "m023",
+      "m031",
+      "m046"
+    ]
+  },
+  {
+    "wordId": "prac_105",
+    "malayalamText": "നടുവിരൽ",
+    "englishTranslation": "Middle finger",
+    "phonetic": "Naduviral",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ന",
+      "ട",
+      "ു",
+      "വ",
+      "ി",
+      "ര",
+      "ൽ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 6,
+    "prerequisites": [
+      "m010",
+      "m018",
+      "m033",
+      "m016",
+      "m023",
+      "m031",
+      "m046"
+    ]
+  },
+  {
+    "wordId": "prac_106",
+    "malayalamText": "നൽകുക",
+    "englishTranslation": "To give / bestow / share",
+    "phonetic": "Nalkuka",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ന",
+      "ൽ",
+      "ക",
+      "ു",
+      "ക"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 6,
+    "prerequisites": [
+      "m010",
+      "m046",
+      "m021",
+      "m033"
+    ]
+  },
+  {
+    "wordId": "prac_107",
+    "malayalamText": "പാൽ",
+    "englishTranslation": "Milk",
+    "phonetic": "Paal",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ാ",
+      "ൽ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 6,
+    "prerequisites": [
+      "m042",
+      "m011",
+      "m046"
+    ]
+  },
+  {
+    "wordId": "prac_108",
+    "malayalamText": "മയിൽ",
+    "englishTranslation": "Peacock",
+    "phonetic": "Mayil",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "യ",
+      "ി",
+      "ൽ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 6,
+    "prerequisites": [
+      "m005",
+      "m038",
+      "m023",
+      "m046"
+    ]
+  },
+  {
+    "wordId": "prac_109",
+    "malayalamText": "മഴ",
+    "englishTranslation": "Rain",
+    "phonetic": "Mazha",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ഴ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 6,
+    "prerequisites": [
+      "m005",
+      "m045"
+    ]
+  },
+  {
+    "wordId": "prac_110",
+    "malayalamText": "മുയൽ",
+    "englishTranslation": "Rabbit / hare",
+    "phonetic": "Muyal",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ു",
+      "യ",
+      "ൽ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 6,
+    "prerequisites": [
+      "m005",
+      "m033",
+      "m038",
+      "m046"
+    ]
+  },
+  {
+    "wordId": "prac_111",
+    "malayalamText": "വയൽ",
+    "englishTranslation": "Paddy field / field",
+    "phonetic": "Vayal",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "യ",
+      "ൽ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 6,
+    "prerequisites": [
+      "m016",
+      "m038",
+      "m046"
+    ]
+  },
+  {
+    "wordId": "prac_112",
+    "malayalamText": "വഴുതന",
+    "englishTranslation": "Brinjal / eggplant (variant of വഴുതനങ്ങ)",
+    "phonetic": "Vazhuthana",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "ഴ",
+      "ു",
+      "ത",
+      "ന"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 6,
+    "prerequisites": [
+      "m016",
+      "m045",
+      "m033",
+      "m002",
+      "m010"
+    ]
+  },
+  {
+    "wordId": "prac_113",
+    "malayalamText": "വാതിൽ",
+    "englishTranslation": "Door",
+    "phonetic": "Vaathil",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "ാ",
+      "ത",
+      "ി",
+      "ൽ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 6,
+    "prerequisites": [
+      "m016",
+      "m011",
+      "m002",
+      "m023",
+      "m046"
+    ]
+  },
+  {
+    "wordId": "prac_114",
+    "malayalamText": "വാൽ",
+    "englishTranslation": "Tail",
+    "phonetic": "Vaal",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "ാ",
+      "ൽ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 6,
+    "prerequisites": [
+      "m016",
+      "m011",
+      "m046"
+    ]
+  },
+  {
+    "wordId": "prac_115",
+    "malayalamText": "അനുസരണം",
+    "englishTranslation": "Obedience / compliance",
+    "phonetic": "Anusaranam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "അ",
+      "ന",
+      "ു",
+      "സ",
+      "ര",
+      "ണ",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m004",
+      "m010",
+      "m033",
+      "m032",
+      "m031",
+      "m026",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_116",
+    "malayalamText": "അപകടം",
+    "englishTranslation": "Danger / accident / harm",
+    "phonetic": "Apakadam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "അ",
+      "പ",
+      "ക",
+      "ട",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m004",
+      "m042",
+      "m021",
+      "m018",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_117",
+    "malayalamText": "ഇടവം",
+    "englishTranslation": "Edavam (10th month of the Malayalam calendar, May–June)",
+    "phonetic": "Edavam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഇ",
+      "ട",
+      "വ",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m001",
+      "m018",
+      "m016",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_118",
+    "malayalamText": "ഉടുപ്പ്",
+    "englishTranslation": "Dress / frock / garment",
+    "phonetic": "Uduppu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഉ",
+      "ട",
+      "ു",
+      "പ്പ",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m027",
+      "m018",
+      "m033",
+      "m053",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_119",
+    "malayalamText": "ഉണരണം",
+    "englishTranslation": "Must wake up (obligative form of ഉണരുക / unaruka)",
+    "phonetic": "Unaranam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഉ",
+      "ണ",
+      "ര",
+      "ണ",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m027",
+      "m026",
+      "m031",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_120",
+    "malayalamText": "ഉപ്പേരി",
+    "englishTranslation": "Banana chips / stir-fried vegetable dish",
+    "phonetic": "Upperi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഉ",
+      "പ്പ",
+      "േ",
+      "ര",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m027",
+      "m053",
+      "m019",
+      "m031",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_121",
+    "malayalamText": "ഉയരം",
+    "englishTranslation": "Height / altitude (ഉയരത്തിൽ = high up / at a height)",
+    "phonetic": "Uyaram",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഉ",
+      "യ",
+      "ര",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m027",
+      "m038",
+      "m031",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_122",
+    "malayalamText": "ഉയരാം",
+    "englishTranslation": "Can rise high / let us rise (potential/cohortative of ഉയരുക / uyaruka)",
+    "phonetic": "Uyaraam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഉ",
+      "യ",
+      "ര",
+      "ാ",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m027",
+      "m038",
+      "m031",
+      "m011",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_123",
+    "malayalamText": "കപ്പ്",
+    "englishTranslation": "Cup",
+    "phonetic": "Kappu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "പ്പ",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m021",
+      "m053",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_124",
+    "malayalamText": "കലം",
+    "englishTranslation": "Pot / earthen vessel",
+    "phonetic": "Kalam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ല",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m021",
+      "m029",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_125",
+    "malayalamText": "കലാരൂപം",
+    "englishTranslation": "Art form (കല = art + രൂപം = form)",
+    "phonetic": "Kalaaroopam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ല",
+      "ാ",
+      "ര",
+      "ൂ",
+      "പ",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m021",
+      "m029",
+      "m011",
+      "m031",
+      "m043",
+      "m042",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_126",
+    "malayalamText": "കഴുകണം",
+    "englishTranslation": "Must wash (obligative form of കഴുകുക / kazhukuka)",
+    "phonetic": "Kazhukanam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ഴ",
+      "ു",
+      "ക",
+      "ണ",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m021",
+      "m045",
+      "m033",
+      "m026",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_127",
+    "malayalamText": "കാപ്പി",
+    "englishTranslation": "Coffee",
+    "phonetic": "Kaappi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ാ",
+      "പ്പ",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m021",
+      "m011",
+      "m053",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_128",
+    "malayalamText": "കുടം",
+    "englishTranslation": "Pot / pitcher",
+    "phonetic": "Kudam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ു",
+      "ട",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m021",
+      "m033",
+      "m018",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_129",
+    "malayalamText": "കൂട്ടം",
+    "englishTranslation": "Side dish / curry dish / group (പല കൂട്ടം = many varieties of dishes)",
+    "phonetic": "Koottam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ൂ",
+      "ട്ട",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m021",
+      "m043",
+      "m024",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_130",
+    "malayalamText": "കേരം",
+    "englishTranslation": "Coconut palm / coconut tree",
+    "phonetic": "Keram",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "േ",
+      "ര",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m021",
+      "m019",
+      "m031",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_131",
+    "malayalamText": "കേരളം",
+    "englishTranslation": "Kerala",
+    "phonetic": "Keralam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "േ",
+      "ര",
+      "ള",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m021",
+      "m019",
+      "m031",
+      "m022",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_132",
+    "malayalamText": "കോടി",
+    "englishTranslation": "Crore (ten million) / new unbleached festive cloth (Onakkodi)",
+    "phonetic": "Kodi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ോ",
+      "ട",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m021",
+      "m054",
+      "m018",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_133",
+    "malayalamText": "കോഴി",
+    "englishTranslation": "Hen / chicken",
+    "phonetic": "Kozhi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ോ",
+      "ഴ",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m021",
+      "m054",
+      "m045",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_134",
+    "malayalamText": "ചന്തം",
+    "englishTranslation": "Beauty / charm / grace",
+    "phonetic": "Chantham",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ച",
+      "ന്ത",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m007",
+      "m041",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_135",
+    "malayalamText": "ചുവപ്പ്",
+    "englishTranslation": "Red (color noun)",
+    "phonetic": "Chuvappu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ച",
+      "ു",
+      "വ",
+      "പ്പ",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m007",
+      "m033",
+      "m016",
+      "m053",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_136",
+    "malayalamText": "ചെരുപ്പ്",
+    "englishTranslation": "Footwear / sandal / slipper",
+    "phonetic": "Cheruppu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ച",
+      "െ",
+      "ര",
+      "ു",
+      "പ്പ",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m007",
+      "m015",
+      "m031",
+      "m033",
+      "m053",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_137",
+    "malayalamText": "ചോര",
+    "englishTranslation": "Blood",
+    "phonetic": "Chora",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ച",
+      "ോ",
+      "ര"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m007",
+      "m054",
+      "m031"
+    ]
+  },
+  {
+    "wordId": "prac_138",
+    "malayalamText": "തടം",
+    "englishTranslation": "Basin around a plant/tree / bank / track",
+    "phonetic": "Thadam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ത",
+      "ട",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m002",
+      "m018",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_139",
+    "malayalamText": "താളം",
+    "englishTranslation": "Rhythm / beat",
+    "phonetic": "Thaalam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ത",
+      "ാ",
+      "ള",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m002",
+      "m011",
+      "m022",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_140",
+    "malayalamText": "തിന്നാം",
+    "englishTranslation": "Can eat / let us eat (potential/cohortative of തിന്നുക / thinnuka)",
+    "phonetic": "Thinnaam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ത",
+      "ി",
+      "ന്ന",
+      "ാ",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m002",
+      "m023",
+      "m044",
+      "m011",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_141",
+    "malayalamText": "തിരുവനന്തപുരം",
+    "englishTranslation": "Thiruvananthapuram (capital city of Kerala)",
+    "phonetic": "Thiruvananthapuram",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ത",
+      "ി",
+      "ര",
+      "ു",
+      "വ",
+      "ന",
+      "ന്ത",
+      "പ",
+      "ു",
+      "ര",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m002",
+      "m023",
+      "m031",
+      "m033",
+      "m016",
+      "m010",
+      "m041",
+      "m042",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_142",
+    "malayalamText": "തൃണം",
+    "englishTranslation": "Blade of grass / straw (something trivial)",
+    "phonetic": "Thrinam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ത",
+      "ൃ",
+      "ണ",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m002",
+      "m035",
+      "m026",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_143",
+    "malayalamText": "തോരൻ",
+    "englishTranslation": "Stir-fried vegetable dish with grated coconut",
+    "phonetic": "Thoran",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ത",
+      "ോ",
+      "ര",
+      "ൻ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m002",
+      "m054",
+      "m031",
+      "m012"
+    ]
+  },
+  {
+    "wordId": "prac_144",
+    "malayalamText": "നനപ്പൂ",
+    "englishTranslation": "Water / irrigate (poetic present/habitual form of നനയ്ക്കുക / nanaykkuka)",
+    "phonetic": "Nanappoo",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ന",
+      "ന",
+      "പ്പ",
+      "ൂ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m010",
+      "m053",
+      "m043"
+    ]
+  },
+  {
+    "wordId": "prac_145",
+    "malayalamText": "നരകം",
+    "englishTranslation": "Hell",
+    "phonetic": "Narakam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ന",
+      "ര",
+      "ക",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m010",
+      "m031",
+      "m021",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_146",
+    "malayalamText": "നാകം",
+    "englishTranslation": "Heaven / paradise",
+    "phonetic": "Naakam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ന",
+      "ാ",
+      "ക",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m010",
+      "m011",
+      "m021",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_147",
+    "malayalamText": "നൃത്തം",
+    "englishTranslation": "Dance",
+    "phonetic": "Nritham",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ന",
+      "ൃ",
+      "ത്ത",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m010",
+      "m035",
+      "m036",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_148",
+    "malayalamText": "നെൽപ്പാടം",
+    "englishTranslation": "Paddy field (rice field)",
+    "phonetic": "Nelppaadam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ന",
+      "െ",
+      "ൽ",
+      "പ്പ",
+      "ാ",
+      "ട",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m010",
+      "m015",
+      "m046",
+      "m053",
+      "m011",
+      "m018",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_149",
+    "malayalamText": "നേടീടാം",
+    "englishTranslation": "Can attain / gain / win (poetic potential form of നേടുക / neduka)",
+    "phonetic": "Nedeedaam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ന",
+      "േ",
+      "ട",
+      "ീ",
+      "ട",
+      "ാ",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m010",
+      "m019",
+      "m018",
+      "m017",
+      "m011",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_150",
+    "malayalamText": "പട്ടം",
+    "englishTranslation": "Kite",
+    "phonetic": "Pattam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ട്ട",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m042",
+      "m024",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_151",
+    "malayalamText": "പന്തം",
+    "englishTranslation": "Torch / flaming torch",
+    "phonetic": "Pantham",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ന്ത",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m042",
+      "m041",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_152",
+    "malayalamText": "പന്തയം",
+    "englishTranslation": "Bet / wager / race",
+    "phonetic": "Panthayam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ന്ത",
+      "യ",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m042",
+      "m041",
+      "m038",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_153",
+    "malayalamText": "പപ്പടം",
+    "englishTranslation": "Papad / crisp lentil wafer",
+    "phonetic": "Pappadam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "പ്പ",
+      "ട",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m042",
+      "m053",
+      "m018",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_154",
+    "malayalamText": "പപ്പായ",
+    "englishTranslation": "Papaya",
+    "phonetic": "Pappaaya",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "പ്പ",
+      "ാ",
+      "യ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m042",
+      "m053",
+      "m011",
+      "m038"
+    ]
+  },
+  {
+    "wordId": "prac_155",
+    "malayalamText": "പായസം",
+    "englishTranslation": "Payasam (traditional sweet pudding / kheer)",
+    "phonetic": "Paayasam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ാ",
+      "യ",
+      "സ",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m042",
+      "m011",
+      "m038",
+      "m032",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_156",
+    "malayalamText": "പിച്ചകം",
+    "englishTranslation": "Jasmine (Spanish jasmine)",
+    "phonetic": "Pichakam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ി",
+      "ച്ച",
+      "ക",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m042",
+      "m023",
+      "m008",
+      "m021",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_157",
+    "malayalamText": "പീപ്പി",
+    "englishTranslation": "Whistle / toy pipe",
+    "phonetic": "Peeppi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ീ",
+      "പ്പ",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m042",
+      "m017",
+      "m053",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_158",
+    "malayalamText": "പൂമരം",
+    "englishTranslation": "Flowering tree",
+    "phonetic": "Poomaram",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ൂ",
+      "മ",
+      "ര",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m042",
+      "m043",
+      "m005",
+      "m031",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_159",
+    "malayalamText": "പോര്",
+    "englishTranslation": "Fight / battle / combat",
+    "phonetic": "Poru",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ോ",
+      "ര",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m042",
+      "m054",
+      "m031",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_160",
+    "malayalamText": "മച്ചകം",
+    "englishTranslation": "Inner chamber / upstairs room / ceilinged room",
+    "phonetic": "Machchakam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ച്ച",
+      "ക",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m005",
+      "m008",
+      "m021",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_161",
+    "malayalamText": "മണം",
+    "englishTranslation": "Smell / fragrance / aroma",
+    "phonetic": "Manam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ണ",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m005",
+      "m026",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_162",
+    "malayalamText": "മനം",
+    "englishTranslation": "Mind / heart",
+    "phonetic": "Manam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ന",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m005",
+      "m010",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_163",
+    "malayalamText": "മലയാളം",
+    "englishTranslation": "Malayalam",
+    "phonetic": "Malayaalam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ല",
+      "യ",
+      "ാ",
+      "ള",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m005",
+      "m029",
+      "m038",
+      "m011",
+      "m022",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_164",
+    "malayalamText": "മിച്ചം",
+    "englishTranslation": "Leftover / remainder / surplus",
+    "phonetic": "Micham",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ി",
+      "ച്ച",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m005",
+      "m023",
+      "m008",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_165",
+    "malayalamText": "മെച്ചം",
+    "englishTranslation": "Betterment / advantage / superiority",
+    "phonetic": "Mechcham",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "െ",
+      "ച്ച",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m005",
+      "m015",
+      "m008",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_166",
+    "malayalamText": "മോതിരം",
+    "englishTranslation": "Ring",
+    "phonetic": "Mothiram",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ോ",
+      "ത",
+      "ി",
+      "ര",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m005",
+      "m054",
+      "m002",
+      "m023",
+      "m031",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_167",
+    "malayalamText": "മോതിരവിരൽ",
+    "englishTranslation": "Ring finger (മോതിരം = ring + വിരൽ = finger)",
+    "phonetic": "Mothiraviral",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ോ",
+      "ത",
+      "ി",
+      "ര",
+      "വ",
+      "ി",
+      "ര",
+      "ൽ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m005",
+      "m054",
+      "m002",
+      "m023",
+      "m031",
+      "m016",
+      "m046"
+    ]
+  },
+  {
+    "wordId": "prac_168",
+    "malayalamText": "മോര്",
+    "englishTranslation": "Buttermilk",
+    "phonetic": "Moru",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ോ",
+      "ര",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m005",
+      "m054",
+      "m031",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_169",
+    "malayalamText": "വട്ടം",
+    "englishTranslation": "Circle / round shape",
+    "phonetic": "Vattam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "ട്ട",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m016",
+      "m024",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_170",
+    "malayalamText": "വനം",
+    "englishTranslation": "Forest / woods",
+    "phonetic": "Vanam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "ന",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m016",
+      "m010",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_171",
+    "malayalamText": "വീട്ടുപകരണം",
+    "englishTranslation": "Household utensil / appliance (വീട് = house + ഉപകരണം = utensil/instrument)",
+    "phonetic": "Veettupakaranam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "ീ",
+      "ട്ട",
+      "ു",
+      "പ",
+      "ക",
+      "ര",
+      "ണ",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m016",
+      "m017",
+      "m024",
+      "m033",
+      "m042",
+      "m021",
+      "m031",
+      "m026",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_172",
+    "malayalamText": "വെളുപ്പ്",
+    "englishTranslation": "White (color noun)",
+    "phonetic": "Veluppu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "െ",
+      "ള",
+      "ു",
+      "പ്പ",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m016",
+      "m015",
+      "m022",
+      "m033",
+      "m053",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_173",
+    "malayalamText": "സന്തതം",
+    "englishTranslation": "Always / constantly / perpetually",
+    "phonetic": "Santhatham",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "സ",
+      "ന്ത",
+      "ത",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m032",
+      "m041",
+      "m002",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_174",
+    "malayalamText": "സമ്മാനം",
+    "englishTranslation": "Gift / prize / reward",
+    "phonetic": "Sammaanam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "സ",
+      "മ്മ",
+      "ാ",
+      "ന",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m032",
+      "m006",
+      "m011",
+      "m010",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_175",
+    "malayalamText": "സിംഹം",
+    "englishTranslation": "Lion",
+    "phonetic": "Simham",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "സ",
+      "ി",
+      "ം",
+      "ഹ",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m032",
+      "m023",
+      "m052",
+      "m034"
+    ]
+  },
+  {
+    "wordId": "prac_176",
+    "malayalamText": "ഹംസം",
+    "englishTranslation": "Swan",
+    "phonetic": "Hamsam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഹ",
+      "ം",
+      "സ",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m034",
+      "m052",
+      "m032"
+    ]
+  },
+  {
+    "wordId": "prac_177",
+    "malayalamText": "ഹാരം",
+    "englishTranslation": "Garland / necklace",
+    "phonetic": "Haaram",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഹ",
+      "ാ",
+      "ര",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 7,
+    "prerequisites": [
+      "m034",
+      "m011",
+      "m031",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_178",
+    "malayalamText": "കുളങ്ങൾ",
+    "englishTranslation": "Ponds",
+    "phonetic": "Kulangal",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ു",
+      "ള",
+      "ങ്ങ",
+      "ൾ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 8,
+    "prerequisites": [
+      "m021",
+      "m033",
+      "m022",
+      "m057",
+      "m025"
+    ]
+  },
+  {
+    "wordId": "prac_179",
+    "malayalamText": "കൃഷി",
+    "englishTranslation": "Agriculture / farming",
+    "phonetic": "Krishi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ൃ",
+      "ഷ",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 8,
+    "prerequisites": [
+      "m021",
+      "m035",
+      "m059",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_180",
+    "malayalamText": "തെങ്ങ്",
+    "englishTranslation": "Coconut tree",
+    "phonetic": "Thengu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ത",
+      "െ",
+      "ങ്ങ",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 8,
+    "prerequisites": [
+      "m002",
+      "m015",
+      "m057",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_181",
+    "malayalamText": "തേങ്ങ",
+    "englishTranslation": "Coconut",
+    "phonetic": "Thenga",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ത",
+      "േ",
+      "ങ്ങ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 8,
+    "prerequisites": [
+      "m002",
+      "m019",
+      "m057"
+    ]
+  },
+  {
+    "wordId": "prac_182",
+    "malayalamText": "തേങ്ങോല",
+    "englishTranslation": "Coconut palm frond (തെങ്ങ്/തേങ്ങ + ഓല)",
+    "phonetic": "Thengola",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ത",
+      "േ",
+      "ങ്ങ",
+      "ോ",
+      "ല"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 8,
+    "prerequisites": [
+      "m002",
+      "m019",
+      "m057",
+      "m054",
+      "m029"
+    ]
+  },
+  {
+    "wordId": "prac_183",
+    "malayalamText": "നഖം",
+    "englishTranslation": "Nail / fingernail / claw",
+    "phonetic": "Nakham",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ന",
+      "ഖ",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 8,
+    "prerequisites": [
+      "m010",
+      "m060",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_184",
+    "malayalamText": "പടവലങ്ങ",
+    "englishTranslation": "Snake gourd",
+    "phonetic": "Padavalanga",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ട",
+      "വ",
+      "ല",
+      "ങ്ങ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 8,
+    "prerequisites": [
+      "m042",
+      "m018",
+      "m016",
+      "m029",
+      "m057"
+    ]
+  },
+  {
+    "wordId": "prac_185",
+    "malayalamText": "മത്തങ്ങ",
+    "englishTranslation": "Pumpkin",
+    "phonetic": "Mathanga",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ത്ത",
+      "ങ്ങ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 8,
+    "prerequisites": [
+      "m005",
+      "m036",
+      "m057"
+    ]
+  },
+  {
+    "wordId": "prac_186",
+    "malayalamText": "മഷി",
+    "englishTranslation": "Ink",
+    "phonetic": "Mashi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ഷ",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 8,
+    "prerequisites": [
+      "m005",
+      "m059",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_187",
+    "malayalamText": "മാങ്ങ",
+    "englishTranslation": "Mango (fruit)",
+    "phonetic": "Maanga",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ാ",
+      "ങ്ങ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 8,
+    "prerequisites": [
+      "m005",
+      "m011",
+      "m057"
+    ]
+  },
+  {
+    "wordId": "prac_188",
+    "malayalamText": "മുങ്ങ",
+    "englishTranslation": "Water moss / duckweed (also verb root \"to sink/dive\")",
+    "phonetic": "Munga",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ു",
+      "ങ്ങ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 8,
+    "prerequisites": [
+      "m005",
+      "m033",
+      "m057"
+    ]
+  },
+  {
+    "wordId": "prac_189",
+    "malayalamText": "മുങ്ങി",
+    "englishTranslation": "Sank / dived (past tense of മുങ്ങുക / munguka)",
+    "phonetic": "Mungi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ു",
+      "ങ്ങ",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 8,
+    "prerequisites": [
+      "m005",
+      "m033",
+      "m057",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_190",
+    "malayalamText": "വഴുതനങ്ങ",
+    "englishTranslation": "Brinjal / eggplant / aubergine",
+    "phonetic": "Vazhuthananga",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "ഴ",
+      "ു",
+      "ത",
+      "ന",
+      "ങ്ങ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 8,
+    "prerequisites": [
+      "m016",
+      "m045",
+      "m033",
+      "m002",
+      "m010",
+      "m057"
+    ]
+  },
+  {
+    "wordId": "prac_191",
+    "malayalamText": "വാഹനങ്ങൾ",
+    "englishTranslation": "Vehicles (plural of വാഹനം / vaahanam)",
+    "phonetic": "Vaahanangal",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "ാ",
+      "ഹ",
+      "ന",
+      "ങ്ങ",
+      "ൾ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 8,
+    "prerequisites": [
+      "m016",
+      "m011",
+      "m034",
+      "m010",
+      "m057",
+      "m025"
+    ]
+  },
+  {
+    "wordId": "prac_192",
+    "malayalamText": "അറ",
+    "englishTranslation": "Room / chamber / compartment",
+    "phonetic": "Ara",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "അ",
+      "റ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m004",
+      "m067"
+    ]
+  },
+  {
+    "wordId": "prac_193",
+    "malayalamText": "ആറ്",
+    "englishTranslation": "River (also means number six)",
+    "phonetic": "Aaru",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ആ",
+      "റ",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m009",
+      "m067",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_194",
+    "malayalamText": "ഉള്ളി",
+    "englishTranslation": "Onion / shallot",
+    "phonetic": "Ulli",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഉ",
+      "ള്ള",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m027",
+      "m068",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_195",
+    "malayalamText": "ഉറങ്ങണം",
+    "englishTranslation": "Must sleep (obligative form of ഉറങ്ങുക / uranguka)",
+    "phonetic": "Uranganam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഉ",
+      "റ",
+      "ങ്ങ",
+      "ണ",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m027",
+      "m067",
+      "m057",
+      "m026",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_196",
+    "malayalamText": "ഉറി",
+    "englishTranslation": "Hanging rope sling / pot holder (used to hang pots from the ceiling)",
+    "phonetic": "Uri",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഉ",
+      "റ",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m027",
+      "m067",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_197",
+    "malayalamText": "ഏകം",
+    "englishTranslation": "One / single / unit",
+    "phonetic": "Ekam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഏ",
+      "ക",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m066",
+      "m021",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_198",
+    "malayalamText": "ഏട്",
+    "englishTranslation": "Palm-leaf manuscript / page / leaf of a book",
+    "phonetic": "Edu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഏ",
+      "ട",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m066",
+      "m018",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_199",
+    "malayalamText": "ഏണി",
+    "englishTranslation": "Ladder",
+    "phonetic": "Eani",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഏ",
+      "ണ",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m066",
+      "m026",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_200",
+    "malayalamText": "ഏഴ്",
+    "englishTranslation": "Seven (7)",
+    "phonetic": "Ezhu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഏ",
+      "ഴ",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m066",
+      "m045",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_201",
+    "malayalamText": "കള്ളൻ",
+    "englishTranslation": "Thief",
+    "phonetic": "Kallan",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ള്ള",
+      "ൻ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m021",
+      "m068",
+      "m012"
+    ]
+  },
+  {
+    "wordId": "prac_202",
+    "malayalamText": "കറ",
+    "englishTranslation": "Stain / sap",
+    "phonetic": "Kara",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "റ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m021",
+      "m067"
+    ]
+  },
+  {
+    "wordId": "prac_203",
+    "malayalamText": "കറുപ്പ്",
+    "englishTranslation": "Black (color noun)",
+    "phonetic": "Karuppu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "റ",
+      "ു",
+      "പ്പ",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m021",
+      "m067",
+      "m033",
+      "m053",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_204",
+    "malayalamText": "ചിറകുള്ള",
+    "englishTranslation": "Winged / having wings (ചിറക് = wing + ഉള്ള = having)",
+    "phonetic": "Chirakulla",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ച",
+      "ി",
+      "റ",
+      "ക",
+      "ു",
+      "ള്ള"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m007",
+      "m023",
+      "m067",
+      "m021",
+      "m033",
+      "m068"
+    ]
+  },
+  {
+    "wordId": "prac_205",
+    "malayalamText": "ചെറുപ്പം",
+    "englishTranslation": "Childhood / young age (ചെറുപ്പത്തിലേ = from childhood itself)",
+    "phonetic": "Cheruppam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ച",
+      "െ",
+      "റ",
+      "ു",
+      "പ്പ",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m007",
+      "m015",
+      "m067",
+      "m033",
+      "m053",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_206",
+    "malayalamText": "ചെറുവിരൽ",
+    "englishTranslation": "Little finger / pinky",
+    "phonetic": "Cheruviral",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ച",
+      "െ",
+      "റ",
+      "ു",
+      "വ",
+      "ി",
+      "ര",
+      "ൽ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m007",
+      "m015",
+      "m067",
+      "m033",
+      "m016",
+      "m023",
+      "m031",
+      "m046"
+    ]
+  },
+  {
+    "wordId": "prac_207",
+    "malayalamText": "ചോറ്",
+    "englishTranslation": "Cooked rice",
+    "phonetic": "Choru",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ച",
+      "ോ",
+      "റ",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m007",
+      "m054",
+      "m067",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_208",
+    "malayalamText": "തള്ളവിരൽ",
+    "englishTranslation": "Thumb",
+    "phonetic": "Thallaviral",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ത",
+      "ള്ള",
+      "വ",
+      "ി",
+      "ര",
+      "ൽ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m002",
+      "m068",
+      "m016",
+      "m023",
+      "m031",
+      "m046"
+    ]
+  },
+  {
+    "wordId": "prac_209",
+    "malayalamText": "തുള്ളി",
+    "englishTranslation": "Drop (of water/liquid)",
+    "phonetic": "Thulli",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ത",
+      "ു",
+      "ള്ള",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m002",
+      "m033",
+      "m068",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_210",
+    "malayalamText": "നാലുകാലുള്ള",
+    "englishTranslation": "Four-legged (നാലു = four + കാൽ = leg + ഉള്ള = having)",
+    "phonetic": "Naalukaalulla",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ന",
+      "ാ",
+      "ല",
+      "ു",
+      "ക",
+      "ാ",
+      "ല",
+      "ു",
+      "ള്ള"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m010",
+      "m011",
+      "m029",
+      "m033",
+      "m021",
+      "m068"
+    ]
+  },
+  {
+    "wordId": "prac_211",
+    "malayalamText": "പലനിറം",
+    "englishTranslation": "Many colors / various colors (പല = many + നിറം = color)",
+    "phonetic": "Palaniram",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ല",
+      "ന",
+      "ി",
+      "റ",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m042",
+      "m029",
+      "m010",
+      "m023",
+      "m067",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_212",
+    "malayalamText": "പള്ളി",
+    "englishTranslation": "Church / mosque / school / place of worship",
+    "phonetic": "Palli",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ള്ള",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m042",
+      "m068",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_213",
+    "malayalamText": "പറത്തി",
+    "englishTranslation": "Flew (causative past tense of പറത്തുക / parathuka)",
+    "phonetic": "Parathi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "റ",
+      "ത്ത",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m042",
+      "m067",
+      "m036",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_214",
+    "malayalamText": "പറത്തുന്നു",
+    "englishTranslation": "Flies / is flying (causative present tense of പറത്തുക / parathuka)",
+    "phonetic": "Parathunnu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "റ",
+      "ത്ത",
+      "ു",
+      "ന്ന",
+      "ു"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m042",
+      "m067",
+      "m036",
+      "m033",
+      "m044"
+    ]
+  },
+  {
+    "wordId": "prac_215",
+    "malayalamText": "പറവ",
+    "englishTranslation": "Bird",
+    "phonetic": "Parava",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "റ",
+      "വ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m042",
+      "m067",
+      "m016"
+    ]
+  },
+  {
+    "wordId": "prac_216",
+    "malayalamText": "പറിച്ചു",
+    "englishTranslation": "Plucked (flowers/fruits — past tense of പറിക്കുക / parikkuka)",
+    "phonetic": "Parichu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "റ",
+      "ി",
+      "ച്ച",
+      "ു"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m042",
+      "m067",
+      "m023",
+      "m008",
+      "m033"
+    ]
+  },
+  {
+    "wordId": "prac_217",
+    "malayalamText": "പാറ",
+    "englishTranslation": "Rock / boulder",
+    "phonetic": "Paara",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ാ",
+      "റ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m042",
+      "m011",
+      "m067"
+    ]
+  },
+  {
+    "wordId": "prac_218",
+    "malayalamText": "പിറന്ന",
+    "englishTranslation": "Born (past relative participle of പിറക്കുക / pirakkuka — to be born)",
+    "phonetic": "Piranna",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ി",
+      "റ",
+      "ന്ന"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m042",
+      "m023",
+      "m067",
+      "m044"
+    ]
+  },
+  {
+    "wordId": "prac_219",
+    "malayalamText": "പെരുമാറണം",
+    "englishTranslation": "Must behave / interact (obligative form of പെരുമാറുക / perumaaruka)",
+    "phonetic": "Perumaaranam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "െ",
+      "ര",
+      "ു",
+      "മ",
+      "ാ",
+      "റ",
+      "ണ",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m042",
+      "m015",
+      "m031",
+      "m033",
+      "m005",
+      "m011",
+      "m067",
+      "m026",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_220",
+    "malayalamText": "മറുപടി",
+    "englishTranslation": "Reply / answer",
+    "phonetic": "Marupadi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "റ",
+      "ു",
+      "പ",
+      "ട",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m005",
+      "m067",
+      "m033",
+      "m042",
+      "m018",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_221",
+    "malayalamText": "മുറം",
+    "englishTranslation": "Winnowing basket",
+    "phonetic": "Muram",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ു",
+      "റ",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m005",
+      "m033",
+      "m067",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_222",
+    "malayalamText": "മുറി",
+    "englishTranslation": "Room / cut / wound",
+    "phonetic": "Muri",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ു",
+      "റ",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m005",
+      "m033",
+      "m067",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_223",
+    "malayalamText": "വള്ളം",
+    "englishTranslation": "Boat / canoe",
+    "phonetic": "Vallam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "ള്ള",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m016",
+      "m068",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_224",
+    "malayalamText": "വെള്ളം",
+    "englishTranslation": "Water",
+    "phonetic": "Vellam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "െ",
+      "ള്ള",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m016",
+      "m015",
+      "m068",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_225",
+    "malayalamText": "റോസാപ്പൂ",
+    "englishTranslation": "Rose flower",
+    "phonetic": "Rosaappoo",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "റ",
+      "ോ",
+      "സ",
+      "ാ",
+      "പ്പ",
+      "ൂ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 9,
+    "prerequisites": [
+      "m067",
+      "m054",
+      "m032",
+      "m011",
+      "m053",
+      "m043"
+    ]
+  },
+  {
+    "wordId": "prac_226",
+    "malayalamText": "ഒച്ച്",
+    "englishTranslation": "Snail",
+    "phonetic": "Ochchu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഒ",
+      "ച്ച",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 10,
+    "prerequisites": [
+      "m069",
+      "m008",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_227",
+    "malayalamText": "ഒട്ടകം",
+    "englishTranslation": "Camel",
+    "phonetic": "Ottakam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഒ",
+      "ട്ട",
+      "ക",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 10,
+    "prerequisites": [
+      "m069",
+      "m024",
+      "m021",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_228",
+    "malayalamText": "ഒരുമ",
+    "englishTranslation": "Unity / togetherness / harmony",
+    "phonetic": "Oruma",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഒ",
+      "ര",
+      "ു",
+      "മ"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 10,
+    "prerequisites": [
+      "m069",
+      "m031",
+      "m033",
+      "m005"
+    ]
+  },
+  {
+    "wordId": "prac_229",
+    "malayalamText": "ഓടി",
+    "englishTranslation": "Ran (past tense of ഓടുക / oduka)",
+    "phonetic": "Odi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഓ",
+      "ട",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 13,
+    "prerequisites": [
+      "mb002",
+      "m018",
+      "m023"
+    ]
+  },
+  {
+    "wordId": "prac_230",
+    "malayalamText": "ഓട്",
+    "englishTranslation": "Roof tile / bronze (bell metal)",
+    "phonetic": "Odu",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഓ",
+      "ട",
+      "്"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 13,
+    "prerequisites": [
+      "mb002",
+      "m018",
+      "m003"
+    ]
+  },
+  {
+    "wordId": "prac_231",
+    "malayalamText": "ഓണം",
+    "englishTranslation": "Onam (harvest festival of Kerala)",
+    "phonetic": "Onam",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഓ",
+      "ണ",
+      "ം"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 13,
+    "prerequisites": [
+      "mb002",
+      "m026",
+      "m052"
+    ]
+  },
+  {
+    "wordId": "prac_232",
+    "malayalamText": "ഡപ്പി",
+    "englishTranslation": "Small box / tin / plastic container",
+    "phonetic": "Dappi",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഡ",
+      "പ്പ",
+      "ി"
+    ],
+    "unlockCycle": 1,
+    "lessonId": 0,
+    "sequence": 0,
+    "lessonType": "build",
+    "isPracticeOnly": true,
+    "minLessonRequired": 13,
+    "prerequisites": [
+      "mb003",
+      "m053",
+      "m023"
+    ]
+  }
+]

@@ -2,6 +2,32 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026.12.28.031] - 2026-12-28
+### Added (PRAC-02: Daily Practice UI, Replay Tier Badge, & Practice Audio Pipeline)
+- **ProgressContext (`client/src/context/ProgressContext.jsx`):** Added auth-gated `dailyPracticeMeta`, `fetchDailyPractice()`, and `startDailyPractice()` (`sessionMode: 'practice'`, never calls `/api/session/lesson/complete` so `User.lessonHistory` and `currentLesson` stay untouched). Clears `dailyPracticeMeta` on logout / `!isAuthenticated`.
+- **Dashboard & Header UI (`client/src/components/ui/AdventureMap.jsx`, `client/src/App.jsx`):**
+  - Added authenticated-only **Daily Practice** card displaying `unseenRemaining`, `eligiblePoolSize`, `bonusPoints`, and `streak`, plus `START DAILY PRACTICE` button.
+  - Added compact `Replay Tier {tier} · Bonus ×{multiplier}` pill badge (`data-testid="replay-tier-badge"`) in the lesson header when `currentItem.isReplay === true`.
+- **Audio Pipeline (`server/scripts/generate-audio.js`):** Added `seed-practice.json` to `SEED_FILES` for incremental batch MP3 generation (no live TTS executed in sandbox).
+- **Bug Fix (`client/src/context/AuthContext.jsx`):** Added `if (!getAuthToken()) return null;` inside queued `setAccount` / `setActiveProfile` updater callbacks in `fetchProfiles()` to permanently eliminate the `AUTH-08b` async logout race.
+- **Verification (Strict RED → GREEN TDD):**
+  - RED (`DailyPractice.test.jsx`): 2 failed, 1 passed.
+  - GREEN (`client`): **16/16 test files, 102/102 tests PASS**.
+  - `server`: `practice.test.js` **4/4 PASS**; `audio.test.js` timed out at `mongoose.connect()` (local MongoDB unavailable in sandbox).
+
+## [2026.12.28.030] - 2026-12-28
+### Added (PRAC-01: Replay Randomization & Gated Daily Practice Bank)
+- **Word Schema (`server/models/Word.js`):** Added indexed `isPracticeOnly` (`Boolean`, default `false`) and `minLessonRequired` (`Number`, default `1`).
+- **Practice Bank (`server/data/seed-practice.json`):** Generated **232 net-new single words** (`prac_001`–`prac_232`) from `malayalam_textbook_content.json` buildable strictly with L1–16 traced characters (`L1:1, L2:24, L3:11, L4:46, L5:19, L6:13, L7:63, L8:14, L9:34, L10:3, L13:4`), 100% NFC split match, and zero collisions with `seed-100/200/300.json`.
+- **Non-Destructive Sync (`server/seeder.js`):** Added `seed-practice.json` loading and mutually exclusive `$set` / `$setOnInsert` upsert sync for practice fields (`isPracticeOnly`, `minLessonRequired`, `requiredCharacters`).
+- **Replay Randomization & Daily Practice Engine (`server/services/srsEngine.js` & `server/routes/api.js`):**
+  - Core lessons filter out `isPracticeOnly === true` items without breaking existing query expectations (`session.test.js` preserved).
+  - Act 1 (`concept`, `trace`, `match`) remains strictly ordered by numeric `sequence`; Act 2/3 (`build`, `suffix`, `tense`, `scramble`) shuffles via Fisher-Yates on replay (`lessonHistory` or `replay=true`, optional deterministic `rng`) with `{ isReplay: true, replayTier: 'mastery_bonus', bonusMultiplier: 1.5 }`.
+  - Added `GET /api/practice/daily?userId=...` returning up to 10 strictly gated items (`minLessonRequired <= user.currentLesson`), prioritizing unseen words before weak SRS backfill, plus `{ userId, currentLesson, eligiblePoolSize, unseenRemaining, bonusPoints, streak }` metadata.
+- **Verification (Strict RED → GREEN TDD):**
+  - RED (`practice.test.js`): 3 failed, 1 passed.
+  - GREEN (`server` non-Mongo): **5/5 suites, 25/25 tests PASS** (`practice`, `session`, `suffix`, `seeder`, `srsEngine`). MongoDB-backed suites require local MongoDB.
+
 ## [2026.12.28.029] - 2026-12-28
 ### Fixed (AUTH-09: Prevent ProgressContext from Fetching `userId=p1` When Logged Out & Fix Logout Race)
 - **Root Cause:** `ProgressContext.jsx` initialized `userId` from `localStorage.getItem('mp_userId') || 'Learner 1'` regardless of `isAuthenticated`, and its mount `useEffect` called `fetchStats(userId)` with no `isAuthenticated` guard. Additionally, `AuthContext.jsx` did not call `clearAuthStorage()` on unauthenticated startup (leaving stale `mp_userId='p1'` behind) and an in-flight `fetchProfiles()` could re-write `mp_account` after `logout()`.

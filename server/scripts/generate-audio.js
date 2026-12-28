@@ -4,7 +4,7 @@ const { fetchTTSBuffer, getLetterAudioFilename } = require('../services/audioSer
 
 const WORDS_DIR = path.resolve(__dirname, '../../client/public/audio/words');
 const LETTERS_DIR = path.resolve(__dirname, '../../client/public/audio/letters');
-const SEED_FILES = ['seed-100.json', 'seed-200.json', 'seed-300.json'];
+const SEED_FILES = ['seed-100.json', 'seed-200.json', 'seed-300.json', 'seed-practice.json'];
 const DELAY_MS = 150;
 
 function sleep(ms) {

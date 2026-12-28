@@ -206,8 +206,9 @@ export default function LetterPicker({ word, onComplete }) {
 
       // Check Completion
       if (newSlots.every(s => s !== null)) {
-        const attempt = newSlots.map(s => s.value).join('');
-        const isCorrect = attempt === word.malayalamText;
+        const attempt = newSlots.map(s => s.value).join('').normalize('NFC');
+        const target = (word.malayalamText || '').normalize('NFC');
+        const isCorrect = attempt === target;
         setFeedback({ 
           isCorrect, 
           time: Date.now() - startTime,

@@ -33,7 +33,7 @@ describe('Seed Data Integrity', () => {
 });
 
 describe('seedDatabaseIfNeeded', () => {
-  const { seedDatabaseIfNeeded } = require('../seeder');
+  const { seedDatabaseIfNeeded, loadSeedWords } = require('../seeder');
 
   let consoleLogSpy;
 
@@ -45,53 +45,100 @@ describe('seedDatabaseIfNeeded', () => {
     consoleLogSpy.mockRestore();
   });
 
-  test('should skip seeding if dictionary is already populated', async () => {
+  test('performs non-destructive bulkWrite upsert across all seed files when DB has only seed-100 (310 docs) and heals wb012 without deleteMany', async () => {
+    const { allWords, words200, words300 } = loadSeedWords();
     const mockWord = {
-      countDocuments: jest.fn().mockResolvedValue(400),
+      countDocuments: jest.fn().mockResolvedValue(310),
       deleteMany: jest.fn().mockResolvedValue({}),
       insertMany: jest.fn().mockResolvedValue([]),
+      bulkWrite: jest.fn().mockResolvedValue({
+        upsertedCount: words200.length + words300.length,
+        modifiedCount: 1,
+      }),
     };
 
     const result = await seedDatabaseIfNeeded(mockWord);
 
-    expect(mockWord.countDocuments).toHaveBeenCalled();
+    // Must never destroy existing Word, User, or Progress records
     expect(mockWord.deleteMany).not.toHaveBeenCalled();
     expect(mockWord.insertMany).not.toHaveBeenCalled();
-    expect(result).toEqual({ seeded: false, count: 400 });
-    expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('[AutoSeed] Dictionary up to date, skipping seed'));
+    expect(mockWord.bulkWrite).toHaveBeenCalledTimes(1);
+
+    const [operations] = mockWord.bulkWrite.mock.calls[0];
+    expect(operations.length).toBe(allWords.length);
+
+    // Every updateOne operation must have mutually exclusive $set and $setOnInsert keys (no MongoDB path conflict)
+    const overlapping = [];
+    operations.forEach((op) => {
+      const { $set, $setOnInsert } = op.updateOne.update;
+      if ($set && $setOnInsert) {
+        Object.keys($set).forEach((key) => {
+          if (Object.prototype.hasOwnProperty.call($setOnInsert, key)) {
+            overlapping.push({ wordId: op.updateOne.filter.wordId, key });
+          }
+        });
+      }
+    });
+    expect(overlapping).toEqual([]);
+
+    // Must include missing seed-200 and seed-300 items as $setOnInsert upserts
+    const sample200Op = operations.find((op) => op.updateOne.filter.wordId === words200[0].wordId);
+    const sample300Op = operations.find((op) => op.updateOne.filter.wordId === words300[0].wordId);
+    expect(sample200Op.updateOne.upsert).toBe(true);
+    expect(sample200Op.updateOne.update.$setOnInsert.wordId).toBe(words200[0].wordId);
+    expect(sample300Op.updateOne.upsert).toBe(true);
+    expect(sample300Op.updateOne.update.$setOnInsert.wordId).toBe(words300[0].wordId);
+
+    // Must safely heal wb012 requiredCharacters via targeted $set without duplicating in $setOnInsert
+    const wb012Op = operations.find((op) => op.updateOne.filter.wordId === 'wb012');
+    expect(wb012Op).toBeDefined();
+    expect(wb012Op.updateOne.update.$set).toBeDefined();
+    expect(wb012Op.updateOne.update.$set.requiredCharacters).toEqual(['ഓ', 'ട', 'ു']);
+    expect(wb012Op.updateOne.update.$setOnInsert).not.toHaveProperty('requiredCharacters');
+    expect(wb012Op.updateOne.update.$setOnInsert).not.toHaveProperty('sequence');
+
+    expect(result.seeded).toBe(true);
+    expect(result.upsertedCount).toBe(words200.length + words300.length);
   });
 
-  test('should seed dictionary if count is 0', async () => {
+  test('performs idempotent bulkWrite on empty DB (0 docs) without calling deleteMany', async () => {
+    const { allWords } = loadSeedWords();
     const mockWord = {
       countDocuments: jest.fn().mockResolvedValue(0),
       deleteMany: jest.fn().mockResolvedValue({}),
       insertMany: jest.fn().mockResolvedValue([]),
+      bulkWrite: jest.fn().mockResolvedValue({
+        upsertedCount: allWords.length,
+        modifiedCount: 0,
+      }),
     };
 
     const result = await seedDatabaseIfNeeded(mockWord);
 
-    expect(mockWord.countDocuments).toHaveBeenCalled();
-    expect(mockWord.deleteMany).toHaveBeenCalledWith({});
-    expect(mockWord.insertMany).toHaveBeenCalled();
+    expect(mockWord.deleteMany).not.toHaveBeenCalled();
+    expect(mockWord.bulkWrite).toHaveBeenCalledTimes(1);
     expect(result.seeded).toBe(true);
-    expect(result.count).toBeGreaterThan(0);
-    expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('[AutoSeed] Dictionary populated successfully'));
+    expect(result.count).toBe(allWords.length);
   });
 
-  test('should seed dictionary if count is less than Cycle 1 count in seed-100.json', async () => {
+  test('reports seeded: false when bulkWrite makes zero inserts and zero updates', async () => {
+    const { allWords } = loadSeedWords();
     const mockWord = {
-      countDocuments: jest.fn().mockResolvedValue(5),
+      countDocuments: jest.fn().mockResolvedValue(allWords.length),
       deleteMany: jest.fn().mockResolvedValue({}),
       insertMany: jest.fn().mockResolvedValue([]),
+      bulkWrite: jest.fn().mockResolvedValue({
+        upsertedCount: 0,
+        modifiedCount: 0,
+      }),
     };
 
     const result = await seedDatabaseIfNeeded(mockWord);
 
-    expect(mockWord.countDocuments).toHaveBeenCalled();
-    expect(mockWord.deleteMany).toHaveBeenCalledWith({});
-    expect(mockWord.insertMany).toHaveBeenCalled();
-    expect(result.seeded).toBe(true);
-    expect(consoleLogSpy).toHaveBeenCalledWith(expect.stringContaining('[AutoSeed] Dictionary populated successfully'));
+    expect(mockWord.deleteMany).not.toHaveBeenCalled();
+    expect(mockWord.bulkWrite).toHaveBeenCalledTimes(1);
+    expect(result.seeded).toBe(false);
+    expect(result.count).toBe(allWords.length);
   });
 });
 

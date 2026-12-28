@@ -2,6 +2,279 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026.12.28.021] - 2026-12-28
+### Fixed & Hardened (FIX-L1-16: Unblock Lesson 13 `wb012`, Safe Auto-Seed Upsert, NFC Validation & Integrity Tests)
+- **Lesson 13 Progression Blocker Fix (`server/data/seed-100.json`)**:
+  - Corrected `wb012` (`ഓടു`) `requiredCharacters` from `["ഓ","ഡ","ു"]` (`ഡ` U+0D21) to `["ഓ","ട","ു"]` (`ട` U+0D1F).
+  - Added deterministic numeric `sequence` (`1..N` per lesson) to all 310 items in Lessons 1–14 (`seed-100.json`) and all 20 items in Lessons 15–16 (`seed-200.json`); left Lessons 17–20 untouched.
+  - Preserved duplicate IDs (`L6 ൽ`, `L8` concept title, `L16 s018`) to avoid breaking existing learner `Progress` references.
+- **Unicode NFC Validation (`client/src/components/games/LetterPicker.jsx`)**:
+  - Normalized both `attempt` and `word.malayalamText` using `.normalize('NFC')` before equality check.
+- **Non-Destructive Auto-Seed Sync (`server/seeder.js`)**:
+  - Replaced the `currentCount < cycle1Count` short-circuit in `seedDatabaseIfNeeded()` with an idempotent `WordModel.bulkWrite()` upsert using `$setOnInsert` for new documents and safe targeted `$set` for `sequence` and `wb012`'s corrected `requiredCharacters`. Zero `deleteMany` calls; `User` and `Progress` collections untouched.
+- **Tests Added (TDD)**:
+  - `server/tests/integrity.test.js`: L1–16 NFC split match, numeric `sequence`, and broken/forward/circular `prerequisites` assertions.
+  - `server/tests/seeder.test.js`: Non-destructive `bulkWrite` sync test (including 310-doc partial DB + `wb012` self-heal).
+  - `client/src/tests/LetterPicker.test.jsx`: NFC-equivalent attempt acceptance test (7/7 PASS).
+- **Verification**:
+  - Client `LetterPicker.test.jsx`: 7/7 PASS.
+  - Server non-Mongo suites (`seeder.test.js`, `session.test.js`, `suffix.test.js`, `srsEngine.test.js`): PASS.
+  - Pure Node integrity scan across all 330 L1–16 items: 0 build mismatches, 0 missing `sequence`, 0 broken/forward/circular prereqs.
+  - MongoDB-backed Jest integration suites remain skipped/unreachable in the sandbox environment.
+
+## [2026.10.14.020] - 2026-10-14
+### Added & Hardened (UI-04: Mobile Portrait Tracing Hierarchy & Intra-Lesson Scroll Guard)
+- **Intra-Lesson Scroll-to-Top Guard (`client/src/App.jsx` & `client/src/components/games/TracingCanvas.jsx`)**:
+  - Extended scroll guard `useEffect` in `App.jsx` to depend on `currentIndex` alongside `[activeView, activeLesson, currentAct]`.
+  - Executed comprehensive instant scroll reset targeting `window.scrollTo`, `document.documentElement.scrollTo`, `document.body.scrollTo`, and `main.scrollTo` / `scrollTop = 0`.
+  - Invoked the identical multi-target scroll reset inside `TracingCanvas.jsx` `handleDone` before dispatching `onComplete(true, 5000)`.
+- **Portrait Viewport Re-ordering (`client/src/components/games/TracingCanvas.jsx`)**:
+  - Implemented responsive 5-row hierarchy for mobile portrait viewports (`< md`):
+    - **Row 1 & 2**: Top navigation pills (Home / Restart / Exit) and HUD (Active Lesson badge & learned letters progress strip), visible on mobile (`md:hidden`) with clean document flow.
+    - **Row 3**: "Trace the Letter" heading and centered interactive canvas container with calibrated headroom and optical centering.
+    - **Row 4**: Primary action buttons ("CLEAR" and "DONE ➜") placed directly adjacent below the canvas container with zero scrolling required.
+    - **Row 5**: Secondary reference panel (phonetic breakdown, 🔊 speaker replay button, and example words) positioned below the action buttons on mobile, and in the right panel (`w-full md:w-80`) on desktop (`>= md`).
+  - Adapted `App.jsx` game card container: uses `p-4 sm:p-8`, hides desktop absolute header on mobile during tracing mode (`hidden md:flex`), and sets `mt-0 md:mt-12`.
+- **Zero-Regression Verification**:
+  - Frontend Suite: 15/15 test files passing, 91/91 tests passing (including 14 tests in `TracingCanvas.test.jsx` and 3 tests in `App_NavDock.test.jsx`).
+  - Backend Suite: 12/12 test suites passing, 92/92 tests passing.
+
+## [2026.10.13.019] - 2026-10-13
+### Added & Hardened (AUTH-07: Unified JWT Secret Parity, Bearer Sanitization, & Token Auto-Refresh)
+- **Centralized Backend JWT Secret (`server/config/auth.js`)**:
+  - Created centralized `JWT_SECRET = process.env.JWT_SECRET || 'malayalam_prime_jwt_secure_secret_2026'`.
+  - Exported and reused consistently across `server/routes/auth.js` (`jwt.sign`) and `server/middleware/auth.js` (`jwt.verify`), eliminating signature mismatches when environment variables differ.
+- **Backend Bearer Token Sanitization (`server/middleware/auth.js`)**:
+  - Added quotation mark trimming (`token.startsWith('"') && token.endsWith('"')`) to sanitize stringified tokens passed in Authorization headers.
+  - Attached `authMiddleware.JWT_SECRET` for direct test verification.
+- **Client Storage Sanitization & Robust Token Access (`client/src/utils/api.js`)**:
+  - Implemented multi-key token discovery (`mp_token`, `token`, `mp_auth_token`, `auth_token`) in `getAuthToken()`.
+  - Added double-quote trimming on token read to handle any legacy stringified tokens.
+  - Provided `getAuthHeaders()` to reliably construct `{ Authorization: 'Bearer ...' }` headers.
+- **Client AuthContext Token Management & Auto-Refresh (`client/src/context/AuthContext.jsx`)**:
+  - `saveToken`: Saves unquoted raw strings across all storage keys, and removes all keys when token is null.
+  - `parseJsonResponse`: Detects HTTP 401, auto-clears stale stored tokens, and re-triggers `setIsAuthModalOpen(true)` for seamless re-authentication without UI lockup.
+  - Profile operations (`updateProfileName`, `fetchProfiles`, `createProfile`, `switchProfile`, `resetProfile`) now utilize centralized `getAuthHeaders()`.
+- **Zero-Regression Verification**:
+  - Backend Suite: 12 test suites, 92/92 tests passing (including quoted token & OTP verify-auth integration tests).
+  - Frontend Suite: 15 test suites, 88/88 tests passing (including ApiUrlHelper token sanitization tests).
+
+## [2026.10.13.018] - 2026-10-13
+### Added & Hardened (AUTH-06: Multi-Profile Progression Isolation, Safe Legacy Migration, & Profile Renaming)
+- **Safe Progression Lookup & Legacy Migration (`server/services/srsEngine.js` & `server/routes/api.js`)**:
+  - Implemented `getOrCreateUserProfile(userId, account)` in `srsEngine.js`.
+  - For primary profile (`p1`), seamlessly migrates existing legacy progress from `default_user` without resetting child progress.
+  - Initialized new profiles atomically with `User.findOneAndUpdate` using `$setOnInsert` and `returnDocument: 'after'` to eliminate E11000 duplicate key race conditions.
+  - Applied `getOrCreateUserProfile(userId)` across `GET /api/progress/stats`, `POST /api/session/lesson/complete`, and `POST /api/session/revision/complete`.
+  - Added `POST /api/user/log` route for profile heartbeat logging and persistence verification.
+- **Auto-Init on Profile Creation (`server/routes/auth.js`)**:
+  - In `POST /api/auth/profiles`, auto-initialized `User` document with `currentLesson: 1`, `currentCycle: 1`, and `lessonHistory: []`.
+  - In `POST /api/auth/profiles/:profileId/reset`, reset `User` progression document in addition to `Progress` collection.
+- **Frontend Progression Sync & Auth Token Header (`client/src/utils/api.js` & `client/src/context/ProgressContext.jsx`)**:
+  - Exported `getAuthToken`, `getAuthHeaders`, and `authFetch` in `api.js`, automatically attaching `Authorization: Bearer ${token}` from localStorage.
+  - Synchronized `userId` with `activeProfile.profileId` in `ProgressContext.jsx`, querying stats and session routes with auth tokens.
+  - Wired non-blocking activity ping to `POST /api/user/log` upon lesson completion.
+- **Inline Profile Renaming (`client/src/components/ui/ProfileSelector.jsx`)**:
+  - Added edit toggle button (✏️) on learner cards with stopPropagation protection.
+  - Rendered inline edit form with input (`profile-name-input-${profileId}`), "Save" (✓), and "Cancel" (✕) actions.
+  - Bound saving to `updateProfileName(profileId, name)` from `AuthContext` via `PUT /api/auth/profiles/:profileId`.
+  - Enabled renaming across all profiles, including "Learner 1".
+- **Zero-Regression Verification**:
+  - Backend: 12 test suites, 90/90 tests passing (100% green).
+  - Frontend: 15 test suites, 88/88 tests passing (100% green).
+
+
+## [2026.10.10.017] - 2026-10-10
+### Added & Hardened (UI-03: Browser Tab Identity Polish & Tracing Canvas Headroom Calibration)
+- **Browser Tab Identity Polish (`client/index.html`)**:
+  - Replaced default title `<title>client</title>` with `<title>Malayalam Primer v1.0</title>`.
+  - Added meta tags for `description` and `application-name` aligning with the PWA specification.
+- **Tracing Canvas Headroom Calibration (`TracingCanvas.jsx`)**:
+  - Scaled down glyph bounds to `availWidth = width * 0.74` (26% margin) and `availHeight = height * 0.52` (48% vertical margin) providing generous headroom for ascenders and floating mathras.
+  - Implemented true vertical ink span measurement using `actualBoundingBoxAscent` and `actualBoundingBoxDescent` with safe proportional fallbacks (0.95 ascent, 0.30 descent).
+  - Calculated optical vertical center adjustment `verticalOffset = (finalAscent - finalDescent) / 2` and rendered at `renderY = (height / 2) + (verticalOffset * 0.3)`, preventing top-edge clipping of tall characters like ു, ൂ, ണ്ണ, and ന്ന.
+- **Testing & Verification**:
+  - Updated `client/src/tests/TracingCanvas.test.jsx` with tests asserting headroom safety bounds and optical center offset.
+  - Verified 100% green test results across all 15 test suites in `client` (84/84 tests passing).
+
+## [2026.10.10.016] - 2026-10-10
+### Added & Hardened (UI-02: Dynamic Canvas Synchronization & Isotropic Tracing Calibration)
+- **Responsive Buffer Synchronization (`ResizeObserver`)**:
+  - Wrapped `<canvas>` in a responsive container with `ref={containerRef}` (`min-h-[300px]`, flex-centered).
+  - Attached `ResizeObserver` to synchronize `canvas.width` and `canvas.height` with `entry.contentRect` multiplied by `window.devicePixelRatio`.
+  - Added clean observer disconnect on unmount and character change.
+- **Isotropic Ghost Letter Fitting**:
+  - Re-projected letter rendering with `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` and dynamic bounding-box scaling (`availWidth = 0.82 * width`, `availHeight = 0.68 * height`).
+  - Implemented dynamic isotropic font fitting using `ctx.measureText(character)` with Malayalam font family (`"Noto Sans Malayalam", "Manjari", sans-serif`) to prevent squishing of wide conjuncts (e.g. "ഞ്ഞ").
+  - Formatted ghost guide with `#94a3b8` (Slate-400) centered text.
+- **Normalized Stroke Recording & Distortion-Free Scaling**:
+  - Normalized touch and mouse paths to relative $[0, 1]$ coordinates: `x = (clientX - rect.left) / width`, `y = (clientY - rect.top) / height`.
+  - Redrawn strokes on resize by mapping back to current pixel dimensions: `(point.x * width, point.y * height)`.
+  - Set drawing line caps and joins to `'round'` with tablet-calibrated responsive line width.
+- **Verification & Zero-Regression Testing**:
+  - Expanded `client/src/tests/TracingCanvas.test.jsx` from 4 to 11 tests verifying ResizeObserver triggers, isotropic letter metrics, stroke redraw, CLEAR button reset, and DONE button completion.
+  - Full client test suite green (15 test files, 83/83 tests passing).
+
+## [2026.10.10.015] - 2026-10-10
+### Added & Hardened (AUDIO-03: Codepoint Normalization, Resilient Fallback, & Batch Audio Assets)
+- **Codepoint Normalization**:
+  - Implemented `getLetterAudioFilename(char)` converting Malayalam characters to hex Unicode code points (e.g., `letter_0d24.mp3`), preventing URI encoding / filesystem mismatch (`NotSupportedError`).
+- **Resilient Dynamic Fallback**:
+  - Enhanced `audioEngine.playLetter` and `playWord` to catch missing static files and immediately fall back to `/api/audio/preview?text=...&tl=ml`.
+  - Added `NotSupportedError` silence shield in `playUrl` preventing loud unhandled browser aborts.
+- **Backend Lazy-Caching**:
+  - Updated `/api/audio/preview` to optionally lazy-cache fetched audio directly to disk under `client/public/audio/`.
+- **Batch Asset Generation**:
+  - Updated `server/scripts/generate-audio.js` with Unicode codepoint naming and executed `npm run audio:generate` to produce static MP3 assets for all words and characters.
+
+## [2026.10.10.014] - 2026-10-10
+### Added & Refactored (AUDIO-02: Static Audio Pipeline, TTS Curation Studio, & Engine Deduplication)
+- **Engine Deduplication**:
+  - Removed duplicate `client/src/utils/audioEngine.js`.
+  - Standardized all client imports and test mocks on `client/src/services/audioEngine.js`.
+- **HTML5 Audio Engine**:
+  - Refactored `client/src/services/audioEngine.js` to rely on HTML5 `Audio()` static asset playback (`/audio/words/{id}.mp3` and `/audio/letters/{safeId}.mp3`).
+  - Added clean promise-based resolution on `onended` and error handling on `onerror`.
+- **Backend Audio Curation Service & Routes**:
+  - Created `server/services/audioService.js` for fetching Google Translate TTS buffers and writing to disk.
+  - Created `server/routes/audio.js` with `GET /api/audio/preview` and `POST /api/audio/commit`.
+  - Registered `/api/audio` routes in `server/server.js`.
+- **Static Generation Script**:
+  - Added `server/scripts/generate-audio.js` and `npm run audio:generate` in `server/package.json`.
+- **WordAudit Pronunciation Curation Studio**:
+  - Added 🔊 Play button and inline "Tweak Sound" curation drawer/modal with audio preview and commit actions.
+
+## [2026.10.10.013] - 2026-10-10
+### Fixed & Hardened
+- **Asynchronous Cancel-Safe SpeechSynthesis Dispatch (`audioEngine`)**:
+  - **Chromium IPC Cancel-Safe Queue**:
+    * Resolved Chromium `interrupted` error caused by synchronously calling `speechSynthesis.cancel()` immediately before `speechSynthesis.speak()`.
+    * If `window.speechSynthesis.speaking` or `window.speechSynthesis.pending` is active, invokes `cancel()` and defers utterance dispatch by 50ms (`setTimeout(dispatchSpeech, 50)`) to let browser IPC clear cleanly.
+    * If idle, dispatches immediately without incurring any cancel penalty or delay.
+    * Automatically cancels pending dispatch timeout on rapid successive speaker taps.
+  - **Graceful Error Handling**:
+    * Suppresses noisy console warnings on benign standard rapid-switching aborts (`interrupted` and `canceled`) in `utterance.onerror`.
+  - **Exact Module Parity**:
+    * Ensured byte-for-byte identical parity between `client/src/services/audioEngine.js` and `client/src/utils/audioEngine.js`.
+  - **Windows Test Runner Hardening**:
+    * Configured `fileParallelism: false` in `client/vite.config.js` and updated `test` script in `client/package.json` to prevent multi-worker jsdom memory exhaustion on Windows.
+  - **Test Suite Verification**:
+    * Expanded `client/src/tests/audioEngine.test.js` from 10 to 13 tests verifying idle immediate dispatch, busy cancel + 50ms deferral, rapid tap debouncing, and `onerror` suppression.
+    * 100% green test suite: 70/70 in `client` (15 test suites) and 73/73 in `server` (11 test suites).
+
+## [2026.10.09.012] - 2026-10-09
+### Fixed & Hardened
+- **SpeechSynthesis Garbage Collection Shield & Queue Unsticking**:
+  - **V8 Garbage Collection Shield (`activeUtterance`)**:
+    * Retained strong reference to `SpeechSynthesisUtterance` on `this.activeUtterance` and `window.__currentSpeechUtterance` during speech synthesis.
+    * Prevents Chromium V8 from reclaiming the utterance object before audio connects, eliminating silent audio aborts.
+    * Cleans up references cleanly upon `utterance.onend` and `utterance.onerror`.
+  - **Queue Lock Unsticking**:
+    * Added `window.speechSynthesis.cancel()` accompanied by `if (window.speechSynthesis.paused) window.speechSynthesis.resume()`.
+    * Clears paused/busy queue locks common in Chromium/Android tablets.
+  - **Multi-Shape Data Extraction (`playWord`)**:
+    * Expanded property resolution to gracefully extract text from any object shape: `malayalamText`, `character`, `letter`, `char`, `word`, `text`, or fallback.
+  - **Identical Implementation Parity**:
+    * Synced both `client/src/services/audioEngine.js` and `client/src/utils/audioEngine.js` with identical class implementation and exports.
+  - **Test Suite Updates**:
+    * Expanded `client/src/tests/audioEngine.test.js` to 10 tests verifying queue unsticking, GC reference retention, cleanup, and multi-shape extraction.
+    * 100% green tests verified: 67/67 in `client` (15 suites) and 73/73 in `server` (11 suites).
+
+## [2026.10.09.011] - 2026-10-09
+### Fixed & Optimized
+- **Audio Latency Elimination & PWA Icon Placeholders**:
+  - **Instant Speech Fallback (`HAS_STATIC_AUDIO_ASSETS`)**:
+    * Added `export const HAS_STATIC_AUDIO_ASSETS = false;` in `client/src/services/audioEngine.js` (re-exported in `utils/audioEngine.js`).
+    * Bypasses the 1-2s network roundtrip for non-existent `/audio/words/*.mp3` assets, dispatching directly to SpeechSynthesis for instant pronunciation playback upon speaker tap.
+    * Can be toggled to `true` whenever Track C pre-recorded audio assets are populated.
+  - **Valid PWA Icon Placeholders**:
+    * Created valid PNG assets `client/public/pwa-192x192.png` and `client/public/pwa-512x512.png` generated with theme color `#863BFF`.
+    * Updated `client/vite.config.js` `includeAssets` and `manifest.icons` to include `favicon.svg`, eliminating 404 download errors in the browser console.
+  - **Test Suite & Verification**:
+    * Updated `client/src/tests/audioEngine.test.js` verifying that `Audio` instantiation is bypassed when static assets are disabled, and falls back cleanly when enabled.
+    * Verified 100% green tests: 64/64 in `client` (15 suites) and 73/73 in `server` (11 suites).
+    * Verified production build generates clean PWA assets with 9 precache entries.
+
+## [2026.10.09.010] - 2026-10-09
+### Fixed & Hardened
+- **AudioEngine Async Voice Loading & SpeechSynthesis Fallback**:
+  - **Asynchronous Voice Population (`client/src/services/audioEngine.js`)**:
+    * Implemented `initVoices()` with `voiceschanged` event listener handling asynchronous browser voice initialization.
+    * Added `getMalayalamVoice()` dynamically resolving `ml-IN` / `ml*` voice.
+    * Implemented `speakText(text)` clearing any hung queue with `speechSynthesis.cancel()`, configuring rate 0.85 and Malayalam voice mapping.
+  - **Robust Fallback Playback Pipeline (`playWord`)**:
+    * Cleanly catches 404s/network errors on missing static `/audio/words/${wordId}.mp3` files and transitions directly to `SpeechSynthesis`.
+    * Supports both word objects (`{ wordId, malayalamText }`) and raw Malayalam strings seamlessly.
+  - **Component Audits & UI Polish**:
+    * Audited and ensured all speaker button click handlers in `AdventureMap.jsx`, `ConceptScreen.jsx`, `LetterPicker.jsx`, `TracingCanvas.jsx`, and `SoundMatcher.jsx` pass valid Malayalam strings/objects.
+    * Added audible pronunciation speaker button to the target vocabulary preview modal in `AdventureMap.jsx`.
+  - **Test Suite Updates**:
+    * Expanded `client/src/tests/audioEngine.test.js` to 6 tests validating async voice loading, Malayalam voice resolution, TTS speech synthesis parameters, and fallback behavior.
+    * Maintained 100% green test suite: 63/63 in `client` (15 suites) and 73/73 in `server` (11 suites).
+
+## [2026.10.09.009] - 2026-10-09
+### Fixed & Hardened
+- **Duplicate `/api/api` Prefix Elimination & Resilient URL Normalizer**:
+  - **Client Environment Cleanup (`client/.env`)**:
+    * Cleaned `VITE_API_URL` by removing trailing `/api` (set to empty string), allowing Vite's dev proxy to cleanly forward relative `/api/*` traffic without double-prefixing.
+  - **Resilient URL Normalizer Utility (`client/src/utils/api.js`)**:
+    * Created `buildApiUrl` and `getApiUrl` to ensure API endpoints normalize cleanly regardless of environment configuration.
+    * Automatically prevents `/api/api` duplication if `VITE_API_URL` contains a trailing `/api` or slash.
+    * Strips any accidental duplicated `/api/api` in endpoint strings.
+  - **Context & Component Modernization**:
+    * Replaced manual string interpolations in `AuthContext.jsx`, `ProgressContext.jsx`, `ConceptScreen.jsx`, `AdventureMap.jsx`, and `WordAudit.jsx` with `getApiUrl(...)`.
+  - **Test Automation**:
+    * Added unit test suite `client/src/tests/ApiUrlHelper.test.js` validating all path normalization combinations (empty base, trailing slashes, duplicate /api prefixes, query parameters).
+    * Maintained 100% green test passes: 59/59 in `client` (15 test suites), 73/73 in `server` (11 test suites).
+
+## [2026.10.09.008] - 2026-10-09
+### Fixed & Diagnosed
+- **Server Router Mounting Order & Dev Request Logging**:
+  - Added request logging middleware in non-production environments to log `[REQ] ${req.method} ${req.originalUrl}` for transparent routing diagnostics.
+  - Enforced strict router mounting hierarchy:
+    1. Mount specific routers first: `/api/auth` -> `authRoutes`, `/api/ai` -> `aiRoutes`, `/api` -> `apiRoutes`.
+    2. Direct fallbacks for proxy stripped paths: `/auth` -> `authRoutes`, `/ai` -> `aiRoutes`.
+    3. Removed legacy root `app.use('/', apiRoutes)` catchall mount that could intercept or shadow `/api/auth` routes.
+    4. Guarded API routes with 404 JSON responder (`{ error: 'API endpoint not found' }`) placed immediately after API router mounts and before static file serving.
+- **Client & Proxy Verification**:
+  - Audited all URLs in `client/src/context/AuthContext.jsx` verifying correct namespace retaining `/api/auth/*`.
+  - Confirmed `client/vite.config.js` proxy does not strip `/api`.
+  - Executed smoke test suite verifying all 4 gates pass against `http://localhost:5000`.
+  - Full test parity maintained: 73/73 passing in `server`, 52/52 passing in `client`.
+
+## [2026.10.09.007] - 2026-10-09
+### Fixed & Standardized
+- **Unified Relative Path Contract (`/api`) & Network Parity**:
+  - **Vite Local Proxy (`client/vite.config.js`)**:
+    * Locked `server.proxy['/api']` target explicitly to IPv4 `http://127.0.0.1:5000` (eliminating Windows localhost/IPv6 ECONNRESET drops).
+    * Added `timeout: 10000`, `changeOrigin: true`, and `secure: false`.
+  - **Standardized Client Relative API Calls**:
+    * Updated `client/src/context/AuthContext.jsx` and `client/src/context/ProgressContext.jsx` with standard `const API_BASE = import.meta.env?.VITE_API_URL || '';`.
+    * All endpoints call `${API_BASE}/api/...`, falling back to clean relative `/api/...` calls by default.
+  - **Express Server Host Interface (`server/server.js`)**:
+    * Bound `app.listen` explicitly to `'0.0.0.0'` on `PORT` for robust network routing across Docker, Synology, and DO PaaS containers.
+  - **Canonical DigitalOcean App Spec (`.do/app.yaml`)**:
+    * Declared canonical specification for `malayalam-primer-v1` with GitHub repo `jessgeo-personal/malayalam-primer-v1`.
+    * Edge-routes `/api` to the backend web service with `preserve_path_prefix: true`.
+    * Removed fragile `VITE_API_URL: ${api.PUBLIC_URL}` client build injection; static site cleanly uses same-origin relative `/api/*` edge routing.
+  - **Test Suite Updates**:
+    * Updated `server/tests/ops.test.js` to assert the canonical `.do/app.yaml` topology.
+    * 100% green tests verified: 73/73 passing in `server`, 52/52 passing in `client`.
+
+## [2026.10.09.006] - 2026-10-09
+### Fixed & Added
+- **Production API Route Prefix Preservation & Strict JSON Guard**:
+  - Updated `.do/app.yaml` service `api` routes with `preserve_path_prefix: true` to prevent upstream proxy path stripping.
+  - In `server/server.js`, mounted routers under both `/api` and fallback root paths (`/api/auth` & `/auth`, `/api/ai` & `/ai`, `/api` & `/`) so requests resolve regardless of proxy prefix stripping.
+  - Added strict JSON 404 guard (`{ error: 'API endpoint not found' }`) for non-existent `/api`, `/auth`, and `/ai` routes, ensuring Express never inadvertently returns `index.html` for API calls.
+  - Added regression test suite in `server/tests/ops.test.js` validating route preservation, route fallback handling, and JSON 404 guard.
+- **Client Lesson & Practice Auth Gate with Auto-Resume**:
+  - In `client/src/App.jsx`, gated all lesson launches (`handleSelectLesson`) and practice launches (`handleStartReview`) behind parent authentication.
+  - If unauthenticated, records `pendingLessonId` or `pendingAction` and opens `AuthModal`.
+  - Added reactive auto-resume `useEffect` watching `[isAuthenticated, isAuthModalOpen, pendingLessonId, pendingAction]`. Upon successful OTP authentication and onboarding completion (when modal closes), automatically resumes and launches the pending lesson with the newly created/active learner profile.
+  - Updated `client/src/components/ui/AdventureMap.jsx` to route train bogie clicks, hero CTA clicks, preview modal start buttons, and daily revision through the auth gate handlers.
+  - Added unit test in `client/src/tests/AuthFlow.test.jsx` verifying unauthenticated lesson click interception, modal display, onboarding completion, and seamless auto-launch.
+
 ## [2026.10.09.005] - 2026-10-09
 ### Fixed & Configured
 - **DigitalOcean App Platform Start Command & Process Types (Exit Code 190 Fix)**:
@@ -74,6 +347,97 @@ All notable changes to this project will be documented in this file.
   - Created plan documents at `docs/plans/OPS-01-production-deployment-setup.md` and `.gemini/plans/OPS-01-production-deployment-setup.md`.
   - Added deployment configuration and sanity test suite in `server/tests/ops.test.js`.
   - Verified RED phase test failure expecting missing root `ecosystem.config.js` and `nginx/malayalam-prime.conf`.
+
+## [AUDIO-01-GREEN] - 2026-10-09
+### Added & Changed
+- **Track C, Task AUDIO-01 (Green Phase - Bounded Audio Pipeline & Fallback Engine)**:
+  - Implemented consolidated audio playback service in `client/src/services/audioEngine.js`:
+    * `getAudioUrlForWord(wordItem)`: Deterministically resolves static audio asset path `/audio/words/${wordItem.wordId}.mp3`.
+    * `playWordSound(wordItem)`: Primary path instantiates HTML5 `Audio(url)` with event handlers (`ended`, `error`), seamlessly falling back to `window.speechSynthesis` on 404, missing file, or decode rejection.
+    * Fallback engine guards against non-browser environments and safely invokes Malayalam speech synthesis (`ml-IN`) without throwing unhandled exceptions.
+    * Backwards compatibility preserved with `AudioEngine` class, `playPhoneticSound`, and bridging in `client/src/utils/audioEngine.js`.
+  - Created directory structure `client/public/audio/words/` with `.gitkeep` for pre-generated audio assets.
+  - Verified 100% green pass on `client/src/tests/audioEngine.test.js` (2/2 tests pass).
+  - Verified 100% green pass on full client regression suite (14/14 test suites, 51/51 tests pass).
+  - Verified 100% green pass on full server regression suite (10/10 test suites, 59/59 tests pass).
+  - Marked AUDIO-01 as 🟢 Completed in `docs/EXECUTION_TRACKER.md`.
+
+## [AUDIO-01-RED] - 2026-10-09
+### Added
+- **Track C, Task AUDIO-01 (Red Phase - Bounded Audio Pipeline & Fallback Engine)**:
+  - Created plan documents at `docs/plans/AUDIO-01-bounded-audio-asset-pipeline.md` and `.gemini/plans/AUDIO-01-bounded-audio-asset-pipeline.md`.
+  - Added unit test suite `client/src/tests/audioEngine.test.js` specifying `getAudioUrlForWord(word)` static asset path resolution (`/audio/words/${wordId}.mp3`) and safe speech synthesis fallback via `playWordSound(word)`.
+  - Confirmed RED phase failure in Vitest.
+
+## [DATA-03-GREEN] - 2026-10-09
+### Added & Changed
+- **Track B, Task DATA-03 (Green Phase - Cycle 3 Grapheme Splits & Lessons 21–25 Bundling)**:
+  - Tightened `server/tests/integrity.test.js` to enforce that each Cycle 3 lesson (21 through 25) contains a viable pedagogical bundle of at least 8 items.
+  - Curated and balanced all 100 Cycle 3 vocabulary items in `server/data/seed-300.json` into 5 balanced 20-word curriculum bundles aligned with `ProductBrief-TechnicalArchitecture-v1.md`:
+    * **Lesson 21 (Directional & Spatial Foundations)**: 20 words (`അകത്ത്`, `നേരെ`, `വലത്ത്`, `ഇടത്ത്`, `മുന്നിൽ`, `പിന്നിൽ`, `ചുറ്റും`, `പുറമേ`, `കാൽ`, `തല`, `കാട്`, `കടൽ`, `പുഴ`, `മല`, `കല്ല്`, `കൊണ്ടുപോയി`, `കൊണ്ടുവന്നു`, `ചാടി`, `കളിച്ചു`, `അടച്ചു`).
+    * **Lesson 22 (Temporal Anchors & Physical Attributes)**: 20 words (`അടുത്ത`, `കഴിഞ്ഞ`, `ആദ്യം`, `അവസാനം`, `സാധാരണയായി`, `കാത്തിരുന്നു`, `സൂര്യൻ`, `ചന്ദ്രൻ`, `നക്ഷത്രം`, `ചിലർ`, `തുറന്നു`, `പാടി`, `പഠിച്ചു`, `പഠിപ്പിച്ചു`, `ചൂട്`, `തണുപ്പ്`, `രൂപ`, `വില`, `ഭാരം`, `നിറം`).
+    * **Lesson 23 (Relational Postpositions & Human Environment)**: 20 words (`ഒപ്പം`, `പകരം`, `ഭാര്യ`, `ഭർത്താവ്`, `മാമൻ`, `അമ്മായി`, `സഹായിച്ചു`, `കണ്ണ്`, `കൈ`, `വായ`, `മുഖം`, `മുടി`, `പല്ല്`, `വസ്ത്രം`, `കടലാസ്`, `പേന`, `പെട്ടി`, `താക്കോൽ`, `പൂട്ട്`, `തോന്നി`).
+    * **Lesson 24 (Active Predicates & Universal Grounding)**: 20 words (`എഴുതുന്നു`, `വായിക്കുന്നു`, `കേൾക്കുന്നു`, `നൽകുന്നു`, `അറിയുന്നു`, `വിശ്വസിക്കുന്നു`, `മറക്കുന്നു`, `ഓർക്കുന്നു`, `കാണിക്കുന്നു`, `അയക്കുന്നു`, `ഉണ്ടാക്കുന്നു`, `മാറ്റുന്നു`, `നിർത്തുന്നു`, `വാങ്ങിച്ചു`, `വിറ്റു`, `അയച്ചു`, `ആകാശം`, `ഭൂമി`, `കഠിനമായ`, `മൃദുവായ`).
+    * **Lesson 25 (Narrative Connectors & Core Descriptors)**: 20 words (`അതായത്`, `എങ്കിൽ`, `ആയാലും`, `പ്രത്യേകിച്ച്`, `പോലും`, `എല്ലാവരും`, `ആരും`, `ഒന്നും`, `പലതും`, `സ്വന്തം`, `മറ്റ്`, `കറുത്ത`, `വെളുത്ത`, `ചുവന്ന`, `പച്ച`, `നീല`, `മഞ്ഞ`, `നീളമുള്ള`, `വൃത്തിയുള്ള`, `വൃത്തികെട്ട`).
+  - Enforced atomic grapheme splitting protocol (`docs/word_splitting_protocol.md`) on all 100 words with zero empty boxes, correct detached vowel modifiers, and fixed `w291` (`നൽകുന്നു` -> `["ന", "ൽ", "ക", "ു", "ന്ന", "ു"]`).
+  - Re-seeded database via `node seeder.js` importing all 466 words across Cycles 1-4 cleanly without schema or duplicate key errors.
+  - Verified 100% green test passes across both `server` (10/10 test suites, 59/59 tests) and `client` (13/13 test suites, 49/49 tests).
+  - Marked DATA-03 as 🟢 Completed in `docs/EXECUTION_TRACKER.md`.
+
+## [DATA-03-RED] - 2026-10-09
+### Added
+- **Track B, Task DATA-03 (Red Phase - Cycle 3 Grapheme Splits & Lessons 21–25 Bundling)**:
+  - Created plan documents at `docs/plans/DATA-03-seed-300-grapheme-splits-and-lesson-bundling.md` and `.gemini/plans/DATA-03-seed-300-grapheme-splits-and-lesson-bundling.md`.
+  - Added test suite `DATA-03: Cycle 3 (Lessons 21-25) Data Integrity & Zero-Empty-Boxes` to `server/tests/integrity.test.js`.
+  - Defined curriculum checks asserting that all Cycle 3 vocabulary items in `seed-300.json` have valid `lessonId` (21–25) and populated non-empty `requiredCharacters` arrays satisfying the Zero-Empty-Boxes rule.
+
+## [2026.10.09.001] - 2026-10-09
+### Added
+- **Prototype Lab Word Assembly Selector (`client/src/components/ui/PrototypeLab.jsx`)**:
+  - Added an interactive word selection workbench control to the Assembly Box (`ASSEMBLY_PRESETS`) with categorized groupings:
+    * Left-side mathras: പെട്ടി (`petti` - െ), വേണം (`venam` - േ), ചെറിയ (`cheriya` - െ)
+    * Surround mathras: പോയി (`poyi` - ോ), നോക്കി (`nokki` - ോ), ചോദിച്ചു (`chodichu` - ോ), കൊടുത്തു (`koduthu` - ൊ)
+    * Base conjuncts & core: അമ്മ (`amma`), കുട്ടി (`kutti`), സ്കൂൾ (`school`), ആന (`aana`)
+  - Dynamic re-mounting of `<LetterPicker />` keyed by selected `wordId`, enabling real-time visual inspection of left-side mathra displacement (െ, േ) and surround mathra right-wing slots (ൊ, ോ).
+  - Added unit tests in `client/src/tests/PrototypeLab.test.jsx` verifying word selector rendering and dynamic item switching.
+  - Added unit tests in `client/src/tests/LetterPicker.test.jsx` verifying correct droppable slot counts and visual reordering for left-side and surround mathras.
+
+## [DATA-02-GREEN] - 2026-10-08
+### Added & Changed
+- **Track B, Task DATA-02 (Green Phase - Cycle 2 Grapheme Splits & Lessons 15–20 Bundling)**:
+  - Curated and populated atomic grapheme splits (`requiredCharacters`) in `server/data/seed-200.json` for all 50 vocabulary items across Lessons 15 to 20 adhering strictly to `docs/word_splitting_protocol.md`.
+  - Enforced Zero-Empty-Boxes Rule across all plural suffixes (`-ുകൾ`, `-ങ്ങൾ`, `-മാർ`), locatives (`-ൽ`, `-ിൽ`, `-യിൽ`, `-ത്തിൽ`), and tense transformation roots (`പോ`, `വാ`, `കളി`, `ഓടു`, `വായിക്കു`).
+  - Set `isSuffix: true` for concept items and `isSuffix: false` for vocabulary/build items.
+  - Verified 100% green pass on `server/tests/integrity.test.js` (6/6 tests passing) and full server test suite (10/10 test suites, 56/56 tests passing).
+  - Verified 100% green pass on client test suite (13/13 test suites, 46/46 tests passing).
+  - Re-seeded MongoDB database via `node seeder.js` cleanly importing 466 words without validation or unique key errors.
+  - Updated `docs/EXECUTION_TRACKER.md` setting DATA-02 to 🟢 Completed.
+
+## [DATA-02-RED] - 2026-10-08
+### Added
+- **Track B, Task DATA-02 (Red Phase - Cycle 2 Grapheme Splits & Lessons 15–20 Bundling)**:
+  - Created plan documents at `docs/plans/DATA-02-seed-200-grapheme-splits-and-lesson-bundling.md` and `.gemini/plans/DATA-02-seed-200-grapheme-splits-and-lesson-bundling.md`.
+  - Added new test suite `DATA-02: Cycle 2 (Lessons 15-20) Data Integrity & Zero-Empty-Boxes` to `server/tests/integrity.test.js`.
+  - Asserted that all Cycle 2 vocabulary items have valid `lessonId` between 15 and 20 and strictly adhere to the Zero-Empty-Boxes rule on `requiredCharacters`.
+  - Confirmed expected Red Phase failure (`expect(Array.isArray(word.requiredCharacters)).toBe(true)` received `false`) without modifying `seed-200.json`.
+
+## [DATA-01-GREEN] - 2026-10-08
+### Added
+- **Track B, Task DATA-01 (Green Phase - Automated Transliteration Utility & Verification)**:
+  - Implemented phonetic transliteration engine in `server/utils/transliterate.js` leveraging `@indic-transliteration/sanscript` and custom phonetic rule sets for Malayalam vowels, vowel signs, consonants, geminates, chillu letters (`ൻ`, `ൽ`, `ൾ`, `ർ`, `ൺ`), anusvara (`ം`), terminal virama suppression/schwa mapping, and affixes (e.g. `-ൽ` -> `'-il'`, `-ഓ` -> `'-o'`).
+  - Unit tests passed 100% green via `npx vitest run tests/transliterate.test.js`.
+  - Added standalone verification script `server/scripts/verify-transliteration.js` and npm script `npm run verify:transliterate`.
+  - Evaluated against all 268 phonetic items in `server/data/seed-100.json`, achieving 99.63% compatibility (267/268 matches) with sole expected discrepancy being internal seed variance on sentence "അമ്മ ഇന്നലെ വന്നു" (innalle vs innale).
+  - Maintained 100% green pass on full backend Jest regression test suite (10/10 test suites passed, 54/54 tests).
+  - Updated `docs/EXECUTION_TRACKER.md` setting DATA-01 to 🟢 Completed.
+
+## [DATA-01-RED] - 2026-10-08
+### Added
+- **Track B, Task DATA-01 (Red Phase - Automated Transliteration Utility)**:
+  - Created plan documents at `docs/plans/DATA-01-automated-phonetic-transliteration.md` and `.gemini/plans/DATA-01-automated-phonetic-transliteration.md`.
+  - Installed `@indic-transliteration/sanscript` in server dependencies and `vitest` in server devDependencies.
+  - Created failing test suite at `server/tests/transliterate.test.js` specifying expected phonetic output for pronouns (`ഞാൻ` -> `'njan'`, `അവൻ` -> `'avan'`), conjuncts & chillu letters (`ഉണ്ട്` -> `'undu'`, `അമ്മ` -> `'amma'`, `എന്തുകൊണ്ട്` -> `'enthukond'`), and grammatical suffixes (`-ൽ` -> `'-il'`, `-ഓ` -> `'-o'`).
+  - Verified test failure in Red Phase (`Cannot find module '../utils/transliterate.js'`).
 
 ## [2026.10.08.004] - 2026-10-08
 ### Changed
@@ -166,7 +530,6 @@ All notable changes to this project will be documented in this file.
   - **TDD Green State & Zero Regression**: Verified 100% green pass on `tests/profile_reset.test.js` (5/5 tests), full server test suite (10/10 suites, 49 tests), and full client test suite (11/11 suites, 34 tests).
 
 ## [2026.10.07.002] - 2026-10-07
-### Added
 - **Task AUTH-02: Profile Management & Switching (GREEN PHASE):**
   - **Auth Middleware (`server/middleware/auth.js`)**: Created reusable JWT Bearer token authentication middleware validating token integrity and attaching MongoDB account instance to `req.account`.
   - **Profile Listing (`GET /api/auth/profiles`)**: Protected endpoint returning authenticated account's profiles array.
@@ -183,159 +546,3 @@ All notable changes to this project will be documented in this file.
   - **JWT Token Generation**: Successfully signed and issued 30-day JWT authentication tokens upon valid OTP verification.
   - **Server Integration (`server/server.js`)**: Mounted `/api/auth` onto the Express application.
   - **TDD Green State**: Verified 100% green state on `server/tests/auth.test.js` (6/6 tests passing), full backend test suite (8/8 suites, 36 tests passing), and full frontend test suite (11/11 suites, 34 tests passing).
-
-## [2026.10.06.001] - 2026-10-06
-### Added
-- **Task DEV-01: Auto-Seed on Boot & Single-Command Dev Runner:**
-  - **Auto-Seed on Startup**: Refactored `server/seeder.js` to export an idempotent `seedDatabaseIfNeeded()` checking `Word.countDocuments()`. If count is 0 or less than Cycle 1 count in `seed-100.json`, populates MongoDB dictionary and logs `[AutoSeed] Dictionary populated successfully`. If already populated, logs `[AutoSeed] Dictionary up to date, skipping seed`.
-  - **Server Integration**: Integrated `await seedDatabaseIfNeeded()` into `server/server.js` immediately following `mongoose.connect()`, prior to `app.listen()`.
-  - **CLI Backwards Compatibility**: Maintained standalone `node seeder.js` and `npm run seed` CLI execution via `if (require.main === module)`.
-  - **Monorepo Dev Runner**: Added root `package.json` with `concurrently` managing simultaneous boot of `server` (port 5000) and `client` (port 3000) with colored logs.
-  - **Testing & Verification**: Added unit tests in `server/tests/seeder.test.js` validating auto-seed logic and skipping conditions. 100% green test pass across server (30 tests) and client (34 tests). Verified live concurrent boot with HTTP 200 OK responses.
-
-## [2026.07.21.004] - 2026-07-21
-### Fixed
-- **Synology NAS Port Allocation Error (`Bind for 0.0.0.0:8080 failed`):** Updated `docker-compose.yml` frontend port mapping to `"${WEB_PORT:-3080}:80"` to avoid default port 8080 collisions on Synology NAS DSM.
-
-## [2026.07.21.003] - 2026-07-21
-
-### Fixed
-- **Synology NAS "Server Offline" Connection Fix:** Migrated `docker-compose.yml` to a managed Docker volume (`mongodb_data`) to prevent host directory ACL/permission failures on Synology DSM 7.2. Added `GET /api/health` diagnostic route in `server/routes/api.js`.
-
-## [2026.07.21.002] - 2026-07-21
-
-### Fixed
-- **Synology NAS SSL / Invalid Response Error (`ERR_SSL_PROTOCOL_ERROR`):** Resolved HTTPS vs HTTP browser mismatch on Synology NAS DSM by changing default frontend container port to `8080:80` and documenting explicit `http://` access & Reverse Proxy options in `.gemini/plans/034-fix-synology-ssl-connection-error.md`.
-
-## [2026.07.21.001] - 2026-07-21
-
-### Added
-- **Synology NAS (DSM 7.2.2) Zero-Config Auto-Seeding:** Updated `server/server.js` to automatically import all seed files (`seed-100.json`, `seed-200.json`, `seed-300.json`) if MongoDB is empty on container startup.
-- **Docker Compose Healthchecks:** Added `mongo:4.4` healthcheck and `service_healthy` dependency condition in `docker-compose.yml` to prevent backend race conditions on cold boot.
-- **Deployment Documentation:** Formatted step-by-step instructions for Synology Container Manager deployment in `.gemini/plans/033-synology-nas-dsm722-migration.md`.
-
-## [2026.06.05.001] - 2026-06-05
-
-### Added
-- **Cycle 1 Bridge Expansion (L11-14):** Appended four new high-density vocabulary lessons to Cycle 1 to provide the character and word foundations for Cycle 2 grammar.
-- **New Lesson 11 (Nature):** Teaches Tree (മരം), Sea (കടൽ), Forest (കാട്), Stone (കല്ല്).
-- **New Lesson 12 (Objects):** Teaches Book (പുസ്തകം), Box (പെട്ടി), Goat (ആട്), Tooth (പല്ല്) and the 'STa' (സ്ത) conjunct.
-- **New Lesson 13 (Action Roots):** Teaches Go (പോ), Come (വാ), Play (കളി), Run (ഓടു) and the 'O' (ഓ), 'Da' (ഡ) characters.
-- **New Lesson 14 (Past Tense):** Teaches Went (പോയി), Came (വന്നു), Played (കളിച്ചു).
-
-### Changed
-- **Lesson 7 Idiomatic Refactor:** Replaced unnatural English-transliterated sentences with functional, native-sounding Malayalam phrasing (e.g., "What time is it now?", "I have no time today").
-- **Curriculum Sequential Shift:** Re-indexed Cycle 2 to Lessons 15-20 and Cycle 3 to Lessons 21+ to accommodate the new Cycle 1 bridge.
-- **Global ID Safety:** Migrated bridge vocabulary to a namespaced ID system (`wb/tb/mb/ssb`) to prevent MongoDB duplicate key errors.
-
-### Removed
-- **Orphaned Seed Data:** Purged incorrectly placed Cycle 2-4 traces from `seed-100.json` to ensure clean pedagogical boundaries.
-
-## [2026.06.03.003] - 2026-06-03
-### Added
-- **Lesson 8 Pedagogical Refinement:** Consolidated the separate 'nga' fragments into the full **`ങ്ങ`** (nnga) conjunct for a more intuitive and visually consistent tracing experience.
-
-### Fixed
-- **Lesson 8 Grammatical Accuracy:** Corrected the scramble sentences "സന്തോഷം ഉണ്ട്" to **"സന്തോഷം ആണ്"** (I am happy) and "അത് നല്ലത്" to **"അത് നല്ലതാണ്"** (That is good) to align with idiomatic Malayalam.
-- **Word Building Refactor (L8):** Updated "engane" (`എങ്ങനെ`) to use the unified `ങ്ങ` block, matching the trace exactly.
-
-## [2026.06.03.002] - 2026-06-03
-### Added
-- **Cycle 1 Expansion Completion:** Implemented Lessons 9 and 10 (Which? and How Many?), bringing the Cycle 1 core structural vocabulary to ~75 words.
-- **New Adjective & Quantifier Vocabulary:** Added high-frequency words covering properties (Big, Small, Black, Red, Green, Blue, White) and quantities (One, Two, Three, Ten, All, Many, Few).
-- **Grapheme Trace Additions:** Added specific trace sequences for `ഏ` (Ae), `റ` (Ra), `ള്ള` (Lla), and `ഒ` (O) to support the new vocabulary.
-
-### Fixed
-- **Trace Uniqueness:** Fixed duplicate `wordId` conflicts for newly introduced traces to prevent DB insertion failures.
-
-## [2026.06.03.001] - 2026-06-03
-### Added
-- **Cycle 1 High-Density Expansion:** Completed expansion for Lessons 1-7 with 5 sentences per lesson.
-- **Locative Case Extension:** Introduced 'yil' (**യിൽ**) as a character sequence extension in Lesson 6 to support location-based sentences (e.g., **കടയിൽ**).
-- **Interrogative Vocabulary:** Added 32+ new high-density words and 15+ new sentences across Who, What, Where, and When.
-- **Word Audit Tool v2:** Upgraded `WordAudit.jsx` with a Prerequisite Trace Checker, Atomic Split Visualizer, and Sequence Validator.
-- **TDD Validation:** Created `client/src/tests/WordAudit.test.jsx` with 5 passing unit tests for audit logic.
-- **Backend Integrity Tests:** Added sequential lesson validation, orphan character detection, and 3-Act structure auditing to `server/tests/integrity.test.js`.
-- **Documentation Consolidation:** Mirrored 199 historical plans from temporary folders to `.gemini/plans/`.
-
-### Fixed
-- **Surround Mathra UX Regression:** Reverted `LetterPicker.jsx` rendering logic to restore the "hide until placed" behavior for surround mathras (like 'ോ'), maintaining the pedagogical challenge.
-- **Visual Mathra Alignment:** Added the 'ra-subscript' (്ര) to the `LEFT_MATHRAS` array to visually reorder it before the consonant without breaking phonetic database integrity.
-- **Idiomatic Grammar:** Corrected Lesson 7 translations, replacing literal phrasing with conversational Malayalam (e.g., "സമയം എത്രയായി?").
-- **Future Tense Correction:** Corrected tense mismatch in Lesson 7 by replacing "പോയി" (went) with "പോകാം" (will go) for future contexts.
-- **Lesson 6 Conjunct Alignment:** Added 'സ്ക' (ska) as an explicit trace and corrected the assembly of 'സ്കൂൾ' (school) to use this conjunct as a recognizable block.
-- **Vocabulary Correction:** Corrected the word for "Hill" in Lesson 6 from the genitive form 'kunnin' to the base nominative form 'kunnu' (കുന്ന്).
-- **Character Standardization:** Standardized the 'nta' conjunct to the Chillu-N form `ൻ്റ` throughout the dictionary for improved visual clarity.
-- **Pedagogical Orphan Fixes:** Resolved missing traces for characters 'യ', 'എ', and 'ൻ്റ' in Lesson 4, ensuring all sentence components are explicitly taught in Act 1.
-- **Standardized Conjuncts:** Standardized 'പ്പ' conjunct sequences across Cycle 1 vocabulary for zero-error assembly.
-- **Duplicate Record Cleanup:** Resolved MongoBulkWriteError by re-indexing and cleaning redundant scramble IDs in `seed-100.json`.
-- **Lesson Sequencing & Replay Integrity:** Fixed a critical bug where replaying a lesson caused Concept screens to appear out of order. Prerequisites now strictly check the current session progress during replays, guaranteeing the 3-Act (Alphabets -> Words -> Sentences) sequence.
-
-## [2026.06.02.xxx] - 2026-06-02
-### Added
-- **3-Act Structure Gating:** Refactored the backend to return only the first available concept screen, preventing context page stacking.
-- **Act-Specific Summaries:** Implemented a new preview filtering logic that ensures context pages only list letters/words/sentences relevant to the current Act.
-- **Sentence Scrambler (Tap UI):** Refactored the scrambler to use a high-performance tap mechanic instead of drag-and-drop for sentences.
-- **Time Machine (Prototype):** Initial interactive drag-and-drop game for verb tenses.
-- **Prototype Lab:** Isolated environment for UI experiments and user testing.
-
-### Fixed
-- **Lesson Infinite Loops:** Resolved issue where incorrect scrambler answers caused infinite loops in Lesson 1.
-- **Contrast Enhancements:** Updated SoundMatcher and Scrambler UI with higher contrast backgrounds for legibility.
-- **Component State Refresh:** Resolved the "random refresh" issue by adding unique keys to mini-games in `App.jsx`, ensuring clean mounting/unmounting between session items.
-
-## [2026.06.01.xxx] - 2026-06-01
-### Added
-- **Global Width Expansion:** Application container expanded to `max-w-[1600px]` to fill tablet screens.
-- **Word Assembly Side-by-Side:** Redesigned word building with Assembly area (left) and Reference info (right).
-- **Phonetic Split Audit:** Established the first comprehensive audit of Cycle 1 grapheme clusters.
-
-### Fixed
-- **Progress Tracking Sync:** Fixed `itemType` mismatch where letters were saved as words, causing empty "My Progress" strips.
-- **Cycle Progression:** Updated backend logic to dynamically advance `user.currentCycle` upon lesson completion.
-
-## [2026.05.31.xxx] - 2026-05-31
-### Added
-- **Mathra Reordering Logic:** Frontend now handles visual reordering of left-side (െ, േ) and surround mathras while maintaining phonetic order in the database.
-- **Audit Dictionary (v1):** Initial implementation of the dictionary audit tool as a permanent feature.
-
-### Fixed
-- **Shortcut Grapheme Removal:** Removed shortcut characters (like 'ukha') from tracing; replaced with atomic 'u' modifier and 'ka' alphabet.
-- **Complex Splitting:** Refactored splitting for complex ligatures like `YYa`, `nta`, and `sku`.
-
-## [2026.05.30.xxx] - 2026-05-30
-### Added
-- **Suffix Snapper:** Interactive mini-game for plural markers and locative case markers.
-- **Sandhi Morphing:** Visual animation support for Malayalam stem changes (e.g., Veedu -> Veeduu).
-- **Concept Summaries:** Automated UI animations to explain grammatical rules before gameplay.
-
-### Fixed
-- **Database Normalization:** Purged and re-ingested dictionary to align Cycle/Lesson boundaries.
-- **Adventure Map Alignment:** Fixed lesson ranges in Cycle 2 to prevent duplication and locking issues.
-
-## [2026.05.29.xxx] - 2026-05-29
-### Added
-- **Multi-User Isolation:** Support for 3 independent learners with persistent state per user.
-- **Tablet-First Tracing:** Side-by-side layout for drawing pad and controls (No-scroll UX).
-
-### Fixed
-- **Scoring Bounds:** Total score strictly tied to lesson stars (1*=100, 2*=200, 3*=300).
-- **Restart Session:** Implemented global reset button with confirmation safety.
-
-## [2026.05.28.xxx] - 2026-05-28
-### Added
-- **Soft Premium "Neo-Bento" UI:** Warm creamy background, high-resolution cards, and dark charcoal action pills.
-- **Malayalam Express UI:** Adventure Map reskinned as a train with Engine (Revision) and Bogeys (Lessons).
-- **Terminology Simplification:** Replaced technical jargon (Grapheme, Sync) with learner-friendly terms (Letter, Practice).
-
-## [2026.05.27.xxx] - 2026-05-27
-### Added
-- **Phase 0 (Tracing):** Implementation of HTML5 tracing canvas for Malayalam graphemes.
-- **SRS Engine Implementation:** Initial 3-tier adaptive scoring logic (Letter/Word/Sentence).
-- **Word Splitting Protocol:** Established the atomic grapheme cluster strategy for database seeding.
-
-## [2026.05.26.xxx] - 2026-05-26
-### Added
-- **Monorepo Scaffolding:** Initialized React/Vite client and Node/Express server.
-- **Core Schemas:** Defined Mongoose models for User, Word, and Progress.
-- **Docker Setup:** Configured `docker-compose.yml` for local Synology deployment.

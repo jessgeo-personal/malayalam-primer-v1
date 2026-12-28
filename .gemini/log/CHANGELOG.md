@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026.12.28.021] - 2026-12-28
+### Fixed & Hardened (FIX-L1-16: Unblock Lesson 13 `wb012`, Safe Auto-Seed Upsert, NFC Validation & Integrity Tests)
+- **Lesson 13 Progression Blocker Fix (`server/data/seed-100.json`)**:
+  - Corrected `wb012` (`ഓടു`) `requiredCharacters` from `["ഓ","ഡ","ു"]` (`ഡ` U+0D21) to `["ഓ","ട","ു"]` (`ട` U+0D1F).
+  - Added deterministic numeric `sequence` (`1..N` per lesson) to all 310 items in Lessons 1–14 (`seed-100.json`) and all 20 items in Lessons 15–16 (`seed-200.json`); left Lessons 17–20 untouched.
+  - Preserved duplicate IDs (`L6 ൽ`, `L8` concept title, `L16 s018`) to avoid breaking existing learner `Progress` references.
+- **Unicode NFC Validation (`client/src/components/games/LetterPicker.jsx`)**:
+  - Normalized both `attempt` and `word.malayalamText` using `.normalize('NFC')` before equality check.
+- **Non-Destructive Auto-Seed Sync (`server/seeder.js`)**:
+  - Replaced the `currentCount < cycle1Count` short-circuit in `seedDatabaseIfNeeded()` with an idempotent `WordModel.bulkWrite()` upsert using `$setOnInsert` for new documents and safe targeted `$set` for `sequence` and `wb012`'s corrected `requiredCharacters`. Zero `deleteMany` calls; `User` and `Progress` collections untouched.
+- **Tests Added (TDD)**:
+  - `server/tests/integrity.test.js`: L1–16 NFC split match, numeric `sequence`, and broken/forward/circular `prerequisites` assertions.
+  - `server/tests/seeder.test.js`: Non-destructive `bulkWrite` sync test (including 310-doc partial DB + `wb012` self-heal).
+  - `client/src/tests/LetterPicker.test.jsx`: NFC-equivalent attempt acceptance test (7/7 PASS).
+- **Verification**:
+  - Client `LetterPicker.test.jsx`: 7/7 PASS.
+  - Server non-Mongo suites (`seeder.test.js`, `session.test.js`, `suffix.test.js`, `srsEngine.test.js`): PASS.
+  - Pure Node integrity scan across all 330 L1–16 items: 0 build mismatches, 0 missing `sequence`, 0 broken/forward/circular prereqs.
+  - MongoDB-backed Jest integration suites remain skipped/unreachable in the sandbox environment.
+
 ## [2026.10.14.020] - 2026-10-14
 ### Added & Hardened (UI-04: Mobile Portrait Tracing Hierarchy & Intra-Lesson Scroll Guard)
 - **Intra-Lesson Scroll-to-Top Guard (`client/src/App.jsx` & `client/src/components/games/TracingCanvas.jsx`)**:

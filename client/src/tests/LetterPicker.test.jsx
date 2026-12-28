@@ -1,12 +1,17 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import React from 'react';
 import LetterPicker from '../components/games/LetterPicker';
 import { audioEngine } from '../services/audioEngine';
 
+let capturedOnDragEnd = null;
+
 // Mock dnd-kit since it's hard to test drag and drop in jsdom
 vi.mock('@dnd-kit/core', () => ({
-  DndContext: ({ children }) => <div>{children}</div>,
+  DndContext: ({ children, onDragEnd }) => {
+    capturedOnDragEnd = onDragEnd;
+    return <div>{children}</div>;
+  },
   useDraggable: () => ({ attributes: {}, listeners: {}, setNodeRef: () => {}, transform: null, isDragging: false }),
   useDroppable: () => ({ setNodeRef: () => {}, isOver: false }),
   TouchSensor: vi.fn(),
@@ -98,5 +103,37 @@ describe('LetterPicker (Word Assembly) Component', () => {
     const { container } = render(<LetterPicker word={surroundWord} onComplete={() => {}} />);
     const slotElements = container.querySelectorAll('[class*="border-dashed"]');
     expect(slotElements.length).toBe(4);
+  });
+
+  it('accepts an NFC-equivalent assembled answer when comparing against malayalamText', () => {
+    // Use an NFD/NFC pair where strict === differs unless both sides are normalized with .normalize('NFC')
+    const nfcTarget = 'പോ'; // \u0D2A\u0D4B
+    const nfdWord = {
+      wordId: 'wb012-nfc',
+      malayalamText: nfcTarget,
+      englishTranslation: 'Go',
+      phonetic: 'po',
+      requiredCharacters: ['പ', 'െ', '്'] // placeholder overridden by simulated decomposed tile drop
+    };
+    const decomposedAttempt = ['പ', '\u0D47', '\u0D3E']; // decomposes ോ (U+0D4B) -> േ (U+0D47) + ാ (U+0D3E)
+    const testWord = {
+      ...nfdWord,
+      requiredCharacters: decomposedAttempt
+    };
+    expect(decomposedAttempt.join('')).not.toBe(nfcTarget);
+    expect(decomposedAttempt.join('').normalize('NFC')).toBe(nfcTarget.normalize('NFC'));
+
+    render(<LetterPicker word={testWord} onComplete={() => {}} />);
+
+    decomposedAttempt.forEach((char, idx) => {
+      act(() => {
+        capturedOnDragEnd({
+          active: { id: `sim-${idx}`, data: { current: { char, isPlaced: false } } },
+          over: { id: `slot-${idx}` }
+        });
+      });
+    });
+
+    expect(screen.getByText(/Correct!/i)).toBeInTheDocument();
   });
 });

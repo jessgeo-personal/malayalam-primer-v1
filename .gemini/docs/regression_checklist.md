@@ -51,3 +51,10 @@
 - [x] Backend Suite (`server`): 12 test suites, 92 tests passing (100% green).
 - [x] Frontend Suite (`client`): 15 test suites, 91 tests passing (100% green).
 
+## Dictionary, Seeder & NFC Hardening (FIX-L1-16)
+- [x] Lesson 13 `wb012` (`ഓടു`) Split Fix: `requiredCharacters` corrected from `["ഓ","ഡ","ു"]` to `["ഓ","ട","ു"]` (`ട`, `U+0D1F`), unblocking Act 2 completion.
+- [x] Deterministic Lesson Sequencing (L1–16): Numeric `sequence` (`1..N` per lesson) added to all 330 items across `seed-100.json` (L1–14) and `seed-200.json` (L15–16).
+- [x] Non-Destructive Auto-Seed (`server/seeder.js`): `seedDatabaseIfNeeded()` uses `Word.bulkWrite()` upsert (`$setOnInsert` + safe targeted `$set` for `sequence` and `wb012` `requiredCharacters`) with zero `deleteMany` calls and zero mutations to `User` or `Progress`.
+- [x] NFC Validation (`client/src/components/games/LetterPicker.jsx`): Assembled `attempt` and `word.malayalamText` are both normalized via `.normalize('NFC')` before comparison.
+- [x] Duplicate Records Preserved: L6 `ൽ` (`trace`/`match`), L8 duplicate concept title, and L16 `s018` (`മരങ്ങൾ`) retained to protect existing learner `Progress` references.
+

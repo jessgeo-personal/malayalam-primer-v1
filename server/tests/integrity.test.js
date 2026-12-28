@@ -187,4 +187,77 @@ describe('DATA-03: Cycle 3 (Lessons 21-25) Data Integrity & Zero-Empty-Boxes', (
   });
 });
 
+const seed100Data = require('../data/seed-100.json');
+
+describe('FIX-L1-16: Lessons 1-16 Split Accuracy, Sequence & Prerequisite Integrity', () => {
+  const l1to16 = [...seed100Data, ...seed200].filter(
+    (item) => item.lessonId >= 1 && item.lessonId <= 16
+  );
+
+  it('every build item in Lessons 1-16 should satisfy requiredCharacters.join("").normalize("NFC") === malayalamText.normalize("NFC")', () => {
+    const builds = l1to16.filter((item) => item.lessonType === 'build');
+    expect(builds.length).toBeGreaterThan(0);
+
+    const mismatches = [];
+    builds.forEach((item) => {
+      const assembled = (item.requiredCharacters || []).join('').normalize('NFC');
+      const expected = (item.malayalamText || '').normalize('NFC');
+      if (assembled !== expected) {
+        mismatches.push({ wordId: item.wordId, expected, assembled });
+      }
+    });
+
+    expect(mismatches).toEqual([]);
+  });
+
+  it('every item in Lessons 1-16 should have a numeric sequence field defined', () => {
+    const missingSequence = l1to16
+      .filter((item) => typeof item.sequence !== 'number' || Number.isNaN(item.sequence))
+      .map((item) => ({ wordId: item.wordId, lessonId: item.lessonId }));
+
+    expect(missingSequence).toEqual([]);
+  });
+
+  it('Lessons 1-16 should have zero broken, forward, or circular prerequisites', () => {
+    const allItems = [...seed100Data, ...seed200, ...seed300];
+    const byId = new Map(allItems.map((i) => [i.wordId, i]));
+
+    const broken = [];
+    const forward = [];
+    l1to16.forEach((item) => {
+      (item.prerequisites || []).forEach((preId) => {
+        const target = byId.get(preId);
+        if (!target) {
+          broken.push({ wordId: item.wordId, missingPre: preId });
+        } else if (target.lessonId > item.lessonId) {
+          forward.push({ wordId: item.wordId, lessonId: item.lessonId, preId, preLesson: target.lessonId });
+        }
+      });
+    });
+
+    const visiting = new Set();
+    const visited = new Set();
+    const cycles = [];
+    const dfs = (id, stack) => {
+      if (visiting.has(id)) {
+        cycles.push([...stack.slice(stack.indexOf(id)), id]);
+        return;
+      }
+      if (visited.has(id)) return;
+      visiting.add(id);
+      const node = byId.get(id);
+      if (node && Array.isArray(node.prerequisites)) {
+        node.prerequisites.forEach((preId) => dfs(preId, [...stack, id]));
+      }
+      visiting.delete(id);
+      visited.add(id);
+    };
+    l1to16.forEach((item) => dfs(item.wordId, []));
+
+    expect(broken).toEqual([]);
+    expect(forward).toEqual([]);
+    expect(cycles).toEqual([]);
+  });
+});
+
 

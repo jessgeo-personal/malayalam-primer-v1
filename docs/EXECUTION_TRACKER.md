@@ -16,4 +16,5 @@ Track D,OPS-01,"DigitalOcean App Platform Spec (.do/app.yaml) & Resend OTP Deliv
 Track D,OPS-02,"DigitalOcean Live Deployment & Automated Smoke Test",🟡 In-Progress,"server/scripts/smoke-test.js PASS"
 Track E,UI-02,"Dynamic Canvas Synchronization & Isotropic Tracing Calibration",🟢 Completed,Vitest TracingCanvas.test.jsx (11/11) PASS
 Track E,UI-03,"Browser Tab Identity Polish & Tracing Canvas Headroom Calibration",🟢 Completed,Vitest TracingCanvas.test.jsx (12/12) & client suite (84/84) PASS
-Track E,UI-04,"Mobile Portrait Tracing Hierarchy & Intra-Lesson Scroll Guard",🟢 Completed,Vitest TracingCanvas (14/14) & client suite (91/91) PASS
+Track E,UI-04,"Mobile Portrait Tracing Hierarchy & Intra-Lesson Scroll Guard",🟢 Completed,Vitest TracingCanvas (14/14) & client suite (91/91) PASS
+Track B,FIX-L1-16,"Unblock Lesson 13 (wb012), L1-16 Sequence Numbers, NFC Validation & Non-Destructive Auto-Seed",🟢 Completed,"LetterPicker (7/7), seeder/suffix/session/srsEngine Jest PASS, Node integrity checks 0 errors"

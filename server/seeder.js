@@ -33,20 +33,62 @@ const importData = async (WordModel = WordItem) => {
   return allWords.length;
 };
 
-// Idempotent auto-seed check function
+// Idempotent non-destructive auto-seed & targeted self-heal sync function
 const seedDatabaseIfNeeded = async (WordModel = WordItem) => {
-  const { words100, allWords } = loadSeedWords();
-  const cycle1Count = words100.length;
-  const currentCount = await WordModel.countDocuments();
+  const { allWords } = loadSeedWords();
+  await WordModel.countDocuments();
 
-  if (currentCount === 0 || currentCount < cycle1Count) {
-    await importData(WordModel);
-    console.log('[AutoSeed] Dictionary populated successfully');
-    return { seeded: true, count: allWords.length };
+  if (allWords.length === 0) {
+    console.log('[AutoSeed] No seed words found, skipping sync');
+    return { seeded: false, count: 0, upsertedCount: 0, modifiedCount: 0 };
+  }
+
+  const operations = allWords.map((word) => {
+    const insertDoc = { ...word };
+    const safeUpdates = {};
+
+    if (typeof word.sequence === 'number' && !Number.isNaN(word.sequence)) {
+      safeUpdates.sequence = word.sequence;
+      delete insertDoc.sequence;
+    }
+    if (word.wordId === 'wb012') {
+      safeUpdates.requiredCharacters = ['ഓ', 'ട', 'ു'];
+      delete insertDoc.requiredCharacters;
+    }
+
+    const update = {
+      $setOnInsert: insertDoc
+    };
+    if (Object.keys(safeUpdates).length > 0) {
+      update.$set = safeUpdates;
+    }
+
+    return {
+      updateOne: {
+        filter: { wordId: word.wordId },
+        update,
+        upsert: true
+      }
+    };
+  });
+
+  const bulkResult = await WordModel.bulkWrite(operations, { ordered: false });
+  const upsertedCount = bulkResult?.upsertedCount || 0;
+  const modifiedCount = bulkResult?.modifiedCount || 0;
+  const didMutate = upsertedCount > 0 || modifiedCount > 0;
+
+  if (didMutate) {
+    console.log(`[AutoSeed] Non-destructive sync complete (upserted: ${upsertedCount}, modified: ${modifiedCount})`);
   } else {
     console.log('[AutoSeed] Dictionary up to date, skipping seed');
-    return { seeded: false, count: currentCount };
   }
+
+  return {
+    seeded: didMutate,
+    count: allWords.length,
+    upsertedCount,
+    modifiedCount
+  };
 };
 
 // CLI Standalone execution

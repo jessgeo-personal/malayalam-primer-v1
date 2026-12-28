@@ -10,6 +10,8 @@ const MIN_WEIGHT = 1.0;
 const MAX_WEIGHT = 50.0;
 const FAST_THRESHOLD = 3000;
 const SLOW_THRESHOLD = 10000;
+const TARGET_BUNDLE_SIZE = 9;
+const QA_TEST_USER_ID = 'test_qa_user';
 
 function calculateNewWeight(currentWeight, isCorrect, responseTimeMs) {
   let newWeight = currentWeight;
@@ -168,7 +170,71 @@ async function generateLessonPayload(userId, lessonId, completedIds = []) {
   const others = nonConcepts.filter(p => p.lessonType !== 'trace');
 
   // Return the first concept (if any) and the next gameplay items
-  return [...firstConcept, ...traces, ...others].slice(0, 9);
+  const bundle = [...firstConcept, ...traces, ...others].slice(0, TARGET_BUNDLE_SIZE);
+
+  // --- SRS-PAD-01: DYNAMIC WEAK-ITEM BACKFILL ---
+  // Only pad sparse non-concept gameplay bundles for real learners.
+  const currentLid = parseInt(lessonId);
+  if (
+    firstConcept.length === 0 &&
+    userId !== QA_TEST_USER_ID &&
+    bundle.length > 0 &&
+    bundle.length < TARGET_BUNDLE_SIZE &&
+    userProgress.length > 0
+  ) {
+    const slotsNeeded = TARGET_BUNDLE_SIZE - bundle.length;
+    const excludedIds = new Set([...bundle.map(i => i.wordId), ...completedSet]);
+
+    // Identify weak earlier items: must have recorded mistakes (errorCount > 0)
+    const weakProgress = userProgress
+      .filter(p => p && p.itemType === 'word' && (p.errorCount || 0) > 0 && !excludedIds.has(p.itemId))
+      .sort((a, b) => {
+        const accA = a.encounters > 0 ? (a.correctCount || 0) / a.encounters : 0;
+        const accB = b.encounters > 0 ? (b.correctCount || 0) / b.encounters : 0;
+        if (accA !== accB) return accA - accB; // Lowest accuracy first
+        if ((b.errorCount || 0) !== (a.errorCount || 0)) return (b.errorCount || 0) - (a.errorCount || 0); // Most errors first
+        return (a.srsWeight || 1.0) - (b.srsWeight || 1.0); // Lowest SRS weight first
+      });
+
+    if (weakProgress.length > 0) {
+      const candidateIds = weakProgress.map(p => p.itemId);
+      const rawCandidates = await Word.find({
+        wordId: { $in: candidateIds },
+        lessonId: { $lt: currentLid },
+        lessonType: { $ne: 'concept' }
+      });
+
+      const candidateMap = new Map();
+      (Array.isArray(rawCandidates) ? rawCandidates : []).forEach((w) => {
+        const plain = typeof w.toObject === 'function' ? w.toObject() : { ...w };
+        if (
+          plain.wordId &&
+          plain.lessonId < currentLid &&
+          plain.lessonType !== 'concept' &&
+          !excludedIds.has(plain.wordId)
+        ) {
+          candidateMap.set(plain.wordId, plain);
+        }
+      });
+
+      let added = 0;
+      for (const p of weakProgress) {
+        if (added >= slotsNeeded) break;
+        const wordDoc = candidateMap.get(p.itemId);
+        if (!wordDoc) continue;
+        bundle.push({
+          ...wordDoc,
+          itemId: wordDoc.wordId,
+          itemType: wordDoc.lessonType === 'trace' ? 'letter' : 'word',
+          isReinforcement: true
+        });
+        excludedIds.add(wordDoc.wordId);
+        added++;
+      }
+    }
+  }
+
+  return bundle;
 }
 
 /**
@@ -198,6 +264,19 @@ async function generateActPreview(userId, lessonId, conceptId) {
  */
 async function getOrCreateUserProfile(userId, account = null) {
   const targetId = userId || 'default_user';
+
+  // Isolated QA test user: always unlocked across all cycles & lessons without touching real profiles
+  if (targetId === QA_TEST_USER_ID) {
+    return {
+      userId: QA_TEST_USER_ID,
+      currentLesson: 99,
+      currentCycle: 4,
+      currentLevel: 99,
+      lessonHistory: [],
+      lastRevisionDate: null,
+      save: async () => {}
+    };
+  }
 
   let user = await User.findOne({ userId: targetId });
   if (user && (user.currentLesson > 1 || (user.lessonHistory && user.lessonHistory.length > 0))) {
@@ -255,6 +334,7 @@ async function getOrCreateUserProfile(userId, account = null) {
 }
 
 module.exports = {
+  QA_TEST_USER_ID,
   calculateNewWeight,
   evaluateGraduation,
   generateRevisionPayload,

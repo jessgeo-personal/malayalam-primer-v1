@@ -43,6 +43,16 @@ const seedDatabaseIfNeeded = async (WordModel = WordItem) => {
     return { seeded: false, count: 0, upsertedCount: 0, modifiedCount: 0 };
   }
 
+  const REPAIRED_PREREQS = {
+    w206: ['m042', 'mc003', 'm023', 'm008', 'm033'],
+    w265: ['m032', 'm011', 'mc011', 'm031', 'm026', 'm038', 'm023'],
+    w221: ['m005', 'm033', 'm060', 'm052'],
+    w257: ['mc004', 'm011', 'm031', 'mc005'],
+    w258: ['mc004', 'mc010', 'm036', 'm011', 'm016', 'm003'],
+    w225: ['mc004', 'm043', 'm005', 'm023'],
+    w253: ['m021', 'mc003', 'm023', 'm010', 'm005', 'm011', 'm038']
+  };
+
   const operations = allWords.map((word) => {
     const insertDoc = { ...word };
     const safeUpdates = {};
@@ -51,9 +61,17 @@ const seedDatabaseIfNeeded = async (WordModel = WordItem) => {
       safeUpdates.sequence = word.sequence;
       delete insertDoc.sequence;
     }
+    if (typeof word.unlockCycle === 'number' && !Number.isNaN(word.unlockCycle)) {
+      safeUpdates.unlockCycle = word.unlockCycle;
+      delete insertDoc.unlockCycle;
+    }
     if (word.wordId === 'wb012') {
       safeUpdates.requiredCharacters = ['ഓ', 'ട', 'ു'];
       delete insertDoc.requiredCharacters;
+    }
+    if (Object.prototype.hasOwnProperty.call(REPAIRED_PREREQS, word.wordId)) {
+      safeUpdates.prerequisites = REPAIRED_PREREQS[word.wordId];
+      delete insertDoc.prerequisites;
     }
 
     const update = {

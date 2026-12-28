@@ -294,6 +294,19 @@ router.get('/progress/stats', async (req, res) => {
     // Ensure user exists and migrate legacy progress if applicable
     const user = await srsEngine.getOrCreateUserProfile(userId);
 
+    // Isolated QA test profile: always unlocked across all cycles/lessons without modifying real learner records
+    if (userId === srsEngine.QA_TEST_USER_ID) {
+      return res.json({
+        score: 0,
+        masteredCharacters: [],
+        currentLesson: 99,
+        lessonHistory: [],
+        needsRevision: false,
+        currentCycle: 4,
+        cycleProgress: 100
+      });
+    }
+
     // Calculate total score based on Lesson Stars (Max 300 per lesson)
     // 3 Stars = 300, 2 Stars = 200, 1 Star = 100
     const score = (user.lessonHistory || []).reduce((sum, lesson) => sum + (lesson.stars * 100), 0);
@@ -385,7 +398,7 @@ router.post('/progress/reset', async (req, res) => {
  */
 router.get('/words/audit', async (req, res) => {
   try {
-    const words = await Word.find().sort({ unlockCycle: 1, lessonId: 1, wordId: 1 });
+    const words = await Word.find().sort({ unlockCycle: 1, lessonId: 1, sequence: 1, wordId: 1 });
     res.json(words);
   } catch (error) {
     res.status(500).json({ error: error.message });

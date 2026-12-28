@@ -7,6 +7,9 @@ export default function WordAudit() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [activeTab, setActiveTab] = useState('words'); // 'words' | 'alphabets' | 'grammar'
+  const [filterCycle, setFilterCycle] = useState('all');
+  const [filterLesson, setFilterLesson] = useState('all');
+  const [filterType, setFilterType] = useState('all');
 
   // Pronunciation Tuning Studio Modal State
   const [tuningItem, setTuningItem] = useState(null);
@@ -117,9 +120,26 @@ export default function WordAudit() {
   if (loading) return <div className="p-12 text-center font-black animate-pulse">LOADING DICTIONARY AUDIT...</div>;
   if (error) return <div className="p-12 text-center text-prime-error font-black">ERROR: {error}</div>;
 
+  const matchesFilters = (w) => {
+    if (filterCycle !== 'all' && String(w.unlockCycle) !== filterCycle) return false;
+    if (filterLesson !== 'all' && String(w.lessonId) !== filterLesson) return false;
+    return true;
+  };
+
   const buildWords = words.filter(w => w.lessonType === 'build');
   const alphabetLessons = words.filter(w => w.lessonType === 'trace' || w.lessonType === 'match');
   const grammarItems = words.filter(w => ['suffix', 'tense', 'concept', 'scramble'].includes(w.lessonType));
+
+  const filteredBuildWords = buildWords.filter(matchesFilters);
+  const filteredAlphabetLessons = alphabetLessons.filter(matchesFilters);
+  const filteredGrammarItems = grammarItems.filter(w => {
+    if (!matchesFilters(w)) return false;
+    if (filterType !== 'all' && w.lessonType !== filterType) return false;
+    return true;
+  });
+
+  const availableCycles = [...new Set(words.map(w => w.unlockCycle).filter(c => typeof c === 'number'))].sort((a, b) => a - b);
+  const availableLessons = [...new Set(words.map(w => w.lessonId).filter(l => typeof l === 'number' && l > 0))].sort((a, b) => a - b);
 
   const checkValidity = (word, allWords) => {
     const results = { valid: true, issues: [] };
@@ -130,8 +150,8 @@ export default function WordAudit() {
           results.valid = false;
           results.issues.push('Empty sentenceParts');
         } else {
-          const assembled = word.sentenceParts.join(' ');
-          if (assembled !== word.malayalamText) {
+          const assembled = word.sentenceParts.join(' ').normalize('NFC');
+          if (assembled !== (word.malayalamText || '').normalize('NFC')) {
             results.valid = false;
             results.issues.push('Space Mismatch');
             results.assembled = assembled;
@@ -146,8 +166,8 @@ export default function WordAudit() {
           results.issues.push('Empty characters');
         }
       } else {
-        const assembled = word.requiredCharacters.join('');
-        if (assembled !== word.malayalamText) {
+        const assembled = word.requiredCharacters.join('').normalize('NFC');
+        if (assembled !== (word.malayalamText || '').normalize('NFC')) {
           results.valid = false;
           results.issues.push('Join Mismatch');
           results.assembled = assembled;
@@ -158,9 +178,9 @@ export default function WordAudit() {
     // 3. Prerequisite Trace Check (Only for 'build' items)
     if (word.lessonType === 'build' && word.requiredCharacters) {
       const traces = allWords.filter(w => w.lessonType === 'trace');
-      const tracedChars = new Set(traces.map(t => t.malayalamText));
+      const tracedChars = new Set(traces.map(t => (t.malayalamText || '').normalize('NFC')));
       
-      const missing = word.requiredCharacters.filter(char => !tracedChars.has(char));
+      const missing = word.requiredCharacters.filter(char => !tracedChars.has((char || '').normalize('NFC')));
       if (missing.length > 0) {
         results.valid = false;
         results.issues.push(`Missing Traces: ${missing.join(', ')}`);
@@ -168,8 +188,11 @@ export default function WordAudit() {
 
       // Check if traces are in earlier or same lesson
       const invalidTiming = word.requiredCharacters.some(char => {
-        const trace = traces.find(t => t.malayalamText === char);
-        return trace && trace.lessonId > word.lessonId;
+        const key = (char || '').normalize('NFC');
+        const matchingTraces = traces.filter(t => (t.malayalamText || '').normalize('NFC') === key);
+        if (matchingTraces.length === 0) return false;
+        const earliestLesson = Math.min(...matchingTraces.map(t => t.lessonId));
+        return earliestLesson > word.lessonId;
       });
       if (invalidTiming) {
         results.valid = false;
@@ -207,26 +230,69 @@ export default function WordAudit() {
         </div>
       </div>
 
-      {/* 2. Tab Navigation */}
-      <div className="flex gap-2 p-1.5 bg-slate-100 rounded-2xl self-start">
-        <button 
-          onClick={() => setActiveTab('words')}
-          className={`px-8 py-3 rounded-xl font-black text-xs uppercase tracking-widest transition-all ${activeTab === 'words' ? 'bg-white text-prime-action-dark shadow-sm' : 'text-slate-400 hover:text-slate-600'}`}
-        >
-          Word Assembly ({buildWords.length})
-        </button>
-        <button 
-          onClick={() => setActiveTab('grammar')}
-          className={`px-8 py-3 rounded-xl font-black text-xs uppercase tracking-widest transition-all ${activeTab === 'grammar' ? 'bg-white text-prime-action-dark shadow-sm' : 'text-slate-400 hover:text-slate-600'}`}
-        >
-          Grammar & Sentences ({grammarItems.length})
-        </button>
-        <button 
-          onClick={() => setActiveTab('alphabets')}
-          className={`px-8 py-3 rounded-xl font-black text-xs uppercase tracking-widest transition-all ${activeTab === 'alphabets' ? 'bg-white text-prime-action-dark shadow-sm' : 'text-slate-400 hover:text-slate-600'}`}
-        >
-          Alphabets ({alphabetLessons.length})
-        </button>
+      {/* 2. Tab Navigation & Filters */}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex gap-2 p-1.5 bg-slate-100 rounded-2xl self-start">
+          <button 
+            onClick={() => setActiveTab('words')}
+            className={`px-8 py-3 rounded-xl font-black text-xs uppercase tracking-widest transition-all ${activeTab === 'words' ? 'bg-white text-prime-action-dark shadow-sm' : 'text-slate-400 hover:text-slate-600'}`}
+          >
+            Word Assembly ({filteredBuildWords.length})
+          </button>
+          <button 
+            onClick={() => setActiveTab('grammar')}
+            className={`px-8 py-3 rounded-xl font-black text-xs uppercase tracking-widest transition-all ${activeTab === 'grammar' ? 'bg-white text-prime-action-dark shadow-sm' : 'text-slate-400 hover:text-slate-600'}`}
+          >
+            Grammar & Sentences ({filteredGrammarItems.length})
+          </button>
+          <button 
+            onClick={() => setActiveTab('alphabets')}
+            className={`px-8 py-3 rounded-xl font-black text-xs uppercase tracking-widest transition-all ${activeTab === 'alphabets' ? 'bg-white text-prime-action-dark shadow-sm' : 'text-slate-400 hover:text-slate-600'}`}
+          >
+            Alphabets ({filteredAlphabetLessons.length})
+          </button>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <select
+            aria-label="Filter by Cycle"
+            value={filterCycle}
+            onChange={(e) => setFilterCycle(e.target.value)}
+            className="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-black uppercase tracking-wider text-prime-dark-text cursor-pointer"
+          >
+            <option value="all">All Cycles</option>
+            {availableCycles.map(cid => (
+              <option key={cid} value={String(cid)}>Cycle {cid}</option>
+            ))}
+          </select>
+
+          <select
+            aria-label="Filter by Lesson"
+            value={filterLesson}
+            onChange={(e) => setFilterLesson(e.target.value)}
+            className="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-black uppercase tracking-wider text-prime-dark-text cursor-pointer"
+          >
+            <option value="all">All Lessons</option>
+            {availableLessons.map(lid => (
+              <option key={lid} value={String(lid)}>Lesson {lid}</option>
+            ))}
+          </select>
+
+          {activeTab === 'grammar' && (
+            <select
+              aria-label="Filter by Type"
+              value={filterType}
+              onChange={(e) => setFilterType(e.target.value)}
+              className="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-black uppercase tracking-wider text-prime-dark-text cursor-pointer"
+            >
+              <option value="all">All Types</option>
+              <option value="suffix">Suffix</option>
+              <option value="tense">Tense</option>
+              <option value="concept">Concept</option>
+              <option value="scramble">Scramble</option>
+            </select>
+          )}
+        </div>
       </div>
 
       {/* 3. Dynamic Audit Tables */}
@@ -245,7 +311,7 @@ export default function WordAudit() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-50">
-              {buildWords.map(word => {
+              {filteredBuildWords.map(word => {
                 const audit = checkValidity(word, words);
                 return (
                   <tr key={word.wordId} className={`group hover:bg-slate-50 transition-colors ${!audit.valid ? 'bg-red-50' : ''}`}>
@@ -325,7 +391,7 @@ export default function WordAudit() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-50">
-              {grammarItems.map(item => (
+              {filteredGrammarItems.map(item => (
                 <tr key={item.wordId} className="group hover:bg-slate-50 transition-colors">
                   <td className="py-4 px-2 text-xs font-mono text-slate-400">{item.wordId}</td>
                   <td className="py-4 px-2 text-xs font-bold text-slate-500">C{item.unlockCycle} • L{item.lessonId}</td>
@@ -396,7 +462,7 @@ export default function WordAudit() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-50">
-              {alphabetLessons.map(lesson => (
+              {filteredAlphabetLessons.map(lesson => (
                 <tr key={lesson.wordId} className="group hover:bg-slate-50 transition-colors">
                   <td className="py-4 px-2 text-xs font-mono text-slate-400">{lesson.wordId}</td>
                   <td className="py-4 px-2 text-xs font-bold text-slate-500">C{lesson.unlockCycle} • L{lesson.lessonId}</td>

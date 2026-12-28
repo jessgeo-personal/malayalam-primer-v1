@@ -58,3 +58,23 @@
 - [x] NFC Validation (`client/src/components/games/LetterPicker.jsx`): Assembled `attempt` and `word.malayalamText` are both normalized via `.normalize('NFC')` before comparison.
 - [x] Duplicate Records Preserved: L6 `ൽ` (`trace`/`match`), L8 duplicate concept title, and L16 `s018` (`മരങ്ങൾ`) retained to protect existing learner `Progress` references.
 
+## Dictionary Audit & QA Test User (AUDIT-QA-01)
+- [x] WordAudit Filters & NFC Validation (`client/src/components/ui/WordAudit.jsx`): Cycle, Lesson, and Grammar Type filters expose Lessons 15–20 (`concept`, `suffix`, `tense`) cleanly with working 🔊 preview and NFC-normalized validity checks.
+- [x] Deterministic Audit Sorting (`server/routes/api.js`): `GET /api/words/audit` sorts by `{ unlockCycle: 1, lessonId: 1, sequence: 1, wordId: 1 }`.
+- [x] Isolated QA Test User (`test_qa_user`): Bottom footer **Test User** toggle switches to `test_qa_user` (`currentCycle: 4`, `currentLesson: 99`, `cycleProgress: 100`) bypassing auth gate for QA lesson access without touching real learner `User`, `Progress`, or `Account.profiles` records; toggling off restores the previous real learner profile.
+
+## Global Trace Coverage & Cycle 3 Sequencing (FIX-TRACE-01)
+- [x] Zero Missing Traces Across All 500 Items: Added 17 `trace` + 17 paired `match` items (`tc001`–`tc017`, `mc001`–`mc017`) to `server/data/seed-300.json` (L21–L25), resolving all 38 flagged build words including `w201`, `w202`, `w206`, `w207`, `w216`, `w217`.
+- [x] Deterministic Cycle 3 Sequencing: Assigned numeric `sequence` (`1..N` per lesson) to all 134 items in `seed-300.json`.
+- [x] WordAudit NFC Trace Lookup: `checkValidity()` normalizes trace character lookups with `.normalize('NFC')` and checks earliest trace lesson across duplicates.
+- [x] Letter Audio Parity: 17/17 newly traced characters already have `letter_<hex>.mp3` files in `client/public/audio/letters/`.
+
+## SRS & Session Management (SRS-PAD-01)
+- [x] Dynamic Weak-Item Backfill (`server/services/srsEngine.js`): Sparse non-concept gameplay bundles pad up to `TARGET_BUNDLE_SIZE = 9` with the learner's weakest earlier-lesson (`lessonId < currentLessonId`) items prioritized by lowest accuracy, highest `errorCount`, and lowest `srsWeight`.
+- [x] Strict Isolation & Reinforcement Tagging: Backfilled items are cloned as plain objects with `isReinforcement: true`; native items remain untagged. Zero `concept` items, future/current-lesson items, or duplicates injected.
+- [x] Hard-Gate & QA Safety: Uncompleted `concept` gate screens and `test_qa_user` are never padded; empty `Progress` history falls back cleanly to native items only.
+
+## Global Prerequisite Integrity (FIX-PREREQ-01)
+- [x] Zero Dangling or Forward Prerequisites Across All 500 Items: Repaired `w206`, `w265`, `w221`, `w257`, `w258`, `w225`, and `w253` in `server/data/seed-300.json` to map cleanly to genuine `match` IDs at `lessonId <= item.lessonId`.
+- [x] Non-Destructive Seeder Self-Heal (`server/seeder.js`): `REPAIRED_PREREQS` written via `$set` and removed from `$setOnInsert` (mutually exclusive keys, zero MongoDB path conflicts, zero `deleteMany` calls).
+

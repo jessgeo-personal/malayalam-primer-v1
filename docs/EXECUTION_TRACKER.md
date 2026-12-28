@@ -17,4 +17,9 @@ Track D,OPS-02,"DigitalOcean Live Deployment & Automated Smoke Test",🟡 In-Pro
 Track E,UI-02,"Dynamic Canvas Synchronization & Isotropic Tracing Calibration",🟢 Completed,Vitest TracingCanvas.test.jsx (11/11) PASS
 Track E,UI-03,"Browser Tab Identity Polish & Tracing Canvas Headroom Calibration",🟢 Completed,Vitest TracingCanvas.test.jsx (12/12) & client suite (84/84) PASS
 Track E,UI-04,"Mobile Portrait Tracing Hierarchy & Intra-Lesson Scroll Guard",🟢 Completed,Vitest TracingCanvas (14/14) & client suite (91/91) PASS
-Track B,FIX-L1-16,"Unblock Lesson 13 (wb012), L1-16 Sequence Numbers, NFC Validation & Non-Destructive Auto-Seed",🟢 Completed,"LetterPicker (7/7), seeder/suffix/session/srsEngine Jest PASS, Node integrity checks 0 errors"
+Track B,FIX-L1-16,"Unblock Lesson 13 (wb012), L1-16 Sequence Numbers, NFC Validation & Non-Destructive Auto-Seed",🟢 Completed,"LetterPicker (7/7), seeder/suffix/session/srsEngine Jest PASS, Node integrity checks 0 errors"
+Track E,AUDIT-QA-01,"WordAudit L15-20 Cycle/Lesson/Type Filters, NFC Check & Isolated Test User Switcher",🟢 Completed,"WordAudit (9/9) & App_NavDock (4/4) PASS; API tests added for L15-20 & test_qa_user"
+Track B,FIX-TRACE-01,"Resolve All 38 'missing trace' Build Errors (17 trace+match pairs in seed-300.json) & NFC Trace Lookup",🟢 Completed,"Global Node check 500/500 PASS (0 missing traces, 0 missing letter MP3s); WordAudit & non-Mongo Jest PASS"
+Track B,SRS-PAD-01,"Dynamic Weak-Item Backfill in generateLessonPayload() (up to TARGET_BUNDLE_SIZE = 9)",🟢 Completed (pending local Mongo verification),"srsEngine.test.js (10/10) & session/suffix/seeder (11/11) PASS"
+Track B,FIX-PREREQ-01,"Repair 7 Broken Prerequisites in seed-300.json (w206, w265, w221, w257, w258, w225, w253) & Safe Seeder Self-Heal",🟢 Completed (pending local Mongo verification),"Global Node check 500/500 PASS (0 dangling, 0 forward); non-Mongo Jest 21/21 PASS"
+Track B,FIX-CYCLE-01,"Sync unlockCycle via Non-Destructive seeder.js $set to Heal Stale Cycle 4 / L25 Docs in MongoDB",🟢 Completed (pending local Mongo verification),"Cycle ranges non-overlapping (C1:1-14, C2:15-20, C3:21-25); seeder.test.js PASS"

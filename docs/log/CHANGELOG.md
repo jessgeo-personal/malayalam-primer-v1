@@ -2,6 +2,62 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026.12.28.026] - 2026-12-28
+### Fixed (FIX-CYCLE-01: Resolve Cycle 3 / Cycle 4 Overlap at Lesson 25 via Seeder `unlockCycle` Sync)
+- **Diagnosis:** All 3 seed JSON files already have strictly non-overlapping cycles (`C1: L1-14`, `C2: L15-20`, `C3: L21-25`, `C4: 0 items`). All 22 Lesson 25 items in `seed-300.json` have `unlockCycle: 3`. The `Expected < 25, Received: 25` failure in MongoDB came from stale pre-`DATA-03` `Word` documents still holding `unlockCycle: 4` because `seedDatabaseIfNeeded()` did not include `unlockCycle` in its safe `$set` sync.
+- **Fix (`server/seeder.js`):** Added `unlockCycle` (when numeric) to `safeUpdates` (`$set`) and deleted `unlockCycle` from `insertDoc` (`$setOnInsert`) so keys remain strictly mutually exclusive and stale `Word.unlockCycle` values self-heal on boot/seed without touching `User` or `Progress`.
+- **Verification:** Pure-Node cycle-range check PASS (`C1: 1-14`, `C2: 15-20`, `C3: 21-25`, `C4: none`).
+
+## [2026.12.28.025] - 2026-12-28
+### Fixed (FIX-PREREQ-01: Repair All 7 Broken Prerequisites in `seed-300.json` & Safe Seeder Self-Heal)
+- **Seed Data (`server/data/seed-300.json`):** Repaired all 7 items with dangling/missing legacy prerequisite IDs (`w206`, `w265`, `w221`, `w257`, `w258`, `w225`, `w253`) to reference genuine `match` IDs at `lessonId <= item.lessonId` (deduplicated, phonetic order).
+- **Non-Destructive Self-Heal (`server/seeder.js`):** Added `REPAIRED_PREREQS` to targeted `$set` while deleting `prerequisites` from `insertDoc` (`$setOnInsert`) for those 7 items to keep keys strictly mutually exclusive (zero MongoDB path conflicts, zero `deleteMany`).
+- **Verification (GREEN):**
+  - Pure-Node global check (500 items): `danglingPrerequisites: []`, `forwardPrerequisites: []`, `w206Prerequisites: ["m042", "mc003", "m023", "m008", "m033"]`.
+  - Server non-Mongo Jest suites (`seeder.test.js`, `srsEngine.test.js`, `session.test.js`, `suffix.test.js`): 4/4 suites, 21/21 tests PASS.
+
+## [2026.12.28.024] - 2026-12-28
+### Added (SRS-PAD-01: Dynamic Weak-Item Backfill in `generateLessonPayload()`)
+- **Backend SRS Engine (`server/services/srsEngine.js`)**:
+  - Added `TARGET_BUNDLE_SIZE = 9` dynamic weak-item backfill inside `generateLessonPayload(userId, lessonId, completedIds)`.
+  - Pads sparse non-concept gameplay bundles for real learners using earlier-lesson (`lessonId < currentLessonId`) `Progress` items with `errorCount > 0`, ordered by lowest accuracy (`correctCount / encounters`), highest `errorCount`, then lowest `srsWeight`.
+  - Clones backfilled items as plain objects tagged with `isReinforcement: true`; leaves native items untagged.
+  - Excludes `concept` items, current/future lessons, `completedIds`, and already-included `wordId`s. Skips padding on active concept gate screens and for `test_qa_user`.
+- **Verification (GREEN)**:
+  - `server/tests/srsEngine.test.js`: 10/10 PASS (up from 2 RED failures).
+  - `session.test.js`, `suffix.test.js`, `seeder.test.js`: 3/3 suites, 11/11 tests PASS.
+- **Read-Only Diagnostic Note (`w206` & `w291`)**:
+  - `w206` (`പഠിച്ചു`, L22) has a **broken prerequisite `m064`** (missing from all seed files) plus mismatched legacy IDs (`m033`, `m029`, `m018`, `m041`); NFC split and audio are valid.
+  - `w291` (`നൽകുന്നു`, L24) is clean (NFC match, `sequence: 15`, all traces & audio present).
+
+## [2026.12.28.023] - 2026-12-28
+### Fixed & Added (FIX-TRACE-01: Resolve All 38 'missing trace' Audit Errors Across seed-300.json)
+- **Diagnosis:** All 38 missing-trace build items (including `w201`, `w202`, `w206`, `w207`, `w216`, `w217`) were in `server/data/seed-300.json` (Cycle 3, L21–L25) referencing 17 unique untaught characters (`ൊ`, `റ്റ`, `ഠ`, `ഭ`, `്യ`, `ന്ദ`, `ക്ഷ`, `ഞ്ഞ`, `ദ`, `ർ`, `ധ`, `ണ്ണ`, `ൈ`, `ക്ക`, `ശ`, `്വ`, `ങ്ക`). Zero false positives from NFC/RAW; zero missing traces in L1–20.
+- **Seed Data (`server/data/seed-300.json`):** Added 17 `trace` + 17 paired `match` items (`tc001`–`tc017`, `mc001`–`mc017`) in the exact lesson where each character is first needed (L21–L25), with clean `prerequisites` (`match` → `trace`) and deterministic numeric `sequence` values across all 134 Cycle 3 items. Lessons 13–14 left untouched to preserve active learner progress.
+- **WordAudit Hygiene (`client/src/components/ui/WordAudit.jsx`):** Normalized `trace` lookup keys with `.normalize('NFC')` and checked the earliest matching trace lesson.
+- **Tests (`server/tests/integrity.test.js`):** Added `FIX-TRACE-01` global trace coverage and Cycle 3 `sequence`/uniqueness assertions.
+- **Audio Parity:** 17/17 letter MP3s already exist in `client/public/audio/letters/`; 34 word-ID MP3s (`tc001`–`mc017`) are missing in `client/public/audio/words/` (trace/match playback uses `audioEngine.playLetter(char)`).
+- **Verification:**
+  - RED phase: 38 offending build words (44 missing entries), 100 missing `sequence` in `seed-300.json`.
+  - GREEN phase: 500/500 items unique, 0 missing traces, 0 missing `sequence` in `seed-300.json`, 0 missing letter MP3s.
+
+## [2026.12.28.022] - 2026-12-28
+### Added & Fixed (AUDIT-QA-01: Dictionary Audit L15–20 Filters & Isolated Test User Switcher)
+- **WordAudit Filters & NFC Validation (`client/src/components/ui/WordAudit.jsx`)**:
+  - Added Cycle, Lesson (`Filter by Lesson`), and Grammar Type (`Filter by Type`) dropdown filters so Lessons 15–20 (`concept`, `suffix`, `tense`) are immediately discoverable and auditable.
+  - Normalized `requiredCharacters.join('')` and `sentenceParts.join(' ')` with `.normalize('NFC')` in `checkValidity()`.
+- **Audit API Sorting & QA Profile Guard (`server/routes/api.js` & `server/services/srsEngine.js`)**:
+  - Updated `GET /api/words/audit` sort order to `{ unlockCycle: 1, lessonId: 1, sequence: 1, wordId: 1 }`.
+  - Added isolated `QA_TEST_USER_ID = 'test_qa_user'` virtual profile in `getOrCreateUserProfile()` and `GET /api/progress/stats` returning `{ currentCycle: 4, currentLesson: 99, cycleProgress: 100 }` without modifying real learner records or `Account.profiles`.
+- **Non-Destructive Seeder Path-Conflict Fix (`FIX-L1-16b`, `server/seeder.js`)**:
+  - Ensured `$set` and `$setOnInsert` keys are strictly mutually exclusive inside `WordModel.bulkWrite()` upserts.
+- **Test User Switcher (`client/src/context/ProgressContext.jsx` & `client/src/App.jsx`)**:
+  - Added **Test User / Exit Test Mode** toggle button (`data-testid="test-user-toggle"`) beside `DICTIONARY AUDIT` in `<footer>`, with `data-testid="test-mode-indicator"` badge when active.
+  - Saves/restores previous `userId` cleanly and bypasses OTP auth gate during QA mode.
+- **Verification (Strict RED → GREEN TDD)**:
+  - RED phase: `WordAudit.test.jsx` (1 fail: missing `Filter by Lesson`) & `App_NavDock.test.jsx` (1 fail: missing `test-user-toggle`).
+  - GREEN phase: `WordAudit.test.jsx` (9/9 PASS), `App_NavDock.test.jsx` (4/4 PASS), non-Mongo server suites verified.
+
 ## [2026.12.28.021] - 2026-12-28
 ### Fixed & Hardened (FIX-L1-16: Unblock Lesson 13 `wb012`, Safe Auto-Seed Upsert, NFC Validation & Integrity Tests)
 - **Lesson 13 Progression Blocker Fix (`server/data/seed-100.json`)**:

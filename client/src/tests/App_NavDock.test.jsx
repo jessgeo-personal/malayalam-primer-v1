@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import React from 'react';
 import App from '../App';
@@ -95,5 +95,53 @@ describe('App Navigation Dock Conditional Rendering', () => {
 
     expect(scrollToSpy).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'instant' });
     scrollToSpy.mockRestore();
+  });
+
+  it('AUDIT-QA-01: renders Test User toggle button next to Dictionary Audit and toggles test_qa_user mode', () => {
+    const switchUserMock = vi.fn();
+    const spy = vi.spyOn(context, 'useProgress').mockReturnValue({
+      userId: 'Learner 1',
+      switchUser: switchUserMock,
+      sessionMode: 'map',
+      masteredCharacters: [],
+      score: 0,
+      currentCycle: 1,
+      cycleProgress: 0,
+      currentLesson: 1,
+      lessonHistory: [],
+      needsRevision: false,
+      sessionStatus: 'idle',
+      isTestMode: false,
+      toggleTestMode: vi.fn(() => switchUserMock('test_qa_user')),
+    });
+
+    const { rerender } = render(<App />);
+
+    const testUserBtn = screen.getByTestId('test-user-toggle');
+    expect(testUserBtn).toBeInTheDocument();
+    expect(testUserBtn.textContent).toMatch(/Test User/i);
+
+    fireEvent.click(testUserBtn);
+    expect(switchUserMock).toHaveBeenCalledWith('test_qa_user');
+
+    spy.mockReturnValue({
+      userId: 'test_qa_user',
+      switchUser: switchUserMock,
+      sessionMode: 'map',
+      masteredCharacters: [],
+      score: 0,
+      currentCycle: 4,
+      cycleProgress: 100,
+      currentLesson: 99,
+      lessonHistory: [],
+      needsRevision: false,
+      sessionStatus: 'idle',
+      isTestMode: true,
+      toggleTestMode: vi.fn(),
+    });
+
+    rerender(<App />);
+    expect(screen.getByTestId('test-user-toggle').textContent).toMatch(/Exit Test Mode/i);
+    expect(screen.getByTestId('test-mode-indicator')).toBeInTheDocument();
   });
 });

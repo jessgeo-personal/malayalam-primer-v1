@@ -206,4 +206,78 @@ describe('API Routes Integration', () => {
     const response = await request(app).get('/api/progress/stats?userId=test_score');
     expect(response.body.score).toBe(400);
   });
+
+  test('AUDIT-QA-01: GET /api/words/audit returns Lessons 15-20 suffix (s001-s045) and tense (tm001-tm005) items', async () => {
+    await Word.create([
+      {
+        wordId: 's001',
+        malayalamText: 'വീടുകൾ',
+        englishTranslation: 'Houses',
+        phonetic: 'veedukal',
+        bucketId: 1,
+        unlockCycle: 2,
+        lessonId: 15,
+        sequence: 2,
+        lessonType: 'suffix',
+        baseWord: 'വീട്',
+        morphedBase: 'വീട',
+        targetSuffix: 'ുകൾ',
+        distractorSuffixes: ['കൾ', 'ങ്ങൾ'],
+        requiredCharacters: ['വ', 'ീ', 'ട', 'ു', 'ക', 'ൾ']
+      },
+      {
+        wordId: 's045',
+        malayalamText: 'പെട്ടിയിൽ',
+        englishTranslation: 'In the box',
+        phonetic: 'pettiyil',
+        bucketId: 2,
+        unlockCycle: 2,
+        lessonId: 19,
+        lessonType: 'suffix',
+        baseWord: 'പെട്ടി',
+        morphedBase: 'പെട്ടി',
+        targetSuffix: 'യിൽ',
+        distractorSuffixes: ['കൾ', 'മാർ'],
+        requiredCharacters: ['പ', 'െ', 'ട്ട', 'ി', 'യ', 'ി', 'ൽ']
+      },
+      {
+        wordId: 'tm001',
+        malayalamText: 'പോ',
+        englishTranslation: 'Go',
+        phonetic: 'po',
+        bucketId: 3,
+        unlockCycle: 2,
+        lessonId: 20,
+        lessonType: 'tense',
+        baseWord: 'പോ',
+        pastForm: 'പോയി',
+        presentForm: 'പോകുന്നു',
+        futureForm: 'പോകും',
+        pastEnglish: 'WENT',
+        presentEnglish: 'GOING',
+        futureEnglish: 'WILL GO',
+        requiredCharacters: ['പ', 'ോ']
+      }
+    ]);
+
+    const response = await request(app).get('/api/words/audit');
+    expect(response.status).toBe(200);
+    expect(Array.isArray(response.body)).toBe(true);
+    expect(response.body.some(w => w.wordId === 's001' && w.lessonType === 'suffix' && w.lessonId === 15)).toBe(true);
+    expect(response.body.some(w => w.wordId === 's045' && w.lessonType === 'suffix' && w.lessonId === 19)).toBe(true);
+    expect(response.body.some(w => w.wordId === 'tm001' && w.lessonType === 'tense' && w.lessonId === 20)).toBe(true);
+  });
+
+  test('AUDIT-QA-01: GET /api/progress/stats?userId=test_qa_user returns unlocked QA profile (cycle 4, lesson 99) without altering real learners', async () => {
+    await User.create({ userId: 'real_learner', currentCycle: 1, currentLesson: 3 });
+
+    const qaRes = await request(app).get('/api/progress/stats?userId=test_qa_user');
+    expect(qaRes.status).toBe(200);
+    expect(qaRes.body.currentCycle).toBe(4);
+    expect(qaRes.body.currentLesson).toBe(99);
+
+    const realUser = await User.findOne({ userId: 'real_learner' });
+    expect(realUser.currentCycle).toBe(1);
+    expect(realUser.currentLesson).toBe(3);
+  });
 });

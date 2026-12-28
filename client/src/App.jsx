@@ -16,6 +16,8 @@ const AppContent = () => {
   const { 
     userId,
     switchUser,
+    isTestMode,
+    toggleTestMode,
     activeLessonId,
     sessionItems,
     currentIndex,
@@ -53,7 +55,7 @@ const AppContent = () => {
   const [pendingAction, setPendingAction] = useState(null);
 
   const handleSelectLesson = (lessonId) => {
-    if (!isAuthenticated) {
+    if (!isAuthenticated && !isTestMode) {
       setPendingLessonId(lessonId);
       openAuthModal();
       return;
@@ -62,7 +64,7 @@ const AppContent = () => {
   };
 
   const handleStartReview = () => {
-    if (!isAuthenticated) {
+    if (!isAuthenticated && !isTestMode) {
       setPendingAction('review');
       openAuthModal();
       return;
@@ -394,13 +396,35 @@ const AppContent = () => {
       <footer className="py-20 text-center text-slate-300 font-bold text-[9px] tracking-[0.4em] uppercase flex flex-col items-center gap-4 relative z-10">
         <div className="w-12 h-1 bg-slate-100 rounded-full mb-4"></div>
         <span>Malayalam_Prime_v{APP_VERSION}</span>
-        <div className="flex gap-4">
+        <div className="flex flex-wrap justify-center items-center gap-4">
+          {isTestMode && (
+            <span
+              data-testid="test-mode-indicator"
+              className="bg-amber-500 text-white px-4 py-2 rounded-full font-black tracking-widest text-[10px] shadow-md"
+            >
+              TEST MODE: ON ({userId})
+            </span>
+          )}
           <button 
             onClick={() => { setShowAudit(!showAudit); setShowLab(false); }}
             className={`transition-all border px-6 py-2 rounded-full font-black tracking-widest text-[10px]
               ${showAudit ? 'bg-prime-coral-pink text-white border-prime-coral-pink shadow-lg' : 'hover:text-prime-coral-pink border-slate-200 text-slate-400'}`}
           >
             {showAudit ? 'EXIT AUDIT' : 'DICTIONARY AUDIT'}
+          </button>
+          <button
+            data-testid="test-user-toggle"
+            onClick={() => {
+              if (toggleTestMode) {
+                toggleTestMode();
+              } else if (switchUser) {
+                switchUser(isTestMode ? 'Learner 1' : 'test_qa_user');
+              }
+            }}
+            className={`transition-all border px-6 py-2 rounded-full font-black tracking-widest text-[10px] cursor-pointer
+              ${isTestMode ? 'bg-amber-500 text-white border-amber-500 shadow-lg' : 'hover:text-amber-600 border-slate-200 text-slate-400'}`}
+          >
+            {isTestMode ? 'EXIT TEST MODE' : 'TEST USER'}
           </button>
           <button 
             onClick={() => { setShowLab(!showLab); setShowAudit(false); }}

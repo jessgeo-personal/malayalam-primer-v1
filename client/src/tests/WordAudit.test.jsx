@@ -226,4 +226,69 @@ describe('WordAudit UI & Pronunciation Tuning Studio', () => {
             expect(screen.getByText(/Static audio generated & saved successfully!/)).toBeInTheDocument();
         });
     });
+
+    it('AUDIT-QA-01: renders Lessons 15-20 suffix and tense items in Grammar tab and supports lesson filtering', async () => {
+        const grammarMock = [
+            ...mockWordList,
+            {
+                wordId: 'c012',
+                malayalamText: 'Plurals for People: -മാർ (maar)',
+                englishTranslation: 'Respectful plural marker',
+                lessonType: 'concept',
+                lessonId: 17,
+                unlockCycle: 2,
+                requiredCharacters: []
+            },
+            {
+                wordId: 's001',
+                malayalamText: 'വീടുകൾ',
+                englishTranslation: 'Houses',
+                phonetic: 'veedukal',
+                lessonType: 'suffix',
+                lessonId: 15,
+                unlockCycle: 2,
+                baseWord: 'വീട്',
+                morphedBase: 'വീട',
+                targetSuffix: 'ുകൾ',
+                requiredCharacters: ['വ', 'ീ', 'ട', 'ു', 'ക', 'ൾ']
+            },
+            {
+                wordId: 'tm001',
+                malayalamText: 'പോ',
+                englishTranslation: 'Go',
+                phonetic: 'po',
+                lessonType: 'tense',
+                lessonId: 20,
+                unlockCycle: 2,
+                baseWord: 'പോ',
+                pastForm: 'പോയി',
+                presentForm: 'പോകുന്നു',
+                futureForm: 'പോകും',
+                requiredCharacters: ['പ', 'ോ']
+            }
+        ];
+
+        vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+            ok: true,
+            json: () => Promise.resolve(grammarMock)
+        }));
+
+        render(<WordAudit />);
+
+        await waitFor(() => {
+            expect(screen.getByText(/Grammar & Sentences/i)).toBeInTheDocument();
+        });
+
+        fireEvent.click(screen.getByText(/Grammar & Sentences/i));
+
+        expect(screen.getByText('വീടുകൾ')).toBeInTheDocument();
+        expect(screen.getByText('PAST: പോയി')).toBeInTheDocument();
+
+        // Filter specifically to Lesson 20
+        const lessonSelect = screen.getByLabelText('Filter by Lesson');
+        fireEvent.change(lessonSelect, { target: { value: '20' } });
+
+        expect(screen.getByText('PAST: പോയി')).toBeInTheDocument();
+        expect(screen.queryByText('വീടുകൾ')).not.toBeInTheDocument();
+    });
 });

@@ -4,15 +4,18 @@ import { getApiUrl, authFetch } from '../utils/api';
 
 const ProgressContext = createContext();
 
+export const QA_TEST_USER_ID = 'test_qa_user';
+
 export const useProgress = () => useContext(ProgressContext);
 
 export const ProgressProvider = ({ children }) => {
   const auth = useAuth();
   const activeProfileId = auth?.activeProfile?.profileId;
   const [userId, setUserId] = useState(() => activeProfileId || localStorage.getItem('mp_userId') || 'Learner 1');
+  const isTestMode = userId === QA_TEST_USER_ID;
 
   useEffect(() => {
-    if (activeProfileId && activeProfileId !== userId) {
+    if (activeProfileId && activeProfileId !== userId && userId !== QA_TEST_USER_ID) {
       switchUser(activeProfileId);
     }
   }, [activeProfileId]);
@@ -75,6 +78,17 @@ export const ProgressProvider = ({ children }) => {
     
     // Refresh stats for new user
     fetchStats(newUserId);
+  };
+
+  const toggleTestMode = () => {
+    if (userId === QA_TEST_USER_ID) {
+      const restoreId = localStorage.getItem('mp_prev_userId') || activeProfileId || 'Learner 1';
+      localStorage.removeItem('mp_prev_userId');
+      switchUser(restoreId);
+    } else {
+      localStorage.setItem('mp_prev_userId', userId);
+      switchUser(QA_TEST_USER_ID);
+    }
   };
 
   const startRevision = async () => {
@@ -291,6 +305,8 @@ export const ProgressProvider = ({ children }) => {
     <ProgressContext.Provider value={{
       userId,
       switchUser,
+      isTestMode,
+      toggleTestMode,
       activeLessonId,
       activeLesson: activeLessonId,
       sessionItems,

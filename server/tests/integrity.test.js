@@ -260,4 +260,100 @@ describe('FIX-L1-16: Lessons 1-16 Split Accuracy, Sequence & Prerequisite Integr
   });
 });
 
+describe('FIX-TRACE-01: Global Trace Coverage Across seed-100, seed-200, and seed-300', () => {
+  const allItems = [...seed100Data, ...seed200, ...seed300];
+
+  it('every requiredCharacter in every build item across all seed files has a matching NFC trace in the same or earlier lesson', () => {
+    const traces = allItems.filter((item) => item.lessonType === 'trace');
+    const traceLessonByChar = new Map();
+
+    traces.forEach((t) => {
+      const key = (t.malayalamText || '').normalize('NFC');
+      if (!traceLessonByChar.has(key) || t.lessonId < traceLessonByChar.get(key)) {
+        traceLessonByChar.set(key, t.lessonId);
+      }
+    });
+
+    const missing = [];
+    const builds = allItems.filter((item) => item.lessonType === 'build');
+
+    builds.forEach((w) => {
+      (w.requiredCharacters || []).forEach((ch) => {
+        const key = (ch || '').normalize('NFC');
+        if (!traceLessonByChar.has(key)) {
+          missing.push({ wordId: w.wordId, lessonId: w.lessonId, missingChar: key });
+        } else if (traceLessonByChar.get(key) > w.lessonId) {
+          missing.push({
+            wordId: w.wordId,
+            lessonId: w.lessonId,
+            missingChar: key,
+            reason: `traced in future lesson L${traceLessonByChar.get(key)}`
+          });
+        }
+      });
+    });
+
+    expect(missing).toEqual([]);
+  });
+
+  it('all Cycle 3 (seed-300.json) items have unique wordIds and numeric sequence values', () => {
+    const ids = seed300.map((w) => w.wordId);
+    expect(ids.length).toBe(new Set(ids).size);
+
+    const missingSeq = seed300
+      .filter((w) => typeof w.sequence !== 'number' || Number.isNaN(w.sequence))
+      .map((w) => w.wordId);
+    expect(missingSeq).toEqual([]);
+  });
+});
+
+describe('FIX-PREREQ-01: Global Prerequisite Integrity (seed-100/200/300)', () => {
+  const allItems = [...seed100Data, ...seed200, ...seed300];
+  const byId = new Map(allItems.map((w) => [w.wordId, w]));
+
+  it('every prerequisite ID across all seed files exists in the global wordId set', () => {
+    const missing = [];
+    allItems.forEach((item) => {
+      (item.prerequisites || []).forEach((preId) => {
+        if (!byId.has(preId)) {
+          missing.push({ wordId: item.wordId, lessonId: item.lessonId, missingPre: preId });
+        }
+      });
+    });
+    expect(missing).toEqual([]);
+  });
+
+  it('no item lists a prerequisite from a future lesson (prereq.lessonId > item.lessonId)', () => {
+    const forward = [];
+    allItems.forEach((item) => {
+      (item.prerequisites || []).forEach((preId) => {
+        const target = byId.get(preId);
+        if (target && target.lessonId > item.lessonId) {
+          forward.push({
+            wordId: item.wordId,
+            lessonId: item.lessonId,
+            preId,
+            preLessonId: target.lessonId
+          });
+        }
+      });
+    });
+    expect(forward).toEqual([]);
+  });
+
+  it('w206 prerequisite IDs all exist and correspond to requiredCharacters ["പ", "ഠ", "ി", "ച്ച", "ു"] at or before L22', () => {
+    const w206 = byId.get('w206');
+    expect(w206).toBeDefined();
+
+    const expectedChars = ['പ', 'ഠ', 'ി', 'ച്ച', 'ു'];
+    const prereqDocs = (w206.prerequisites || []).map((id) => byId.get(id));
+
+    expect(prereqDocs.every(Boolean)).toBe(true);
+    expect(prereqDocs.every((doc) => doc.lessonId <= w206.lessonId)).toBe(true);
+
+    const prereqChars = prereqDocs.map((doc) => (doc.malayalamText || '').normalize('NFC'));
+    expect(prereqChars.sort()).toEqual([...expectedChars].sort());
+  });
+});
+
 

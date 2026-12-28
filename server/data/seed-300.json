@@ -1,5 +1,73 @@
 [
   {
+    "wordId": "tc001",
+    "malayalamText": "ൊ",
+    "englishTranslation": "Vowel sign o",
+    "phonetic": "o",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ൊ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 21,
+    "lessonType": "trace",
+    "prerequisites": [],
+    "sequence": 1
+  },
+  {
+    "wordId": "tc002",
+    "malayalamText": "റ്റ",
+    "englishTranslation": "Conjunct tta",
+    "phonetic": "tta",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "റ്റ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 21,
+    "lessonType": "trace",
+    "prerequisites": [],
+    "sequence": 2
+  },
+  {
+    "wordId": "mc001",
+    "malayalamText": "ൊ",
+    "englishTranslation": "Vowel sign o",
+    "phonetic": "o",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ൊ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 21,
+    "lessonType": "match",
+    "prerequisites": [
+      "tc001"
+    ],
+    "sequence": 3
+  },
+  {
+    "wordId": "mc002",
+    "malayalamText": "റ്റ",
+    "englishTranslation": "Conjunct tta",
+    "phonetic": "tta",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "റ്റ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 21,
+    "lessonType": "match",
+    "prerequisites": [
+      "tc002"
+    ],
+    "sequence": 4
+  },
+  {
     "wordId": "w201",
     "malayalamText": "കൊണ്ടുപോയി",
     "englishTranslation": "Took away",
@@ -18,7 +86,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 21,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 5
   },
   {
     "wordId": "w202",
@@ -38,24 +107,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 21,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w203",
-    "malayalamText": "പാടി",
-    "englishTranslation": "Sang",
-    "phonetic": "paadi",
-    "bucketId": 3,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "പ",
-      "ാ",
-      "ട",
-      "ി"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 22,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 6
   },
   {
     "wordId": "w204",
@@ -73,7 +126,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 21,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 7
   },
   {
     "wordId": "w205",
@@ -90,7 +144,616 @@
     ],
     "unlockCycle": 3,
     "lessonId": 21,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 8
+  },
+  {
+    "wordId": "w210",
+    "malayalamText": "അടച്ചു",
+    "englishTranslation": "Closed",
+    "phonetic": "adachu",
+    "bucketId": 3,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "അ",
+      "ട",
+      "ച്ച",
+      "ു"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 21,
+    "lessonType": "build",
+    "sequence": 9
+  },
+  {
+    "wordId": "w218",
+    "malayalamText": "കാൽ",
+    "englishTranslation": "Leg",
+    "phonetic": "kaal",
+    "bucketId": 11,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ാ",
+      "ൽ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 21,
+    "lessonType": "build",
+    "sequence": 10
+  },
+  {
+    "wordId": "w219",
+    "malayalamText": "തല",
+    "englishTranslation": "Head",
+    "phonetic": "thala",
+    "bucketId": 11,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ത",
+      "ല"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 21,
+    "lessonType": "build",
+    "sequence": 11
+  },
+  {
+    "wordId": "w229",
+    "malayalamText": "കാട്",
+    "englishTranslation": "Forest",
+    "phonetic": "kaadu",
+    "bucketId": 11,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ാ",
+      "ട",
+      "്"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 21,
+    "lessonType": "build",
+    "sequence": 12
+  },
+  {
+    "wordId": "w230",
+    "malayalamText": "കടൽ",
+    "englishTranslation": "Sea",
+    "phonetic": "kadal",
+    "bucketId": 11,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ട",
+      "ൽ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 21,
+    "lessonType": "build",
+    "sequence": 13
+  },
+  {
+    "wordId": "w231",
+    "malayalamText": "പുഴ",
+    "englishTranslation": "River",
+    "phonetic": "puzha",
+    "bucketId": 11,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ു",
+      "ഴ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 21,
+    "lessonType": "build",
+    "sequence": 14
+  },
+  {
+    "wordId": "w232",
+    "malayalamText": "മല",
+    "englishTranslation": "Mountain",
+    "phonetic": "mala",
+    "bucketId": 11,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ല"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 21,
+    "lessonType": "build",
+    "sequence": 15
+  },
+  {
+    "wordId": "w233",
+    "malayalamText": "കല്ല്",
+    "englishTranslation": "Stone",
+    "phonetic": "kallu",
+    "bucketId": 11,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ല്ല",
+      "്"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 21,
+    "lessonType": "build",
+    "sequence": 16
+  },
+  {
+    "wordId": "w266",
+    "malayalamText": "പുറമേ",
+    "englishTranslation": "Outside of/Besides",
+    "phonetic": "purame",
+    "bucketId": 6,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ു",
+      "റ",
+      "മ",
+      "േ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 21,
+    "lessonType": "build",
+    "sequence": 17
+  },
+  {
+    "wordId": "w267",
+    "malayalamText": "അകത്ത്",
+    "englishTranslation": "Inside",
+    "phonetic": "akathu",
+    "bucketId": 5,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "അ",
+      "ക",
+      "ത്ത",
+      "്"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 21,
+    "lessonType": "build",
+    "sequence": 18
+  },
+  {
+    "wordId": "w268",
+    "malayalamText": "നേരെ",
+    "englishTranslation": "Straight",
+    "phonetic": "nere",
+    "bucketId": 5,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ന",
+      "േ",
+      "ര",
+      "െ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 21,
+    "lessonType": "build",
+    "sequence": 19
+  },
+  {
+    "wordId": "w269",
+    "malayalamText": "വലത്ത്",
+    "englishTranslation": "Right (direction)",
+    "phonetic": "valathu",
+    "bucketId": 5,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "ല",
+      "ത്ത",
+      "്"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 21,
+    "lessonType": "build",
+    "sequence": 20
+  },
+  {
+    "wordId": "w270",
+    "malayalamText": "ഇടത്ത്",
+    "englishTranslation": "Left (direction)",
+    "phonetic": "idathu",
+    "bucketId": 5,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഇ",
+      "ട",
+      "ത്ത",
+      "്"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 21,
+    "lessonType": "build",
+    "sequence": 21
+  },
+  {
+    "wordId": "w271",
+    "malayalamText": "മുന്നിൽ",
+    "englishTranslation": "In front",
+    "phonetic": "munnil",
+    "bucketId": 5,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ു",
+      "ന്ന",
+      "ി",
+      "ൽ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 21,
+    "lessonType": "build",
+    "sequence": 22
+  },
+  {
+    "wordId": "w272",
+    "malayalamText": "പിന്നിൽ",
+    "englishTranslation": "Behind",
+    "phonetic": "pinnil",
+    "bucketId": 5,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ി",
+      "ന്ന",
+      "ി",
+      "ൽ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 21,
+    "lessonType": "build",
+    "sequence": 23
+  },
+  {
+    "wordId": "w273",
+    "malayalamText": "ചുറ്റും",
+    "englishTranslation": "Around",
+    "phonetic": "chuttum",
+    "bucketId": 5,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ച",
+      "ു",
+      "റ്റ",
+      "ു",
+      "ം"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 21,
+    "lessonType": "build",
+    "sequence": 24
+  },
+  {
+    "wordId": "tc003",
+    "malayalamText": "ഠ",
+    "englishTranslation": "Consonant tha (retroflex)",
+    "phonetic": "tha",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഠ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 22,
+    "lessonType": "trace",
+    "prerequisites": [],
+    "sequence": 1
+  },
+  {
+    "wordId": "tc004",
+    "malayalamText": "ഭ",
+    "englishTranslation": "Consonant bha",
+    "phonetic": "bha",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഭ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 22,
+    "lessonType": "trace",
+    "prerequisites": [],
+    "sequence": 2
+  },
+  {
+    "wordId": "tc005",
+    "malayalamText": "്യ",
+    "englishTranslation": "Conjunct modifier ya",
+    "phonetic": "ya",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "്യ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 22,
+    "lessonType": "trace",
+    "prerequisites": [],
+    "sequence": 3
+  },
+  {
+    "wordId": "tc006",
+    "malayalamText": "ന്ദ",
+    "englishTranslation": "Conjunct nda",
+    "phonetic": "nda",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ന്ദ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 22,
+    "lessonType": "trace",
+    "prerequisites": [],
+    "sequence": 4
+  },
+  {
+    "wordId": "tc007",
+    "malayalamText": "ക്ഷ",
+    "englishTranslation": "Conjunct ksha",
+    "phonetic": "ksha",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക്ഷ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 22,
+    "lessonType": "trace",
+    "prerequisites": [],
+    "sequence": 5
+  },
+  {
+    "wordId": "tc008",
+    "malayalamText": "ഞ്ഞ",
+    "englishTranslation": "Conjunct nja",
+    "phonetic": "nja",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഞ്ഞ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 22,
+    "lessonType": "trace",
+    "prerequisites": [],
+    "sequence": 6
+  },
+  {
+    "wordId": "tc009",
+    "malayalamText": "ദ",
+    "englishTranslation": "Consonant da",
+    "phonetic": "da",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ദ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 22,
+    "lessonType": "trace",
+    "prerequisites": [],
+    "sequence": 7
+  },
+  {
+    "wordId": "tc010",
+    "malayalamText": "ർ",
+    "englishTranslation": "Chillu r",
+    "phonetic": "r",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ർ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 22,
+    "lessonType": "trace",
+    "prerequisites": [],
+    "sequence": 8
+  },
+  {
+    "wordId": "tc011",
+    "malayalamText": "ധ",
+    "englishTranslation": "Consonant dha",
+    "phonetic": "dha",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ധ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 22,
+    "lessonType": "trace",
+    "prerequisites": [],
+    "sequence": 9
+  },
+  {
+    "wordId": "mc003",
+    "malayalamText": "ഠ",
+    "englishTranslation": "Consonant tha (retroflex)",
+    "phonetic": "tha",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഠ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 22,
+    "lessonType": "match",
+    "prerequisites": [
+      "tc003"
+    ],
+    "sequence": 10
+  },
+  {
+    "wordId": "mc004",
+    "malayalamText": "ഭ",
+    "englishTranslation": "Consonant bha",
+    "phonetic": "bha",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഭ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 22,
+    "lessonType": "match",
+    "prerequisites": [
+      "tc004"
+    ],
+    "sequence": 11
+  },
+  {
+    "wordId": "mc005",
+    "malayalamText": "്യ",
+    "englishTranslation": "Conjunct modifier ya",
+    "phonetic": "ya",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "്യ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 22,
+    "lessonType": "match",
+    "prerequisites": [
+      "tc005"
+    ],
+    "sequence": 12
+  },
+  {
+    "wordId": "mc006",
+    "malayalamText": "ന്ദ",
+    "englishTranslation": "Conjunct nda",
+    "phonetic": "nda",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ന്ദ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 22,
+    "lessonType": "match",
+    "prerequisites": [
+      "tc006"
+    ],
+    "sequence": 13
+  },
+  {
+    "wordId": "mc007",
+    "malayalamText": "ക്ഷ",
+    "englishTranslation": "Conjunct ksha",
+    "phonetic": "ksha",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക്ഷ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 22,
+    "lessonType": "match",
+    "prerequisites": [
+      "tc007"
+    ],
+    "sequence": 14
+  },
+  {
+    "wordId": "mc008",
+    "malayalamText": "ഞ്ഞ",
+    "englishTranslation": "Conjunct nja",
+    "phonetic": "nja",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഞ്ഞ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 22,
+    "lessonType": "match",
+    "prerequisites": [
+      "tc008"
+    ],
+    "sequence": 15
+  },
+  {
+    "wordId": "mc009",
+    "malayalamText": "ദ",
+    "englishTranslation": "Consonant da",
+    "phonetic": "da",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ദ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 22,
+    "lessonType": "match",
+    "prerequisites": [
+      "tc009"
+    ],
+    "sequence": 16
+  },
+  {
+    "wordId": "mc010",
+    "malayalamText": "ർ",
+    "englishTranslation": "Chillu r",
+    "phonetic": "r",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ർ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 22,
+    "lessonType": "match",
+    "prerequisites": [
+      "tc010"
+    ],
+    "sequence": 17
+  },
+  {
+    "wordId": "mc011",
+    "malayalamText": "ധ",
+    "englishTranslation": "Consonant dha",
+    "phonetic": "dha",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ധ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 22,
+    "lessonType": "match",
+    "prerequisites": [
+      "tc011"
+    ],
+    "sequence": 18
+  },
+  {
+    "wordId": "w203",
+    "malayalamText": "പാടി",
+    "englishTranslation": "Sang",
+    "phonetic": "paadi",
+    "bucketId": 3,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ാ",
+      "ട",
+      "ി"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 22,
+    "lessonType": "build",
+    "sequence": 19
   },
   {
     "wordId": "w206",
@@ -109,13 +772,14 @@
     "unlockCycle": 3,
     "lessonId": 22,
     "prerequisites": [
-      "m033",
-      "m064",
-      "m029",
-      "m018",
-      "m041"
+      "m042",
+      "mc003",
+      "m023",
+      "m008",
+      "m033"
     ],
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 20
   },
   {
     "wordId": "w207",
@@ -135,7 +799,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 22,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 21
   },
   {
     "wordId": "w208",
@@ -156,7 +821,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 22,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 22
   },
   {
     "wordId": "w209",
@@ -174,288 +840,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 22,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w210",
-    "malayalamText": "അടച്ചു",
-    "englishTranslation": "Closed",
-    "phonetic": "adachu",
-    "bucketId": 3,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "അ",
-      "ട",
-      "ച്ച",
-      "ു"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 21,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w211",
-    "malayalamText": "വാങ്ങിച്ചു",
-    "englishTranslation": "Bought",
-    "phonetic": "vaangichu",
-    "bucketId": 3,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "വ",
-      "ാ",
-      "ങ്ങ",
-      "ി",
-      "ച്ച",
-      "ു"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 24,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w212",
-    "malayalamText": "വിറ്റു",
-    "englishTranslation": "Sold",
-    "phonetic": "vittu",
-    "bucketId": 3,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "വ",
-      "ി",
-      "റ്റ",
-      "ു"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 24,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w213",
-    "malayalamText": "അയച്ചു",
-    "englishTranslation": "Sent",
-    "phonetic": "ayachu",
-    "bucketId": 3,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "അ",
-      "യ",
-      "ച്ച",
-      "ു"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 24,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w214",
-    "malayalamText": "സഹായിച്ചു",
-    "englishTranslation": "Helped",
-    "phonetic": "sahaayichu",
-    "bucketId": 3,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "സ",
-      "ഹ",
-      "ാ",
-      "യ",
-      "ി",
-      "ച്ച",
-      "ു"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 23,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w215",
-    "malayalamText": "തോന്നി",
-    "englishTranslation": "Felt/Seemed",
-    "phonetic": "thonni",
-    "bucketId": 3,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "ത",
-      "ോ",
-      "ന്ന",
-      "ി"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 23,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w216",
-    "malayalamText": "കണ്ണ്",
-    "englishTranslation": "Eye",
-    "phonetic": "kannu",
-    "bucketId": 11,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "ക",
-      "ണ്ണ",
-      "്"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 23,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w217",
-    "malayalamText": "കൈ",
-    "englishTranslation": "Hand",
-    "phonetic": "kai",
-    "bucketId": 11,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "ക",
-      "ൈ"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 23,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w218",
-    "malayalamText": "കാൽ",
-    "englishTranslation": "Leg",
-    "phonetic": "kaal",
-    "bucketId": 11,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "ക",
-      "ാ",
-      "ൽ"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 21,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w219",
-    "malayalamText": "തല",
-    "englishTranslation": "Head",
-    "phonetic": "thala",
-    "bucketId": 11,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "ത",
-      "ല"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 21,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w220",
-    "malayalamText": "വായ",
-    "englishTranslation": "Mouth",
-    "phonetic": "vaaya",
-    "bucketId": 11,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "വ",
-      "ാ",
-      "യ"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 23,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w221",
-    "malayalamText": "മുഖം",
-    "englishTranslation": "Face",
-    "phonetic": "mukham",
-    "bucketId": 11,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "മ",
-      "ു",
-      "ഖ",
-      "ം"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 23,
-    "prerequisites": [
-      "m007",
-      "m041",
-      "m062",
-      "m048"
-    ],
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w222",
-    "malayalamText": "മുടി",
-    "englishTranslation": "Hair",
-    "phonetic": "mudi",
-    "bucketId": 11,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "മ",
-      "ു",
-      "ട",
-      "ി"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 23,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w223",
-    "malayalamText": "പല്ല്",
-    "englishTranslation": "Tooth",
-    "phonetic": "pallu",
-    "bucketId": 11,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "പ",
-      "ല്ല",
-      "്"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 23,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w224",
-    "malayalamText": "ആകാശം",
-    "englishTranslation": "Sky",
-    "phonetic": "aakaasham",
-    "bucketId": 11,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "ആ",
-      "ക",
-      "ാ",
-      "ശ",
-      "ം"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 24,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w225",
-    "malayalamText": "ഭൂമി",
-    "englishTranslation": "Earth/Ground",
-    "phonetic": "bhoomi",
-    "bucketId": 11,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "ഭ",
-      "ൂ",
-      "മ",
-      "ി"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 24,
-    "prerequisites": [
-      "m063",
-      "m007",
-      "m029"
-    ],
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 23
   },
   {
     "wordId": "w226",
@@ -473,7 +859,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 22,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 24
   },
   {
     "wordId": "w227",
@@ -490,7 +877,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 22,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 25
   },
   {
     "wordId": "w228",
@@ -508,191 +896,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 22,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w229",
-    "malayalamText": "കാട്",
-    "englishTranslation": "Forest",
-    "phonetic": "kaadu",
-    "bucketId": 11,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "ക",
-      "ാ",
-      "ട",
-      "്"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 21,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w230",
-    "malayalamText": "കടൽ",
-    "englishTranslation": "Sea",
-    "phonetic": "kadal",
-    "bucketId": 11,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "ക",
-      "ട",
-      "ൽ"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 21,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w231",
-    "malayalamText": "പുഴ",
-    "englishTranslation": "River",
-    "phonetic": "puzha",
-    "bucketId": 11,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "പ",
-      "ു",
-      "ഴ"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 21,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w232",
-    "malayalamText": "മല",
-    "englishTranslation": "Mountain",
-    "phonetic": "mala",
-    "bucketId": 11,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "മ",
-      "ല"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 21,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w233",
-    "malayalamText": "കല്ല്",
-    "englishTranslation": "Stone",
-    "phonetic": "kallu",
-    "bucketId": 11,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "ക",
-      "ല്ല",
-      "്"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 21,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w234",
-    "malayalamText": "വസ്ത്രം",
-    "englishTranslation": "Clothes",
-    "phonetic": "vasthram",
-    "bucketId": 11,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "വ",
-      "സ്ത",
-      "്ര",
-      "ം"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 23,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w235",
-    "malayalamText": "കടലാസ്",
-    "englishTranslation": "Paper",
-    "phonetic": "kadalaas",
-    "bucketId": 11,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "ക",
-      "ട",
-      "ല",
-      "ാ",
-      "സ",
-      "്"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 23,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w236",
-    "malayalamText": "പേന",
-    "englishTranslation": "Pen",
-    "phonetic": "pena",
-    "bucketId": 11,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "പ",
-      "േ",
-      "ന"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 23,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w237",
-    "malayalamText": "പെട്ടി",
-    "englishTranslation": "Box",
-    "phonetic": "petti",
-    "bucketId": 11,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "പ",
-      "െ",
-      "ട്ട",
-      "ി"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 23,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w238",
-    "malayalamText": "താക്കോൽ",
-    "englishTranslation": "Key",
-    "phonetic": "thaakkol",
-    "bucketId": 11,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "ത",
-      "ാ",
-      "ക്ക",
-      "ോ",
-      "ൽ"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 23,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w239",
-    "malayalamText": "പൂട്ട്",
-    "englishTranslation": "Lock",
-    "phonetic": "poottu",
-    "bucketId": 11,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "പ",
-      "ൂ",
-      "ട്ട",
-      "്"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 23,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 26
   },
   {
     "wordId": "w240",
@@ -708,7 +913,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 22,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 27
   },
   {
     "wordId": "w241",
@@ -724,7 +930,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 22,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 28
   },
   {
     "wordId": "w242",
@@ -741,7 +948,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 22,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 29
   },
   {
     "wordId": "w243",
@@ -758,124 +966,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 22,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w244",
-    "malayalamText": "കറുത്ത",
-    "englishTranslation": "Black",
-    "phonetic": "karutha",
-    "bucketId": 9,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "ക",
-      "റ",
-      "ു",
-      "ത്ത"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 25,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w245",
-    "malayalamText": "വെളുത്ത",
-    "englishTranslation": "White",
-    "phonetic": "velutha",
-    "bucketId": 9,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "വ",
-      "െ",
-      "ള",
-      "ു",
-      "ത്ത"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 25,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w246",
-    "malayalamText": "ചുവന്ന",
-    "englishTranslation": "Red",
-    "phonetic": "chuvanna",
-    "bucketId": 9,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "ച",
-      "ു",
-      "വ",
-      "ന്ന"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 25,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w247",
-    "malayalamText": "പച്ച",
-    "englishTranslation": "Green",
-    "phonetic": "pacha",
-    "bucketId": 9,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "പ",
-      "ച്ച"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 25,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w248",
-    "malayalamText": "നീല",
-    "englishTranslation": "Blue",
-    "phonetic": "neela",
-    "bucketId": 9,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "ന",
-      "ീ",
-      "ല"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 25,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w249",
-    "malayalamText": "മഞ്ഞ",
-    "englishTranslation": "Yellow",
-    "phonetic": "manja",
-    "bucketId": 9,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "മ",
-      "ഞ്ഞ"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 25,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w250",
-    "malayalamText": "നീളമുള്ള",
-    "englishTranslation": "Long",
-    "phonetic": "neelamulla",
-    "bucketId": 9,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "ന",
-      "ീ",
-      "ള",
-      "മ",
-      "ു",
-      "ള്ള"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 25,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 30
   },
   {
     "wordId": "w251",
@@ -892,7 +984,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 22,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 31
   },
   {
     "wordId": "w252",
@@ -910,258 +1003,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 22,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w253",
-    "malayalamText": "കഠിനമായ",
-    "englishTranslation": "Hard/Difficult",
-    "phonetic": "kadinamaaya",
-    "bucketId": 9,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "ക",
-      "ഠ",
-      "ി",
-      "ന",
-      "മ",
-      "ാ",
-      "യ"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 24,
-    "prerequisites": [
-      "m026",
-      "m064",
-      "m029",
-      "m003",
-      "m007",
-      "m004",
-      "m054"
-    ],
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w254",
-    "malayalamText": "മൃദുവായ",
-    "englishTranslation": "Soft",
-    "phonetic": "mriduvaaya",
-    "bucketId": 9,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "മ",
-      "ൃ",
-      "ദ",
-      "ു",
-      "വ",
-      "ാ",
-      "യ"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 24,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w255",
-    "malayalamText": "വൃത്തിയുള്ള",
-    "englishTranslation": "Clean",
-    "phonetic": "vrithiyulla",
-    "bucketId": 9,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "വ",
-      "ൃ",
-      "ത്ത",
-      "ി",
-      "യ",
-      "ു",
-      "ള്ള"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 25,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w256",
-    "malayalamText": "വൃത്തികെട്ട",
-    "englishTranslation": "Dirty",
-    "phonetic": "vrithiketta",
-    "bucketId": 9,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "വ",
-      "ൃ",
-      "ത്ത",
-      "ി",
-      "ക",
-      "െ",
-      "ട്ട"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 25,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w257",
-    "malayalamText": "ഭാര്യ",
-    "englishTranslation": "Wife",
-    "phonetic": "bhaarya",
-    "bucketId": 10,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "ഭ",
-      "ാ",
-      "ര",
-      "്യ"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 23,
-    "prerequisites": [
-      "m063",
-      "m004",
-      "m028",
-      "m069"
-    ],
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w258",
-    "malayalamText": "ഭർത്താവ്",
-    "englishTranslation": "Husband",
-    "phonetic": "bharthaavu",
-    "bucketId": 10,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "ഭ",
-      "ർ",
-      "ത്ത",
-      "ാ",
-      "വ",
-      "്"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 23,
-    "prerequisites": [
-      "m063",
-      "m011",
-      "m055",
-      "m004",
-      "m002",
-      "m014"
-    ],
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w259",
-    "malayalamText": "മാമൻ",
-    "englishTranslation": "Uncle",
-    "phonetic": "maaman",
-    "bucketId": 10,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "മ",
-      "ാ",
-      "മ",
-      "ൻ"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 23,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w260",
-    "malayalamText": "അമ്മായി",
-    "englishTranslation": "Aunt",
-    "phonetic": "ammaayi",
-    "bucketId": 10,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "അ",
-      "മ്മ",
-      "ാ",
-      "യ",
-      "ി"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 23,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w261",
-    "malayalamText": "അതായത്",
-    "englishTranslation": "That is (i.e.)",
-    "phonetic": "athaayathu",
-    "bucketId": 7,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "അ",
-      "ത",
-      "ാ",
-      "യ",
-      "ത",
-      "്"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 25,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w262",
-    "malayalamText": "എങ്കിൽ",
-    "englishTranslation": "If so",
-    "phonetic": "engil",
-    "bucketId": 7,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "എ",
-      "ങ്ക",
-      "ി",
-      "ൽ"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 25,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w263",
-    "malayalamText": "ആയാലും",
-    "englishTranslation": "Even if",
-    "phonetic": "aayaalum",
-    "bucketId": 7,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "ആ",
-      "യ",
-      "ാ",
-      "ല",
-      "ു",
-      "ം"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 25,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w264",
-    "malayalamText": "പ്രത്യേകിച്ച്",
-    "englishTranslation": "Especially",
-    "phonetic": "prathyekichu",
-    "bucketId": 7,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "പ",
-      "്ര",
-      "ത",
-      "്യ",
-      "േ",
-      "ക",
-      "ി",
-      "ച്ച",
-      "്"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 25,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 32
   },
   {
     "wordId": "w265",
@@ -1185,263 +1028,16 @@
     "unlockCycle": 3,
     "lessonId": 22,
     "prerequisites": [
-      "m050",
-      "m004",
-      "m065",
-      "m004",
-      "m028",
-      "m020",
-      "m054",
-      "m004",
-      "m054",
-      "m029"
+      "m032",
+      "m011",
+      "mc011",
+      "m031",
+      "m026",
+      "m038",
+      "m023"
     ],
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w266",
-    "malayalamText": "പുറമേ",
-    "englishTranslation": "Outside of/Besides",
-    "phonetic": "purame",
-    "bucketId": 6,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "പ",
-      "ു",
-      "റ",
-      "മ",
-      "േ"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 21,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w267",
-    "malayalamText": "അകത്ത്",
-    "englishTranslation": "Inside",
-    "phonetic": "akathu",
-    "bucketId": 5,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "അ",
-      "ക",
-      "ത്ത",
-      "്"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 21,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w268",
-    "malayalamText": "നേരെ",
-    "englishTranslation": "Straight",
-    "phonetic": "nere",
-    "bucketId": 5,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "ന",
-      "േ",
-      "ര",
-      "െ"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 21,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w269",
-    "malayalamText": "വലത്ത്",
-    "englishTranslation": "Right (direction)",
-    "phonetic": "valathu",
-    "bucketId": 5,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "വ",
-      "ല",
-      "ത്ത",
-      "്"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 21,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w270",
-    "malayalamText": "ഇടത്ത്",
-    "englishTranslation": "Left (direction)",
-    "phonetic": "idathu",
-    "bucketId": 5,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "ഇ",
-      "ട",
-      "ത്ത",
-      "്"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 21,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w271",
-    "malayalamText": "മുന്നിൽ",
-    "englishTranslation": "In front",
-    "phonetic": "munnil",
-    "bucketId": 5,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "മ",
-      "ു",
-      "ന്ന",
-      "ി",
-      "ൽ"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 21,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w272",
-    "malayalamText": "പിന്നിൽ",
-    "englishTranslation": "Behind",
-    "phonetic": "pinnil",
-    "bucketId": 5,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "പ",
-      "ി",
-      "ന്ന",
-      "ി",
-      "ൽ"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 21,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w273",
-    "malayalamText": "ചുറ്റും",
-    "englishTranslation": "Around",
-    "phonetic": "chuttum",
-    "bucketId": 5,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "ച",
-      "ു",
-      "റ്റ",
-      "ു",
-      "ം"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 21,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w274",
-    "malayalamText": "ഒപ്പം",
-    "englishTranslation": "Together with",
-    "phonetic": "oppam",
-    "bucketId": 6,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "ഒ",
-      "പ്പ",
-      "ം"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 23,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w275",
-    "malayalamText": "പകരം",
-    "englishTranslation": "Instead of",
-    "phonetic": "pakaram",
-    "bucketId": 6,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "പ",
-      "ക",
-      "ര",
-      "ം"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 23,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w276",
-    "malayalamText": "പോലും",
-    "englishTranslation": "Even",
-    "phonetic": "polum",
-    "bucketId": 7,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "പ",
-      "ോ",
-      "ല",
-      "ു",
-      "ം"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 25,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w277",
-    "malayalamText": "എല്ലാവരും",
-    "englishTranslation": "Everyone",
-    "phonetic": "ellaavarum",
-    "bucketId": 1,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "എ",
-      "ല്ല",
-      "ാ",
-      "വ",
-      "ര",
-      "ു",
-      "ം"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 25,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w278",
-    "malayalamText": "ആരും",
-    "englishTranslation": "No one",
-    "phonetic": "aarum",
-    "bucketId": 1,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "ആ",
-      "ര",
-      "ു",
-      "ം"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 25,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w279",
-    "malayalamText": "ഒന്നും",
-    "englishTranslation": "Nothing",
-    "phonetic": "onnum",
-    "bucketId": 1,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "ഒ",
-      "ന്ന",
-      "ു",
-      "ം"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 25,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 33
   },
   {
     "wordId": "w280",
@@ -1458,58 +1054,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 22,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w281",
-    "malayalamText": "പലതും",
-    "englishTranslation": "Many things",
-    "phonetic": "palathum",
-    "bucketId": 9,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "പ",
-      "ല",
-      "ത",
-      "ു",
-      "ം"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 25,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w282",
-    "malayalamText": "സ്വന്തം",
-    "englishTranslation": "Own",
-    "phonetic": "swantham",
-    "bucketId": 9,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "സ",
-      "്വ",
-      "ന്ത",
-      "ം"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 25,
-    "lessonType": "build"
-  },
-  {
-    "wordId": "w283",
-    "malayalamText": "മറ്റ്",
-    "englishTranslation": "Other",
-    "phonetic": "mattu",
-    "bucketId": 9,
-    "isSuffix": false,
-    "requiredCharacters": [
-      "മ",
-      "റ്റ",
-      "്"
-    ],
-    "unlockCycle": 3,
-    "lessonId": 25,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 34
   },
   {
     "wordId": "w284",
@@ -1526,7 +1072,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 22,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 35
   },
   {
     "wordId": "w285",
@@ -1543,7 +1090,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 22,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 36
   },
   {
     "wordId": "w286",
@@ -1560,7 +1108,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 22,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 37
   },
   {
     "wordId": "w287",
@@ -1579,7 +1128,710 @@
     ],
     "unlockCycle": 3,
     "lessonId": 22,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 38
+  },
+  {
+    "wordId": "tc012",
+    "malayalamText": "ണ്ണ",
+    "englishTranslation": "Conjunct nna",
+    "phonetic": "nna",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ണ്ണ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 23,
+    "lessonType": "trace",
+    "prerequisites": [],
+    "sequence": 1
+  },
+  {
+    "wordId": "tc013",
+    "malayalamText": "ൈ",
+    "englishTranslation": "Vowel sign ai",
+    "phonetic": "ai",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ൈ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 23,
+    "lessonType": "trace",
+    "prerequisites": [],
+    "sequence": 2
+  },
+  {
+    "wordId": "tc014",
+    "malayalamText": "ക്ക",
+    "englishTranslation": "Conjunct kka",
+    "phonetic": "kka",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക്ക"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 23,
+    "lessonType": "trace",
+    "prerequisites": [],
+    "sequence": 3
+  },
+  {
+    "wordId": "mc012",
+    "malayalamText": "ണ്ണ",
+    "englishTranslation": "Conjunct nna",
+    "phonetic": "nna",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ണ്ണ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 23,
+    "lessonType": "match",
+    "prerequisites": [
+      "tc012"
+    ],
+    "sequence": 4
+  },
+  {
+    "wordId": "mc013",
+    "malayalamText": "ൈ",
+    "englishTranslation": "Vowel sign ai",
+    "phonetic": "ai",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ൈ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 23,
+    "lessonType": "match",
+    "prerequisites": [
+      "tc013"
+    ],
+    "sequence": 5
+  },
+  {
+    "wordId": "mc014",
+    "malayalamText": "ക്ക",
+    "englishTranslation": "Conjunct kka",
+    "phonetic": "kka",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക്ക"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 23,
+    "lessonType": "match",
+    "prerequisites": [
+      "tc014"
+    ],
+    "sequence": 6
+  },
+  {
+    "wordId": "w214",
+    "malayalamText": "സഹായിച്ചു",
+    "englishTranslation": "Helped",
+    "phonetic": "sahaayichu",
+    "bucketId": 3,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "സ",
+      "ഹ",
+      "ാ",
+      "യ",
+      "ി",
+      "ച്ച",
+      "ു"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 23,
+    "lessonType": "build",
+    "sequence": 7
+  },
+  {
+    "wordId": "w215",
+    "malayalamText": "തോന്നി",
+    "englishTranslation": "Felt/Seemed",
+    "phonetic": "thonni",
+    "bucketId": 3,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ത",
+      "ോ",
+      "ന്ന",
+      "ി"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 23,
+    "lessonType": "build",
+    "sequence": 8
+  },
+  {
+    "wordId": "w216",
+    "malayalamText": "കണ്ണ്",
+    "englishTranslation": "Eye",
+    "phonetic": "kannu",
+    "bucketId": 11,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ണ്ണ",
+      "്"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 23,
+    "lessonType": "build",
+    "sequence": 9
+  },
+  {
+    "wordId": "w217",
+    "malayalamText": "കൈ",
+    "englishTranslation": "Hand",
+    "phonetic": "kai",
+    "bucketId": 11,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ൈ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 23,
+    "lessonType": "build",
+    "sequence": 10
+  },
+  {
+    "wordId": "w220",
+    "malayalamText": "വായ",
+    "englishTranslation": "Mouth",
+    "phonetic": "vaaya",
+    "bucketId": 11,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "ാ",
+      "യ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 23,
+    "lessonType": "build",
+    "sequence": 11
+  },
+  {
+    "wordId": "w221",
+    "malayalamText": "മുഖം",
+    "englishTranslation": "Face",
+    "phonetic": "mukham",
+    "bucketId": 11,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ു",
+      "ഖ",
+      "ം"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 23,
+    "prerequisites": [
+      "m005",
+      "m033",
+      "m060",
+      "m052"
+    ],
+    "lessonType": "build",
+    "sequence": 12
+  },
+  {
+    "wordId": "w222",
+    "malayalamText": "മുടി",
+    "englishTranslation": "Hair",
+    "phonetic": "mudi",
+    "bucketId": 11,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ു",
+      "ട",
+      "ി"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 23,
+    "lessonType": "build",
+    "sequence": 13
+  },
+  {
+    "wordId": "w223",
+    "malayalamText": "പല്ല്",
+    "englishTranslation": "Tooth",
+    "phonetic": "pallu",
+    "bucketId": 11,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ല്ല",
+      "്"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 23,
+    "lessonType": "build",
+    "sequence": 14
+  },
+  {
+    "wordId": "w234",
+    "malayalamText": "വസ്ത്രം",
+    "englishTranslation": "Clothes",
+    "phonetic": "vasthram",
+    "bucketId": 11,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "സ്ത",
+      "്ര",
+      "ം"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 23,
+    "lessonType": "build",
+    "sequence": 15
+  },
+  {
+    "wordId": "w235",
+    "malayalamText": "കടലാസ്",
+    "englishTranslation": "Paper",
+    "phonetic": "kadalaas",
+    "bucketId": 11,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ട",
+      "ല",
+      "ാ",
+      "സ",
+      "്"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 23,
+    "lessonType": "build",
+    "sequence": 16
+  },
+  {
+    "wordId": "w236",
+    "malayalamText": "പേന",
+    "englishTranslation": "Pen",
+    "phonetic": "pena",
+    "bucketId": 11,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "േ",
+      "ന"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 23,
+    "lessonType": "build",
+    "sequence": 17
+  },
+  {
+    "wordId": "w237",
+    "malayalamText": "പെട്ടി",
+    "englishTranslation": "Box",
+    "phonetic": "petti",
+    "bucketId": 11,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "െ",
+      "ട്ട",
+      "ി"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 23,
+    "lessonType": "build",
+    "sequence": 18
+  },
+  {
+    "wordId": "w238",
+    "malayalamText": "താക്കോൽ",
+    "englishTranslation": "Key",
+    "phonetic": "thaakkol",
+    "bucketId": 11,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ത",
+      "ാ",
+      "ക്ക",
+      "ോ",
+      "ൽ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 23,
+    "lessonType": "build",
+    "sequence": 19
+  },
+  {
+    "wordId": "w239",
+    "malayalamText": "പൂട്ട്",
+    "englishTranslation": "Lock",
+    "phonetic": "poottu",
+    "bucketId": 11,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ൂ",
+      "ട്ട",
+      "്"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 23,
+    "lessonType": "build",
+    "sequence": 20
+  },
+  {
+    "wordId": "w257",
+    "malayalamText": "ഭാര്യ",
+    "englishTranslation": "Wife",
+    "phonetic": "bhaarya",
+    "bucketId": 10,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഭ",
+      "ാ",
+      "ര",
+      "്യ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 23,
+    "prerequisites": [
+      "mc004",
+      "m011",
+      "m031",
+      "mc005"
+    ],
+    "lessonType": "build",
+    "sequence": 21
+  },
+  {
+    "wordId": "w258",
+    "malayalamText": "ഭർത്താവ്",
+    "englishTranslation": "Husband",
+    "phonetic": "bharthaavu",
+    "bucketId": 10,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഭ",
+      "ർ",
+      "ത്ത",
+      "ാ",
+      "വ",
+      "്"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 23,
+    "prerequisites": [
+      "mc004",
+      "mc010",
+      "m036",
+      "m011",
+      "m016",
+      "m003"
+    ],
+    "lessonType": "build",
+    "sequence": 22
+  },
+  {
+    "wordId": "w259",
+    "malayalamText": "മാമൻ",
+    "englishTranslation": "Uncle",
+    "phonetic": "maaman",
+    "bucketId": 10,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ാ",
+      "മ",
+      "ൻ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 23,
+    "lessonType": "build",
+    "sequence": 23
+  },
+  {
+    "wordId": "w260",
+    "malayalamText": "അമ്മായി",
+    "englishTranslation": "Aunt",
+    "phonetic": "ammaayi",
+    "bucketId": 10,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "അ",
+      "മ്മ",
+      "ാ",
+      "യ",
+      "ി"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 23,
+    "lessonType": "build",
+    "sequence": 24
+  },
+  {
+    "wordId": "w274",
+    "malayalamText": "ഒപ്പം",
+    "englishTranslation": "Together with",
+    "phonetic": "oppam",
+    "bucketId": 6,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഒ",
+      "പ്പ",
+      "ം"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 23,
+    "lessonType": "build",
+    "sequence": 25
+  },
+  {
+    "wordId": "w275",
+    "malayalamText": "പകരം",
+    "englishTranslation": "Instead of",
+    "phonetic": "pakaram",
+    "bucketId": 6,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ക",
+      "ര",
+      "ം"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 23,
+    "lessonType": "build",
+    "sequence": 26
+  },
+  {
+    "wordId": "tc015",
+    "malayalamText": "ശ",
+    "englishTranslation": "Consonant sha",
+    "phonetic": "sha",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ശ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 24,
+    "lessonType": "trace",
+    "prerequisites": [],
+    "sequence": 1
+  },
+  {
+    "wordId": "tc016",
+    "malayalamText": "്വ",
+    "englishTranslation": "Conjunct modifier va",
+    "phonetic": "va",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "്വ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 24,
+    "lessonType": "trace",
+    "prerequisites": [],
+    "sequence": 2
+  },
+  {
+    "wordId": "mc015",
+    "malayalamText": "ശ",
+    "englishTranslation": "Consonant sha",
+    "phonetic": "sha",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ശ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 24,
+    "lessonType": "match",
+    "prerequisites": [
+      "tc015"
+    ],
+    "sequence": 3
+  },
+  {
+    "wordId": "mc016",
+    "malayalamText": "്വ",
+    "englishTranslation": "Conjunct modifier va",
+    "phonetic": "va",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "്വ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 24,
+    "lessonType": "match",
+    "prerequisites": [
+      "tc016"
+    ],
+    "sequence": 4
+  },
+  {
+    "wordId": "w211",
+    "malayalamText": "വാങ്ങിച്ചു",
+    "englishTranslation": "Bought",
+    "phonetic": "vaangichu",
+    "bucketId": 3,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "ാ",
+      "ങ്ങ",
+      "ി",
+      "ച്ച",
+      "ു"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 24,
+    "lessonType": "build",
+    "sequence": 5
+  },
+  {
+    "wordId": "w212",
+    "malayalamText": "വിറ്റു",
+    "englishTranslation": "Sold",
+    "phonetic": "vittu",
+    "bucketId": 3,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "ി",
+      "റ്റ",
+      "ു"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 24,
+    "lessonType": "build",
+    "sequence": 6
+  },
+  {
+    "wordId": "w213",
+    "malayalamText": "അയച്ചു",
+    "englishTranslation": "Sent",
+    "phonetic": "ayachu",
+    "bucketId": 3,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "അ",
+      "യ",
+      "ച്ച",
+      "ു"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 24,
+    "lessonType": "build",
+    "sequence": 7
+  },
+  {
+    "wordId": "w224",
+    "malayalamText": "ആകാശം",
+    "englishTranslation": "Sky",
+    "phonetic": "aakaasham",
+    "bucketId": 11,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ആ",
+      "ക",
+      "ാ",
+      "ശ",
+      "ം"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 24,
+    "lessonType": "build",
+    "sequence": 8
+  },
+  {
+    "wordId": "w225",
+    "malayalamText": "ഭൂമി",
+    "englishTranslation": "Earth/Ground",
+    "phonetic": "bhoomi",
+    "bucketId": 11,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഭ",
+      "ൂ",
+      "മ",
+      "ി"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 24,
+    "prerequisites": [
+      "mc004",
+      "m043",
+      "m005",
+      "m023"
+    ],
+    "lessonType": "build",
+    "sequence": 9
+  },
+  {
+    "wordId": "w253",
+    "malayalamText": "കഠിനമായ",
+    "englishTranslation": "Hard/Difficult",
+    "phonetic": "kadinamaaya",
+    "bucketId": 9,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "ഠ",
+      "ി",
+      "ന",
+      "മ",
+      "ാ",
+      "യ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 24,
+    "prerequisites": [
+      "m021",
+      "mc003",
+      "m023",
+      "m010",
+      "m005",
+      "m011",
+      "m038"
+    ],
+    "lessonType": "build",
+    "sequence": 10
+  },
+  {
+    "wordId": "w254",
+    "malayalamText": "മൃദുവായ",
+    "englishTranslation": "Soft",
+    "phonetic": "mriduvaaya",
+    "bucketId": 9,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ൃ",
+      "ദ",
+      "ു",
+      "വ",
+      "ാ",
+      "യ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 24,
+    "lessonType": "build",
+    "sequence": 11
   },
   {
     "wordId": "w288",
@@ -1599,7 +1851,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 24,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 12
   },
   {
     "wordId": "w289",
@@ -1620,7 +1873,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 24,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 13
   },
   {
     "wordId": "w290",
@@ -1640,7 +1894,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 24,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 14
   },
   {
     "wordId": "w291",
@@ -1659,7 +1914,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 24,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 15
   },
   {
     "wordId": "w292",
@@ -1679,7 +1935,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 24,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 16
   },
   {
     "wordId": "w293",
@@ -1702,7 +1959,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 24,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 17
   },
   {
     "wordId": "w294",
@@ -1721,7 +1979,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 24,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 18
   },
   {
     "wordId": "w295",
@@ -1740,7 +1999,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 24,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 19
   },
   {
     "wordId": "w296",
@@ -1761,7 +2021,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 24,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 20
   },
   {
     "wordId": "w297",
@@ -1780,7 +2041,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 24,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 21
   },
   {
     "wordId": "w298",
@@ -1800,7 +2062,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 24,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 22
   },
   {
     "wordId": "w299",
@@ -1819,7 +2082,8 @@
     ],
     "unlockCycle": 3,
     "lessonId": 24,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 23
   },
   {
     "wordId": "w300",
@@ -1839,6 +2103,418 @@
     ],
     "unlockCycle": 3,
     "lessonId": 24,
-    "lessonType": "build"
+    "lessonType": "build",
+    "sequence": 24
+  },
+  {
+    "wordId": "tc017",
+    "malayalamText": "ങ്ക",
+    "englishTranslation": "Conjunct nka",
+    "phonetic": "nka",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ങ്ക"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 25,
+    "lessonType": "trace",
+    "prerequisites": [],
+    "sequence": 1
+  },
+  {
+    "wordId": "mc017",
+    "malayalamText": "ങ്ക",
+    "englishTranslation": "Conjunct nka",
+    "phonetic": "nka",
+    "bucketId": 0,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ങ്ക"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 25,
+    "lessonType": "match",
+    "prerequisites": [
+      "tc017"
+    ],
+    "sequence": 2
+  },
+  {
+    "wordId": "w244",
+    "malayalamText": "കറുത്ത",
+    "englishTranslation": "Black",
+    "phonetic": "karutha",
+    "bucketId": 9,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ക",
+      "റ",
+      "ു",
+      "ത്ത"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 25,
+    "lessonType": "build",
+    "sequence": 3
+  },
+  {
+    "wordId": "w245",
+    "malayalamText": "വെളുത്ത",
+    "englishTranslation": "White",
+    "phonetic": "velutha",
+    "bucketId": 9,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "െ",
+      "ള",
+      "ു",
+      "ത്ത"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 25,
+    "lessonType": "build",
+    "sequence": 4
+  },
+  {
+    "wordId": "w246",
+    "malayalamText": "ചുവന്ന",
+    "englishTranslation": "Red",
+    "phonetic": "chuvanna",
+    "bucketId": 9,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ച",
+      "ു",
+      "വ",
+      "ന്ന"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 25,
+    "lessonType": "build",
+    "sequence": 5
+  },
+  {
+    "wordId": "w247",
+    "malayalamText": "പച്ച",
+    "englishTranslation": "Green",
+    "phonetic": "pacha",
+    "bucketId": 9,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ച്ച"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 25,
+    "lessonType": "build",
+    "sequence": 6
+  },
+  {
+    "wordId": "w248",
+    "malayalamText": "നീല",
+    "englishTranslation": "Blue",
+    "phonetic": "neela",
+    "bucketId": 9,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ന",
+      "ീ",
+      "ല"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 25,
+    "lessonType": "build",
+    "sequence": 7
+  },
+  {
+    "wordId": "w249",
+    "malayalamText": "മഞ്ഞ",
+    "englishTranslation": "Yellow",
+    "phonetic": "manja",
+    "bucketId": 9,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "ഞ്ഞ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 25,
+    "lessonType": "build",
+    "sequence": 8
+  },
+  {
+    "wordId": "w250",
+    "malayalamText": "നീളമുള്ള",
+    "englishTranslation": "Long",
+    "phonetic": "neelamulla",
+    "bucketId": 9,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ന",
+      "ീ",
+      "ള",
+      "മ",
+      "ു",
+      "ള്ള"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 25,
+    "lessonType": "build",
+    "sequence": 9
+  },
+  {
+    "wordId": "w255",
+    "malayalamText": "വൃത്തിയുള്ള",
+    "englishTranslation": "Clean",
+    "phonetic": "vrithiyulla",
+    "bucketId": 9,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "ൃ",
+      "ത്ത",
+      "ി",
+      "യ",
+      "ു",
+      "ള്ള"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 25,
+    "lessonType": "build",
+    "sequence": 10
+  },
+  {
+    "wordId": "w256",
+    "malayalamText": "വൃത്തികെട്ട",
+    "englishTranslation": "Dirty",
+    "phonetic": "vrithiketta",
+    "bucketId": 9,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "വ",
+      "ൃ",
+      "ത്ത",
+      "ി",
+      "ക",
+      "െ",
+      "ട്ട"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 25,
+    "lessonType": "build",
+    "sequence": 11
+  },
+  {
+    "wordId": "w261",
+    "malayalamText": "അതായത്",
+    "englishTranslation": "That is (i.e.)",
+    "phonetic": "athaayathu",
+    "bucketId": 7,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "അ",
+      "ത",
+      "ാ",
+      "യ",
+      "ത",
+      "്"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 25,
+    "lessonType": "build",
+    "sequence": 12
+  },
+  {
+    "wordId": "w262",
+    "malayalamText": "എങ്കിൽ",
+    "englishTranslation": "If so",
+    "phonetic": "engil",
+    "bucketId": 7,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "എ",
+      "ങ്ക",
+      "ി",
+      "ൽ"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 25,
+    "lessonType": "build",
+    "sequence": 13
+  },
+  {
+    "wordId": "w263",
+    "malayalamText": "ആയാലും",
+    "englishTranslation": "Even if",
+    "phonetic": "aayaalum",
+    "bucketId": 7,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ആ",
+      "യ",
+      "ാ",
+      "ല",
+      "ു",
+      "ം"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 25,
+    "lessonType": "build",
+    "sequence": 14
+  },
+  {
+    "wordId": "w264",
+    "malayalamText": "പ്രത്യേകിച്ച്",
+    "englishTranslation": "Especially",
+    "phonetic": "prathyekichu",
+    "bucketId": 7,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "്ര",
+      "ത",
+      "്യ",
+      "േ",
+      "ക",
+      "ി",
+      "ച്ച",
+      "്"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 25,
+    "lessonType": "build",
+    "sequence": 15
+  },
+  {
+    "wordId": "w276",
+    "malayalamText": "പോലും",
+    "englishTranslation": "Even",
+    "phonetic": "polum",
+    "bucketId": 7,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ോ",
+      "ല",
+      "ു",
+      "ം"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 25,
+    "lessonType": "build",
+    "sequence": 16
+  },
+  {
+    "wordId": "w277",
+    "malayalamText": "എല്ലാവരും",
+    "englishTranslation": "Everyone",
+    "phonetic": "ellaavarum",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "എ",
+      "ല്ല",
+      "ാ",
+      "വ",
+      "ര",
+      "ു",
+      "ം"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 25,
+    "lessonType": "build",
+    "sequence": 17
+  },
+  {
+    "wordId": "w278",
+    "malayalamText": "ആരും",
+    "englishTranslation": "No one",
+    "phonetic": "aarum",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ആ",
+      "ര",
+      "ു",
+      "ം"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 25,
+    "lessonType": "build",
+    "sequence": 18
+  },
+  {
+    "wordId": "w279",
+    "malayalamText": "ഒന്നും",
+    "englishTranslation": "Nothing",
+    "phonetic": "onnum",
+    "bucketId": 1,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "ഒ",
+      "ന്ന",
+      "ു",
+      "ം"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 25,
+    "lessonType": "build",
+    "sequence": 19
+  },
+  {
+    "wordId": "w281",
+    "malayalamText": "പലതും",
+    "englishTranslation": "Many things",
+    "phonetic": "palathum",
+    "bucketId": 9,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "പ",
+      "ല",
+      "ത",
+      "ു",
+      "ം"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 25,
+    "lessonType": "build",
+    "sequence": 20
+  },
+  {
+    "wordId": "w282",
+    "malayalamText": "സ്വന്തം",
+    "englishTranslation": "Own",
+    "phonetic": "swantham",
+    "bucketId": 9,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "സ",
+      "്വ",
+      "ന്ത",
+      "ം"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 25,
+    "lessonType": "build",
+    "sequence": 21
+  },
+  {
+    "wordId": "w283",
+    "malayalamText": "മറ്റ്",
+    "englishTranslation": "Other",
+    "phonetic": "mattu",
+    "bucketId": 9,
+    "isSuffix": false,
+    "requiredCharacters": [
+      "മ",
+      "റ്റ",
+      "്"
+    ],
+    "unlockCycle": 3,
+    "lessonId": 25,
+    "lessonType": "build",
+    "sequence": 22
   }
 ]

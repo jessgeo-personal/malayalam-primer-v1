@@ -53,10 +53,24 @@ const saveAccount = (acc) => {
   }
 };
 
+const clearAuthStorage = () => {
+  localStorage.removeItem('mp_token');
+  localStorage.removeItem('token');
+  localStorage.removeItem('mp_auth_token');
+  localStorage.removeItem('auth_token');
+  localStorage.removeItem('mp_account');
+  localStorage.removeItem('account');
+  localStorage.removeItem('mp_active_profile_id');
+  localStorage.removeItem('active_profile_id');
+  localStorage.removeItem('mp_userId');
+  localStorage.removeItem('mp_prev_userId');
+};
+
 export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(getStoredToken);
-  const [account, setAccount] = useState(getStoredAccount);
+  const [account, setAccount] = useState(() => (getStoredToken() ? getStoredAccount() : null));
   const [activeProfile, setActiveProfile] = useState(() => {
+    if (!getStoredToken()) return null;
     const acc = getStoredAccount();
     const storedId = getStoredProfileId();
     if (acc && acc.profiles && acc.profiles.length > 0) {
@@ -73,6 +87,7 @@ export const AuthProvider = ({ children }) => {
   const [error, setError] = useState(null);
 
   const isAuthenticated = Boolean(token && account);
+  const profiles = isAuthenticated && Array.isArray(account?.profiles) ? account.profiles : [];
 
   const openAuthModal = () => {
     setError(null);
@@ -100,8 +115,11 @@ export const AuthProvider = ({ children }) => {
       console.error(`[AuthContext] ${method} ${url} failed with status ${res.status}:`, data);
       if (res.status === 401 && !url.includes('/request-otp') && !url.includes('/verify-otp')) {
         // Stale or invalid credentials: clear stale state and prompt re-auth gracefully
-        saveToken(null);
+        clearAuthStorage();
         setToken(null);
+        setAccount(null);
+        setActiveProfile(null);
+        window.dispatchEvent(new CustomEvent('mp-logout'));
         setIsAuthModalOpen(true);
       }
       throw new Error(data.error || data.message || `Request failed (${res.status}) on ${method} ${url}`);
@@ -185,11 +203,28 @@ export const AuthProvider = ({ children }) => {
         }
       });
       const data = await parseJsonResponse(res, method, url);
+      if (!getAuthToken()) return data;
       if (data.profiles) {
         setAccount(prev => {
-          const updated = prev ? { ...prev, profiles: data.profiles } : { profiles: data.profiles };
+          const updated = prev
+            ? { ...prev, ...(data.email ? { email: data.email } : {}), profiles: data.profiles }
+            : { ...(data.email ? { email: data.email } : {}), profiles: data.profiles };
           saveAccount(updated);
           return updated;
+        });
+        setActiveProfile(prev => {
+          const storedId = getStoredProfileId();
+          if (prev) {
+            const refreshed = data.profiles.find(p => p.profileId === prev.profileId);
+            if (refreshed) return refreshed;
+          }
+          if (storedId) {
+            const found = data.profiles.find(p => p.profileId === storedId);
+            if (found) return found;
+          }
+          const fallback = data.profiles[0] || null;
+          if (fallback) saveActiveProfileId(fallback.profileId);
+          return fallback;
         });
       }
       return data;
@@ -346,14 +381,22 @@ export const AuthProvider = ({ children }) => {
     setAccount(null);
     setActiveProfile(null);
     setError(null);
-    saveToken(null);
-    saveActiveProfileId(null);
-    saveAccount(null);
+    clearAuthStorage();
+    window.dispatchEvent(new CustomEvent('mp-logout'));
   };
+
+  useEffect(() => {
+    if (getAuthToken()) {
+      fetchProfiles();
+    } else {
+      clearAuthStorage();
+    }
+  }, []);
 
   const value = {
     token,
     account,
+    profiles,
     activeProfile,
     isAuthenticated,
     isAuthModalOpen,
@@ -384,6 +427,7 @@ export const useAuth = () => {
     return {
       token: null,
       account: null,
+      profiles: [],
       activeProfile: null,
       isAuthenticated: false,
       loading: false,

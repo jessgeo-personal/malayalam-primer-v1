@@ -4,7 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 const AVATARS = ['star', 'rocket', 'sun', 'flower'];
 
 const ProfileSelector = ({ onClose }) => {
-  const { account, activeProfile, switchProfile, createProfile, resetProfile, updateProfileName, loading } = useAuth();
+  const { isAuthenticated, account, profiles: ctxProfiles, activeProfile, switchProfile, createProfile, resetProfile, updateProfileName, loading } = useAuth();
   const [newProfileName, setNewProfileName] = useState('');
   const [selectedAvatar, setSelectedAvatar] = useState('rocket');
   const [actionError, setActionError] = useState(null);
@@ -12,7 +12,7 @@ const ProfileSelector = ({ onClose }) => {
   const [editingName, setEditingName] = useState('');
   const [isUpdatingName, setIsUpdatingName] = useState(false);
 
-  const profiles = account?.profiles || [];
+  const profiles = isAuthenticated ? (ctxProfiles || account?.profiles || []) : [];
   const isCeilingReached = profiles.length >= 3;
 
   const handleSwitch = async (profileId) => {
@@ -90,7 +90,7 @@ const ProfileSelector = ({ onClose }) => {
     }
   };
 
-  if (!account) {
+  if (!isAuthenticated || !account || profiles.length === 0) {
     return null;
   }
 

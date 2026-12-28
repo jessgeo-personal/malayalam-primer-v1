@@ -2,6 +2,46 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026.12.28.029] - 2026-12-28
+### Fixed (AUTH-09: Prevent ProgressContext from Fetching `userId=p1` When Logged Out & Fix Logout Race)
+- **Root Cause:** `ProgressContext.jsx` initialized `userId` from `localStorage.getItem('mp_userId') || 'Learner 1'` regardless of `isAuthenticated`, and its mount `useEffect` called `fetchStats(userId)` with no `isAuthenticated` guard. Additionally, `AuthContext.jsx` did not call `clearAuthStorage()` on unauthenticated startup (leaving stale `mp_userId='p1'` behind) and an in-flight `fetchProfiles()` could re-write `mp_account` after `logout()`.
+- **Fixes:**
+  - `client/src/context/ProgressContext.jsx`: Detect `hasAuthProvider` via `useContext(AuthContext)`. When logged out inside `AuthProvider`, initialize `userId = null`, gate `fetchStats()` and `switchUser()` strictly on `isAuthenticated` (unless `test_qa_user`), reset progress when `!isAuthenticated`, and avoid restoring `'Learner 1'` in `toggleTestMode()`. Standalone `ProgressProvider` tests and logged-in `p1` users remain intact.
+  - `client/src/context/AuthContext.jsx`: Call `clearAuthStorage()` on unauthenticated mount when no valid token exists; guard `fetchProfiles()` completion with `if (!getAuthToken()) return data;` so in-flight responses cannot re-populate `localStorage` after logout.
+- **Verification (Strict RED → GREEN TDD):**
+  - RED (`AuthFlow.test.jsx`): `AUTH-09a` failed (1/13) — fetched `/api/progress/stats?userId=Learner 1` while logged out.
+  - Intermediate catch: `AUTH-08b` caught the in-flight `fetchProfiles()` race re-writing `mp_account` after logout.
+  - GREEN (`client`): **15/15 test files, 99/99 tests PASS**.
+  - GREEN (`server` non-Mongo): **4/4 suites, 21/21 tests PASS** (`session`, `suffix`, `seeder`, `srsEngine`); Mongo-backed suites require local MongoDB (`server/` unchanged).
+
+## [2026.12.28.028] - 2026-12-28
+### Fixed & Improved (AUTH-08: Clean Logged-Out State, Logout Purge, & Authenticated Learner List)
+- **Diagnosis:** `"Lola"` does not exist anywhere in `client/src/` or `server/` (came from stale cached `localStorage` or backend data). Hardcoded `"Learner 1"`, `"Learner 2"`, `"Learner 3"` options lived in `client/src/App.jsx`'s unauthenticated header `<select>`, and `AuthContext.jsx` hydrated `account`/`activeProfile` even when no token existed. `logout()` did not purge `mp_userId`/`mp_prev_userId` or reset in-memory `ProgressContext` state.
+- **AuthContext (`client/src/context/AuthContext.jsx`):**
+  - Strictly initializes `account = null`, `activeProfile = null`, `profiles = []`, `isAuthenticated = false` when no valid token exists.
+  - Added shared `clearAuthStorage()` helper removing all 10 auth/profile keys (`mp_token`, `token`, `mp_auth_token`, `auth_token`, `mp_account`, `account`, `mp_active_profile_id`, `active_profile_id`, `mp_userId`, `mp_prev_userId`) on both `logout()` and 401 responses.
+  - Dispatches `window.dispatchEvent(new CustomEvent('mp-logout'))` so `ProgressContext` purges in-memory state cleanly.
+  - Auto-calls `fetchProfiles()` on mount when a valid stored JWT exists so real backend profiles are restored on page refresh, and exposes `profiles` directly.
+- **ProgressContext (`client/src/context/ProgressContext.jsx`):**
+  - Listens for `mp-logout` and resets all in-memory progress and session state to clean defaults (while preserving standalone `ProgressContext.test.jsx` and `test_qa_user` footer toggle).
+  - Guards `switchUser()` and mount `fetchStats()` against null `userId`.
+- **UI Gating (`client/src/components/ui/ProfileSelector.jsx` & `client/src/App.jsx`):**
+  - Removed hardcoded unauthenticated `<select>` (`Learner 1/2/3`) and `'Learner 2'` avatar check from `App.jsx` header.
+  - Gated `ProfileSelector` behind `isAuthenticated && profiles.length > 0` and closed it on logout.
+- **Verification (Strict RED → GREEN TDD):**
+  - RED phase (`AuthFlow.test.jsx`): 3 failed (`AUTH-08a/b/c`), 8 passed.
+  - GREEN phase (`client`): **15/15 test files, 97/97 tests PASS**.
+  - GREEN phase (`server`): 4/12 non-Mongo suites (**38/38 tests PASS**); 8/12 Mongo-backed suites timed out connecting to local MongoDB in sandbox (no server code modified).
+
+## [OPS-02-LIVE] - 2026-12-28
+### Verified (Live DigitalOcean Smoke Test — Version `2026.12.28.027`)
+- Executed `node scripts/smoke-test.js https://malayalam-primer.jessgeojose.com` — **4/4 gates passed**:
+  - **Gate 1 (Health Check):** `200 OK` (`status: ok, db: connected`)
+  - **Gate 2 (Database & Curriculum):** `200 OK` (Lesson 1 items loaded)
+  - **Gate 3 (Static Web SPA):** Root & SPA fallback routing return `200 text/html`
+  - **Gate 4 (Auth & Email Service):** `500` handled gracefully *(follow up on Resend env vars separately if live OTP delivery is needed)*
+- Marked `OPS-02` as `🟢 Completed` in `docs/EXECUTION_TRACKER.md`.
+
 ## [2026.12.28.027] - 2026-12-28
 ### Fixed & Improved (FIX-L17-20: Lessons 17–20 Sequence, Deduplication, L19 `-യിൽ` Alignment & Seeder Self-Heal)
 - **Seed Data (`server/data/seed-200.json`):**

@@ -501,6 +501,350 @@ describe('Frontend Auth Flow Integration (AUTH-04)', () => {
       expect(screen.getByTestId('profile-card-p1')).toHaveTextContent('Aarav');
     });
   });
+
+  it('AUTH-08a: Empty localStorage (and orphaned account without token) renders clean logged-out state with no Lola or Learner 1/2/3', async () => {
+    const AppModule = (await import('../App')).default;
+    const { ProgressProvider } = await import('../context/ProgressContext');
+
+    // Scenario 1: completely empty localStorage
+    localStorage.clear();
+    const { unmount } = render(
+      <AuthProvider>
+        <ProgressProvider>
+          <AppModule />
+        </ProgressProvider>
+      </AuthProvider>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByTestId('login-trigger')).toBeInTheDocument();
+    });
+
+    expect(screen.queryByText(/Lola/i)).not.toBeInTheDocument();
+    expect(screen.queryByText('Learner 1')).not.toBeInTheDocument();
+    expect(screen.queryByText('Learner 2')).not.toBeInTheDocument();
+    expect(screen.queryByText('Learner 3')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('profile-card-p1')).not.toBeInTheDocument();
+    unmount();
+
+    // Scenario 2: orphaned mp_account containing "Lola" with no valid token
+    localStorage.setItem('mp_account', JSON.stringify({
+      email: 'old@example.com',
+      profiles: [{ profileId: 'p1', name: 'Lola', avatar: 'star', isDefault: true }]
+    }));
+    localStorage.setItem('mp_active_profile_id', 'p1');
+
+    render(
+      <AuthProvider>
+        <ProgressProvider>
+          <AppModule />
+        </ProgressProvider>
+      </AuthProvider>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByTestId('login-trigger')).toBeInTheDocument();
+    });
+
+    expect(screen.queryByText(/Lola/i)).not.toBeInTheDocument();
+    expect(screen.queryByText('Learner 1')).not.toBeInTheDocument();
+    expect(screen.queryByText('Learner 2')).not.toBeInTheDocument();
+    expect(screen.queryByText('Learner 3')).not.toBeInTheDocument();
+  });
+
+  it('AUTH-08b: Clicking Logout clears all auth/profile localStorage keys, removes learner cards, and returns to clean sign-in state', async () => {
+    const AppModule = (await import('../App')).default;
+    const { ProgressProvider } = await import('../context/ProgressContext');
+
+    localStorage.setItem('mp_token', 'valid_jwt_logout_test');
+    localStorage.setItem('token', 'valid_jwt_logout_test');
+    localStorage.setItem('mp_auth_token', 'valid_jwt_logout_test');
+    localStorage.setItem('auth_token', 'valid_jwt_logout_test');
+    localStorage.setItem('mp_account', JSON.stringify({
+      email: 'parent@example.com',
+      profiles: [
+        { profileId: 'p1', name: 'Aarav', avatar: 'star', isDefault: true },
+        { profileId: 'p2', name: 'Diya', avatar: 'rocket', isDefault: false }
+      ]
+    }));
+    localStorage.setItem('account', JSON.stringify({
+      email: 'parent@example.com',
+      profiles: [
+        { profileId: 'p1', name: 'Aarav', avatar: 'star', isDefault: true },
+        { profileId: 'p2', name: 'Diya', avatar: 'rocket', isDefault: false }
+      ]
+    }));
+    localStorage.setItem('mp_active_profile_id', 'p1');
+    localStorage.setItem('active_profile_id', 'p1');
+    localStorage.setItem('mp_userId', 'p1');
+    localStorage.setItem('mp_prev_userId', 'p1');
+
+    render(
+      <AuthProvider>
+        <ProgressProvider>
+          <AppModule />
+        </ProgressProvider>
+      </AuthProvider>
+    );
+
+    // Wait for logged-in header
+    const logoutBtn = await screen.findByTitle('Log out');
+    expect(logoutBtn).toBeInTheDocument();
+
+    // Click Logout
+    fireEvent.click(logoutBtn);
+
+    await waitFor(() => {
+      expect(screen.getByTestId('login-trigger')).toBeInTheDocument();
+    });
+
+    // All auth/profile keys must be purged from localStorage
+    expect(localStorage.getItem('mp_token')).toBeNull();
+    expect(localStorage.getItem('token')).toBeNull();
+    expect(localStorage.getItem('mp_auth_token')).toBeNull();
+    expect(localStorage.getItem('auth_token')).toBeNull();
+    expect(localStorage.getItem('mp_account')).toBeNull();
+    expect(localStorage.getItem('account')).toBeNull();
+    expect(localStorage.getItem('mp_active_profile_id')).toBeNull();
+    expect(localStorage.getItem('active_profile_id')).toBeNull();
+    expect(localStorage.getItem('mp_userId')).toBeNull();
+    expect(localStorage.getItem('mp_prev_userId')).toBeNull();
+
+    // No remnant Learner 1/2/3 or profile cards
+    expect(screen.queryByText('Learner 1')).not.toBeInTheDocument();
+    expect(screen.queryByText('Learner 2')).not.toBeInTheDocument();
+    expect(screen.queryByText('Learner 3')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('profile-card-p1')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('profile-card-p2')).not.toBeInTheDocument();
+  });
+
+  it('AUTH-08c: Starting with a valid existing token restores real backend profiles on refresh', async () => {
+    const AppModule = (await import('../App')).default;
+    const { ProgressProvider } = await import('../context/ProgressContext');
+
+    const originalFetch = global.fetch;
+    global.fetch = vi.fn(async (url, options = {}) => {
+      const urlStr = typeof url === 'string' ? url : url.toString();
+      const method = options.method || 'GET';
+
+      if (urlStr.endsWith('/api/auth/profiles') && method === 'GET') {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            profiles: [
+              { profileId: 'p1', name: 'Aarav', avatar: 'star', isDefault: true },
+              { profileId: 'p2', name: 'Diya', avatar: 'rocket', isDefault: false }
+            ]
+          })
+        };
+      }
+
+      if (urlStr.includes('/api/progress/stats')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            masteredCharacters: [],
+            score: 100,
+            needsRevision: false,
+            currentLesson: 2,
+            lessonHistory: [],
+            currentCycle: 1,
+            cycleProgress: 10
+          })
+        };
+      }
+
+      return originalFetch(url, options);
+    });
+
+    // Existing valid token in localStorage (even without cached mp_account)
+    localStorage.setItem('mp_token', 'existing_valid_jwt_999');
+
+    render(
+      <AuthProvider>
+        <ProgressProvider>
+          <AppModule />
+        </ProgressProvider>
+      </AuthProvider>
+    );
+
+    await waitFor(() => {
+      expect(
+        global.fetch.mock.calls.some(c => typeof c[0] === 'string' && c[0].endsWith('/api/auth/profiles'))
+      ).toBe(true);
+    });
+
+    // Restored real profile appears in authenticated header
+    await waitFor(() => {
+      expect(screen.getByTitle('Manage Learner Profiles')).toHaveTextContent('Aarav');
+    });
+
+    // Opening ProfileSelector shows the real backend profiles
+    fireEvent.click(screen.getByTitle('Manage Learner Profiles'));
+    await waitFor(() => {
+      expect(screen.getByTestId('profile-card-p1')).toHaveTextContent('Aarav');
+      expect(screen.getByTestId('profile-card-p2')).toHaveTextContent('Diya');
+    });
+  });
+
+  it('AUTH-09a: Logged-out mount (empty localStorage OR stale mp_userId=p1) does NOT call /api/progress/stats and keeps clean defaults', async () => {
+    const AppModule = (await import('../App')).default;
+    const { ProgressProvider, useProgress } = await import('../context/ProgressContext');
+
+    const ProgressProbe = () => {
+      const { userId, lessonHistory, currentLesson, currentCycle } = useProgress();
+      return (
+        <div>
+          <span data-testid="probe-user-id">{userId === null ? 'null' : userId}</span>
+          <span data-testid="probe-lesson-history-len">{lessonHistory.length}</span>
+          <span data-testid="probe-current-lesson">{currentLesson}</span>
+          <span data-testid="probe-current-cycle">{currentCycle}</span>
+        </div>
+      );
+    };
+
+    const statsCalls = [];
+    const originalFetch = global.fetch;
+    global.fetch = vi.fn(async (url, options = {}) => {
+      const urlStr = typeof url === 'string' ? url : url.toString();
+      if (urlStr.includes('/api/progress/stats')) {
+        statsCalls.push(urlStr);
+      }
+      return originalFetch(url, options);
+    });
+
+    // Case 1: completely empty localStorage
+    localStorage.clear();
+    const { unmount } = render(
+      <AuthProvider>
+        <ProgressProvider>
+          <ProgressProbe />
+          <AppModule />
+        </ProgressProvider>
+      </AuthProvider>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByTestId('login-trigger')).toBeInTheDocument();
+    });
+
+    expect(statsCalls).toEqual([]);
+    expect(screen.getByTestId('probe-user-id').textContent).toBe('null');
+    expect(screen.getByTestId('probe-lesson-history-len').textContent).toBe('0');
+    expect(screen.getByTestId('probe-current-lesson').textContent).toBe('1');
+    expect(screen.getByTestId('probe-current-cycle').textContent).toBe('1');
+    unmount();
+
+    // Case 2: stale mp_userId='p1' with NO valid token
+    statsCalls.length = 0;
+    localStorage.clear();
+    localStorage.setItem('mp_userId', 'p1');
+    localStorage.setItem('mp_active_profile_id', 'p1');
+
+    render(
+      <AuthProvider>
+        <ProgressProvider>
+          <ProgressProbe />
+          <AppModule />
+        </ProgressProvider>
+      </AuthProvider>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByTestId('login-trigger')).toBeInTheDocument();
+    });
+
+    expect(statsCalls).toEqual([]);
+    expect(localStorage.getItem('mp_userId')).toBeNull();
+    expect(localStorage.getItem('mp_active_profile_id')).toBeNull();
+    expect(screen.getByTestId('probe-user-id').textContent).toBe('null');
+    expect(screen.getByTestId('probe-lesson-history-len').textContent).toBe('0');
+    expect(screen.getByTestId('probe-current-lesson').textContent).toBe('1');
+  });
+
+  it('AUTH-09b: Authenticated user with activeProfile p1 DOES call /api/progress/stats?userId=p1 and preserves 13 completed lessons', async () => {
+    const AppModule = (await import('../App')).default;
+    const { ProgressProvider, useProgress } = await import('../context/ProgressContext');
+
+    const ProgressProbe = () => {
+      const { userId, lessonHistory, currentLesson } = useProgress();
+      return (
+        <div>
+          <span data-testid="probe-auth-user-id">{userId || 'null'}</span>
+          <span data-testid="probe-auth-history-len">{lessonHistory.length}</span>
+          <span data-testid="probe-auth-current-lesson">{currentLesson}</span>
+        </div>
+      );
+    };
+
+    const thirteenLessons = Array.from({ length: 13 }, (_, i) => ({
+      lessonId: i + 1,
+      stars: 3,
+      completedAt: '2026-12-01T00:00:00.000Z'
+    }));
+
+    const originalFetch = global.fetch;
+    global.fetch = vi.fn(async (url, options = {}) => {
+      const urlStr = typeof url === 'string' ? url : url.toString();
+      if (urlStr.includes('/api/progress/stats?userId=p1')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            masteredCharacters: ['അ', 'ആ'],
+            score: 1300,
+            needsRevision: false,
+            currentLesson: 14,
+            lessonHistory: thirteenLessons,
+            currentCycle: 1,
+            cycleProgress: 92
+          })
+        };
+      }
+      if (urlStr.endsWith('/api/auth/profiles')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            profiles: [{ profileId: 'p1', name: 'Aarav', avatar: 'star', isDefault: true }]
+          })
+        };
+      }
+      return originalFetch(url, options);
+    });
+
+    localStorage.setItem('mp_token', 'valid_jwt_auth09');
+    localStorage.setItem('mp_account', JSON.stringify({
+      email: 'parent@example.com',
+      profiles: [{ profileId: 'p1', name: 'Aarav', avatar: 'star', isDefault: true }]
+    }));
+    localStorage.setItem('mp_active_profile_id', 'p1');
+
+    render(
+      <AuthProvider>
+        <ProgressProvider>
+          <ProgressProbe />
+          <AppModule />
+        </ProgressProvider>
+      </AuthProvider>
+    );
+
+    await waitFor(() => {
+      expect(
+        global.fetch.mock.calls.some(
+          c => typeof c[0] === 'string' && c[0].includes('/api/progress/stats?userId=p1')
+        )
+      ).toBe(true);
+    });
+
+    await waitFor(() => {
+      expect(screen.getByTestId('probe-auth-user-id').textContent).toBe('p1');
+      expect(screen.getByTestId('probe-auth-history-len').textContent).toBe('13');
+      expect(screen.getByTestId('probe-auth-current-lesson').textContent).toBe('14');
+    });
+  });
 });
 
 

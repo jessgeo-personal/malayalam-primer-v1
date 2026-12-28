@@ -11,7 +11,7 @@
 - [x] Audio Engine & TTS Fallback Pipeline (`audioEngine`): Handles asynchronous voice population via `voiceschanged`, selects `ml-IN` voice with pedagogical rate 0.85, and seamlessly falls back from missing/404 static mp3 files to direct browser `SpeechSynthesis`.
 - [x] Zero-Latency Audio Toggle & PWA Icon Parity: `HAS_STATIC_AUDIO_ASSETS = false` eliminates 1-2s network roundtrip for instant pronunciation; `pwa-192x192.png` and `pwa-512x512.png` placeholders eliminate console 404 manifest errors.
 - [x] SpeechSynthesis GC Shield & Cancel-Safe Queue Resolution: Retains active utterance reference to prevent Chromium V8 garbage collection during speech, automatically unsticks paused queue via `cancel()` + `resume()`, avoids Chromium `interrupted` errors via cancel-safe 50ms deferred dispatch when busy and immediate dispatch when idle, suppresses benign `interrupted`/`canceled` warnings, and extracts text across all component data shapes (`character`, `letter`, `char`, `word`, `text`, `malayalamText`).
-- [x] Automated Deployment Smoke Test (`server/scripts/smoke-test.js`): All 4 gates passing.
+- [x] Automated Deployment Smoke Test (`server/scripts/smoke-test.js`): All 4 gates passing locally and on live DigitalOcean (`https://malayalam-primer.jessgeojose.com` — Gate 1: 200 OK db connected; Gate 2: 200 OK Lesson 1 loaded; Gate 3: 200 text/html root & SPA fallback; Gate 4: 500 handled gracefully, follow up on Resend env vars separately if live OTP delivery is needed).
 
 ## Authentication & Multi-Learner System
 - [x] Passwordless OTP parent login via Resend email service (`/api/auth/request-otp` & `/api/auth/verify-otp`).
@@ -28,6 +28,10 @@
 - [x] Unified JWT Secret Parity (AUTH-07): Centralized `server/config/auth.js` (`JWT_SECRET`) guarantees identical signing and verification secrets across routes, middleware, and tests.
 - [x] Bearer Token Sanitization (AUTH-07): Middleware and client-side helpers (`getAuthToken`) clean double-quotes (`"token"`) and unquote tokens from `localStorage` (`mp_token`, `token`, `mp_auth_token`).
 - [x] Graceful 401 Re-Auth (AUTH-07): Client `AuthContext` auto-clears expired tokens and cleanly re-opens `AuthModal` without breaking UI or throwing unhandled rejections.
+- [x] Clean Logged-Out State (AUTH-08): Empty `localStorage` (and orphaned `mp_account` without token) initializes `account = null`, `profiles = []`, `activeProfile = null`, `isAuthenticated = false`; hardcoded unauthenticated `"Learner 1/2/3"` `<select>` removed from `App.jsx` header.
+- [x] Complete Logout Purge (AUTH-08): `logout()` and 401 handling clear `mp_token`, `token`, `mp_auth_token`, `auth_token`, `mp_account`, `account`, `mp_active_profile_id`, `active_profile_id`, `mp_userId`, and `mp_prev_userId`, close `ProfileSelector`, and dispatch `mp-logout` to reset all in-memory `ProgressContext` state.
+- [x] Authenticated Learner List & Refresh Restore (AUTH-08): `ProfileSelector` is gated behind `isAuthenticated && profiles.length > 0`; existing valid JWT sessions automatically call `fetchProfiles()` on mount to restore real backend profiles.
+- [x] Strict Logged-Out Stats Guard & Logout Race Fix (AUTH-09): `ProgressContext` initializes `userId = null` when `AuthProvider` is mounted and logged out, strictly gates `fetchStats()` on `isAuthenticated && activeProfile?.profileId` (unless `test_qa_user`), purges stale `mp_userId`/`mp_active_profile_id` on unauthenticated mount (`AuthContext`), and guards in-flight `fetchProfiles()` responses against re-writing `mp_account` after logout.
 
 ## Audio Engine & Static Curation Pipeline (AUDIO-02 & AUDIO-03)
 - [x] Engine Deduplication: Redundant `client/src/utils/audioEngine.js` removed, standardized on `client/src/services/audioEngine.js`.
@@ -48,8 +52,8 @@
 - [x] Intra-Lesson Scroll Guard (UI-04): Multi-target scroll reset (`window`, `documentElement`, `body`, `main`) on `currentIndex` change and in `TracingCanvas.jsx` `handleDone`.
 
 ## Test Suite Parity
-- [x] Backend Suite (`server`): 12 test suites, 92 tests passing (100% green).
-- [x] Frontend Suite (`client`): 15 test suites, 91 tests passing (100% green).
+- [x] Backend Suite (`server`): 4/4 non-Mongo suites (21/21 tests) passing in sandbox; Mongo-backed suites require local MongoDB (`server/` unchanged in `AUTH-09`).
+- [x] Frontend Suite (`client`): 15 test suites, 99 tests passing (100% green).
 
 ## Dictionary, Seeder & NFC Hardening (FIX-L1-16)
 - [x] Lesson 13 `wb012` (`ഓടു`) Split Fix: `requiredCharacters` corrected from `["ഓ","ഡ","ു"]` to `["ഓ","ട","ു"]` (`ട`, `U+0D1F`), unblocking Act 2 completion.

@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { useAuth } from './AuthContext';
+import AuthContext, { useAuth } from './AuthContext';
 import { getApiUrl, authFetch } from '../utils/api';
 
 const ProgressContext = createContext();
@@ -9,16 +9,36 @@ export const QA_TEST_USER_ID = 'test_qa_user';
 export const useProgress = () => useContext(ProgressContext);
 
 export const ProgressProvider = ({ children }) => {
+  const authContextValue = useContext(AuthContext);
+  const hasAuthProvider = Boolean(authContextValue);
   const auth = useAuth();
+  const isAuthenticated = Boolean(auth?.isAuthenticated);
   const activeProfileId = auth?.activeProfile?.profileId;
-  const [userId, setUserId] = useState(() => activeProfileId || localStorage.getItem('mp_userId') || 'Learner 1');
+  const [userId, setUserId] = useState(() => {
+    if (isAuthenticated && activeProfileId) return activeProfileId;
+    if (hasAuthProvider) return null;
+    return activeProfileId || localStorage.getItem('mp_userId') || 'Learner 1';
+  });
   const isTestMode = userId === QA_TEST_USER_ID;
 
   useEffect(() => {
-    if (activeProfileId && activeProfileId !== userId && userId !== QA_TEST_USER_ID) {
+    if (isAuthenticated && activeProfileId && activeProfileId !== userId && userId !== QA_TEST_USER_ID) {
       switchUser(activeProfileId);
+    } else if (hasAuthProvider && !isAuthenticated && userId !== QA_TEST_USER_ID && userId !== null) {
+      setUserId(null);
+      setCurrentCycle(1);
+      setCycleProgress(0);
+      setMasteredCharacters([]);
+      setScore(0);
+      setSessionMode('map');
+      setSessionStatus('idle');
+      setSessionItems([]);
+      setCurrentIndex(0);
+      setNeedsRevision(false);
+      setCurrentLesson(1);
+      setLessonHistory([]);
     }
-  }, [activeProfileId]);
+  }, [activeProfileId, isAuthenticated, hasAuthProvider]);
 
   const [currentCycle, setCurrentCycle] = useState(1);
   const [cycleProgress, setCycleProgress] = useState(0);
@@ -48,8 +68,13 @@ export const ProgressProvider = ({ children }) => {
   const currentItem = sessionItems[currentIndex] || null;
 
   const fetchStats = async (id = userId) => {
+    const targetId = id;
+    const isQa = targetId === QA_TEST_USER_ID;
+    if (!targetId) return;
+    if (hasAuthProvider && !isAuthenticated && !isQa) return;
+
     try {
-      const response = await authFetch(getApiUrl(`/api/progress/stats?userId=${id}`));
+      const response = await authFetch(getApiUrl(`/api/progress/stats?userId=${targetId}`));
       if (!response.ok) throw new Error('Failed to fetch stats');
       const data = await response.json();
       setMasteredCharacters(data.masteredCharacters || []);
@@ -68,7 +93,11 @@ export const ProgressProvider = ({ children }) => {
 
   const switchUser = (newUserId) => {
     setUserId(newUserId);
-    localStorage.setItem('mp_userId', newUserId);
+    if (newUserId) {
+      localStorage.setItem('mp_userId', newUserId);
+    } else {
+      localStorage.removeItem('mp_userId');
+    }
     
     // Clear session state
     setSessionMode('map');
@@ -77,16 +106,22 @@ export const ProgressProvider = ({ children }) => {
     setCurrentIndex(0);
     
     // Refresh stats for new user
-    fetchStats(newUserId);
+    if (newUserId && (newUserId === QA_TEST_USER_ID || !hasAuthProvider || isAuthenticated)) {
+      fetchStats(newUserId);
+    }
   };
 
   const toggleTestMode = () => {
     if (userId === QA_TEST_USER_ID) {
-      const restoreId = localStorage.getItem('mp_prev_userId') || activeProfileId || 'Learner 1';
+      const restoreId = localStorage.getItem('mp_prev_userId') || (isAuthenticated ? activeProfileId : null) || (hasAuthProvider ? null : 'Learner 1');
       localStorage.removeItem('mp_prev_userId');
       switchUser(restoreId);
     } else {
-      localStorage.setItem('mp_prev_userId', userId);
+      if (userId) {
+        localStorage.setItem('mp_prev_userId', userId);
+      } else {
+        localStorage.removeItem('mp_prev_userId');
+      }
       switchUser(QA_TEST_USER_ID);
     }
   };
@@ -298,7 +333,36 @@ export const ProgressProvider = ({ children }) => {
   };
 
   useEffect(() => {
-    fetchStats();
+    const handleLogout = () => {
+      setUserId(null);
+      setCurrentCycle(1);
+      setCycleProgress(0);
+      setMasteredCharacters([]);
+      setScore(0);
+      setError(null);
+      setSessionMode('map');
+      setActiveLessonId(null);
+      setSessionItems([]);
+      setCurrentIndex(0);
+      setSessionErrors(0);
+      setSessionStatus('idle');
+      setLastStars(0);
+      setSessionStats({ correct: 0, errors: 0 });
+      setCompletedItems(new Set());
+      setItemFailCounts({});
+      setNeedsRevision(false);
+      setCurrentLesson(1);
+      setLessonHistory([]);
+    };
+
+    window.addEventListener('mp-logout', handleLogout);
+    return () => window.removeEventListener('mp-logout', handleLogout);
+  }, []);
+
+  useEffect(() => {
+    if (userId && (userId === QA_TEST_USER_ID || !hasAuthProvider || isAuthenticated)) {
+      fetchStats(userId);
+    }
   }, []);
 
   return (

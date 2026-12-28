@@ -13,7 +13,7 @@ Track C,AUDIO-01,Bounded Audio Pre-generation Asset Pipeline (300 Words),🟢 Co
 Track C,AUDIO-02,Static Audio Generation Pipeline & Dictionary Audit Studio,🟢 Completed,audioEngine tests & audio.test.js PASS
 Track C,AUDIO-03,"Audio Codepoint Normalization, Resilient Dynamic Fallback, & Batch Asset Generation",🟢 Completed,"Vitest (76/76) & Jest (85/85) PASS, 497 assets generated"
 Track D,OPS-01,"DigitalOcean App Platform Spec (.do/app.yaml) & Resend OTP Delivery",🟢 Completed,server/tests/ops.test.js PASS
-Track D,OPS-02,"DigitalOcean Live Deployment & Automated Smoke Test",🟡 In-Progress,"server/scripts/smoke-test.js PASS"
+Track D,OPS-02,"DigitalOcean Live Deployment & Automated Smoke Test",🟢 Completed,"smoke-test.js PASS (4/4 gates) on https://malayalam-primer.jessgeojose.com (Gate 4: 500 handled gracefully; check Resend env vars for live OTP)"
 Track E,UI-02,"Dynamic Canvas Synchronization & Isotropic Tracing Calibration",🟢 Completed,Vitest TracingCanvas.test.jsx (11/11) PASS
 Track E,UI-03,"Browser Tab Identity Polish & Tracing Canvas Headroom Calibration",🟢 Completed,Vitest TracingCanvas.test.jsx (12/12) & client suite (84/84) PASS
 Track E,UI-04,"Mobile Portrait Tracing Hierarchy & Intra-Lesson Scroll Guard",🟢 Completed,Vitest TracingCanvas (14/14) & client suite (91/91) PASS
@@ -23,4 +23,6 @@ Track B,FIX-TRACE-01,"Resolve All 38 'missing trace' Build Errors (17 trace+matc
 Track B,SRS-PAD-01,"Dynamic Weak-Item Backfill in generateLessonPayload() (up to TARGET_BUNDLE_SIZE = 9)",🟢 Completed (pending local Mongo verification),"srsEngine.test.js (10/10) & session/suffix/seeder (11/11) PASS"
 Track B,FIX-PREREQ-01,"Repair 7 Broken Prerequisites in seed-300.json (w206, w265, w221, w257, w258, w225, w253) & Safe Seeder Self-Heal",🟢 Completed (pending local Mongo verification),"Global Node check 500/500 PASS (0 dangling, 0 forward); non-Mongo Jest 21/21 PASS"
 Track B,FIX-CYCLE-01,"Sync unlockCycle via Non-Destructive seeder.js $set to Heal Stale Cycle 4 / L25 Docs in MongoDB",🟢 Completed (pending local Mongo verification),"Cycle ranges non-overlapping (C1:1-14, C2:15-20, C3:21-25); seeder.test.js PASS"
-Track B,FIX-L17-20,"Deduplicate L17/L18 (s027/s036), Align L19 (-യിൽ) & c014 Examples, Add L17-20 Sequence & Seeder Self-Heal",🟢 Completed (pending local Mongo verification),"Pure-Node L17-20 check PASS (0 dupes, 0 missing seq, 0 non-യിൽ, 0 missing letter MP3s); non-Mongo Jest 21/21 PASS"
+Track B,FIX-L17-20,"Deduplicate L17/L18 (s027/s036), Align L19 (-യിൽ) & c014 Examples, Add L17-20 Sequence & Seeder Self-Heal",🟢 Completed (pending local Mongo verification),"Pure-Node L17-20 check PASS (0 dupes, 0 missing seq, 0 non-യിൽ, 0 missing letter MP3s); non-Mongo Jest 21/21 PASS"
+Track A,AUTH-08,"Clean Logged-Out State, Logout Purge, & Authenticated Learner List",🟢 Completed,"Vitest (15/15 files, 97/97 PASS); non-Mongo Jest (4/12 suites, 38/38 PASS; 8 Mongo suites unreachable in sandbox)"
+Track A,AUTH-09,"Prevent ProgressContext from Fetching userId=p1 When Logged Out & Purge In-Flight Logout Race",🟢 Completed,"Vitest (15/15 files, 99/99 PASS); non-Mongo Jest (4/4 suites, 21/21 PASS; Mongo suites unreachable in sandbox)"

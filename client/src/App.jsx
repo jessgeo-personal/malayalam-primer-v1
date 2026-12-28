@@ -47,6 +47,7 @@ const AppContent = () => {
     isAuthenticated,
     isAuthModalOpen,
     activeProfile,
+    profiles = [],
     openAuthModal,
     logout
   } = useAuth();
@@ -173,7 +174,10 @@ const AppContent = () => {
                       <span className="text-[10px] text-white/70">▾</span>
                     </button>
                     <button
-                      onClick={logout}
+                      onClick={() => {
+                        setShowProfiles(false);
+                        logout();
+                      }}
                       className="px-2.5 py-1.5 rounded-xl bg-black/20 hover:bg-black/30 text-white/80 text-[10px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
                       title="Log out"
                     >
@@ -182,15 +186,6 @@ const AppContent = () => {
                   </div>
                 ) : (
                   <div className="flex items-center gap-2">
-                    <select 
-                      value={userId} 
-                      onChange={(e) => switchUser(e.target.value)}
-                      className="bg-white/20 hover:bg-white/30 text-white font-bold text-xs py-2 px-3 rounded-2xl border border-white/40 shadow-inner outline-none cursor-pointer transition-all appearance-none text-center min-w-[100px]"
-                    >
-                      <option value="Learner 1" className="text-prime-dark-text">Learner 1</option>
-                      <option value="Learner 2" className="text-prime-dark-text">Learner 2</option>
-                      <option value="Learner 3" className="text-prime-dark-text">Learner 3</option>
-                    </select>
                     <button
                       onClick={openAuthModal}
                       data-testid="login-trigger"
@@ -203,7 +198,7 @@ const AppContent = () => {
                 )}
 
                 <div className="w-16 h-16 bg-white/30 rounded-3xl backdrop-blur-md border border-white/40 flex items-center justify-center text-4xl shadow-inner">
-                  {activeProfile?.avatar === 'rocket' ? '🚀' : activeProfile?.avatar === 'sun' ? '☀️' : userId === 'Learner 2' ? '👧' : '👦'}
+                  {activeProfile?.avatar === 'rocket' ? '🚀' : activeProfile?.avatar === 'sun' ? '☀️' : '👦'}
                 </div>
               </div>
             </div>
@@ -222,7 +217,7 @@ const AppContent = () => {
           </div>
         ) : sessionMode === 'map' ? (
           <div className="flex flex-col gap-10">
-            {showProfiles && isAuthenticated && (
+            {showProfiles && isAuthenticated && profiles.length > 0 && (
               <div className="animate-pop">
                 <ProfileSelector onClose={() => setShowProfiles(false)} />
               </div>
